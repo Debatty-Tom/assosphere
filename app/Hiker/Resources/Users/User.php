@@ -1,0 +1,84 @@
+<?php
+
+namespace App\Hiker\Resources\Users;
+
+use Hiker\Resource;
+use Hiker\Components\Icon\Icon;
+use Hiker\Components\Text\Text;
+use Hiker\Structures\Archive\Attribute;
+use Hiker\Views\Component;
+use Illuminate\Contracts\Database\Eloquent\Builder;
+
+class User extends Resource
+{
+    /**
+     * Get the resource singular display label
+     */
+    public static function singularLabel(): string
+    {
+        return 'User';
+    }
+
+    /**
+     * Get the resource plural display label
+     */
+    public static function pluralLabel(): string
+    {
+        return 'Users';
+    }
+
+    /**
+     * Get the resource's default icon
+     */
+    public static function icon(): Icon
+    {
+        return Icon::make('user');
+    }
+
+    /**
+     * Get the full list of available columns for display
+     */
+    public static function getAvailableColumns(): array
+    {
+        return [
+            Attributes\Name::class,
+            Attributes\Email::class,
+            Attributes\Role::class,
+        ];
+    }
+
+    /**
+     * Get the columns to be displayed by default
+     */
+    public static function getDefaultColumns(): array
+    {
+        return ['name', 'email', 'role'];
+    }
+
+    /**
+     * Get the default order by config
+     */
+    public static function getDefaultOrderColumn(): string
+    {
+        return 'name';
+    }
+
+    /**
+     * Prepare an Index Query for the resource.
+     */
+    public static function searchQuery(Builder $query, $terms): Builder
+    {
+        return $query->where('name', 'LIKE', '%'.$terms.'%')
+            ->orWhere('email', 'LIKE', '%'.$terms.'%');
+    }
+
+    /**
+     * Get the component to use when displaying quick search results
+     */
+    public function searchResultComponent(string $search): Component
+    {
+        return parent::searchResultComponent($search)
+            ->label($this->model()->name)
+            ->secondary($this->model()->email);
+    }
+}
