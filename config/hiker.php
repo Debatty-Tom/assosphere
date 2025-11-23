@@ -32,4 +32,5 @@ return [
             'directory' => env('HIKER_TMP_DIRECTORY', 'tmp'),
         ],
     ],
+    'prefix' => env('HIKER_PREFIX', 'admin'),
 ];
