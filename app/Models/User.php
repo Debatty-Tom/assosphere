@@ -53,4 +53,8 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Role::class);
     }
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
+    }
 }
