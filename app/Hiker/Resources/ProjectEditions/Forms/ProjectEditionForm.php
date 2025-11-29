@@ -3,7 +3,9 @@
 namespace App\Hiker\Resources\ProjectEditions\Forms;
 
 use Hiker\Components\Editor\Step;
+use Hiker\Components\Fields\Datepicker\Datepicker;
 use Hiker\Components\Fields\Text\Text;
+use Hiker\Components\Fields\Textarea\Textarea;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
 
@@ -14,7 +16,7 @@ class ProjectEditionForm extends Form
      */
     public function subject(): string
     {
-        //
+        return 'Project Edition';
     }
 
     /**
@@ -23,9 +25,10 @@ class ProjectEditionForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make('ProjectEdition', 'project_edition')
                 ->fields([
-                    Text::make('Name', 'name')
+                    Datepicker::make('Date', 'date'),
+                    Textarea::make('Description', 'description'),
                 ])
         ];
     }

@@ -39,7 +39,9 @@ class SingleView extends ResourceTemplate
                 ->main([
                     Section::make('')
                         ->title('Editions')
-                        ->button(Btn::make()->label('New'))
+                        ->button(
+                            Btn::make()->draft(new ProjectEdition())->label('New')
+                        )
                         ->components([
                             ResourceTable::make(ProjectEdition::class, $this->resource->model(), 'projectEditions')
                                 ->setComponentId('index')

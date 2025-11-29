@@ -39,7 +39,7 @@ class SingleView extends ResourceTemplate
                         ->title('Editions')
                         ->button(Btn::make()->label('New'))
                         ->components([
-                            
+
                         ])
                 ])
                 ->side([
