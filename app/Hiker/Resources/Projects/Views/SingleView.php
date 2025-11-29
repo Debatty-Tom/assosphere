@@ -2,9 +2,12 @@
 
 namespace App\Hiker\Resources\Projects\Views;
 
+use App\Hiker\Resources\ProjectEditions\ProjectEdition;
+use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;
 use Hiker\Components\Layouts\Layout;
 use Hiker\Components\Section\Section;
+use Hiker\Components\Tableview\ResourceTable;
 use Hiker\Nodes\ResourceTemplate;
 use Hiker\Components\Text\Text;
 use Hiker\Tracks\Trips\Trip;
@@ -34,9 +37,14 @@ class SingleView extends ResourceTemplate
                         ->title($project->name)
                 ])
                 ->main([
-                    Section::make('Article content')
+                    Section::make('')
+                        ->title('Editions')
+                        ->button(Btn::make()->label('New'))
                         ->components([
-                            Text::make($project->description)
+                            ResourceTable::make(ProjectEdition::class, $this->resource->model(), 'projectEditions')
+                                ->setComponentId('index')
+                                ->cta(ProjectEdition::class::hasRoadmap('draft'))
+                                ->addUrl(ProjectEdition::class)
                         ])
                 ])
                 ->side([
