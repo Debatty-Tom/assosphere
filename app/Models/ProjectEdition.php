@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Hiker\Tracks\Concerns\HasResource;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Whitecube\LaravelTimezones\Casts\TimezonedDatetime;
+
+class ProjectEdition extends Model
+{
+    use HasFactory, HasResource;
+    protected $fillable = [
+        'description',
+        'date',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'date' => TimezonedDatetime::class,
+            'created_at' => TimezonedDatetime::class,
+            'updated_at' => TimezonedDatetime::class,
+        ];
+    }
+
+    public function project() : BelongsTo
+    {
+        return $this->belongsTo(Project::class);
+    }
+}
