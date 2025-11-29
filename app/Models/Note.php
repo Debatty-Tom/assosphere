@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Hiker\Tracks\Concerns\HasResource;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Note extends Model
+{
+    use HasFactory, HasResource;
+    protected $fillable = [
+        'title',
+        'note',
+    ];
+
+    public function projectEdition() : BelongsTo
+    {
+        return $this->belongsTo(ProjectEdition::class);
+    }
+}
