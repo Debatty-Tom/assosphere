@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('description');
             $table->timestamp('date');
             $table->unsignedBigInteger('project_id');
-            $table->unsignedBigInteger('note_id')->nullable();
             $table->timestamps();
         });
     }

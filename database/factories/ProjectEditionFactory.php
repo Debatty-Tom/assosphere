@@ -24,7 +24,6 @@ class ProjectEditionFactory extends Factory
             'description' => fake()->sentence(),
             'date' => fake()->dateTime(),
             'project_id' => Project::all()->random()->id,
-            'note_id' => Note::all()->random()->id,
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\ProjectEditions\Views;
 
+use App\HasNote;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;
@@ -14,6 +15,7 @@ use Hiker\Tracks\Trips\Trip;
 
 class SingleView extends ResourceTemplate
 {
+    use HasNote;
     /**
      * Return the tab label
      */
@@ -27,6 +29,8 @@ class SingleView extends ResourceTemplate
      */
     public function components(Trip $trip): array
     {
+        $projectEdition = $trip->resource()->model();
+
         return [
             Layout::make()
                 ->sidebar()
@@ -44,9 +48,7 @@ class SingleView extends ResourceTemplate
                 ])
                 ->side([
                     Section::make('Notes')
-                        ->components([
-
-                        ])
+                        ->components($this->getResourceNotes($projectEdition))
                 ])
         ];
     }

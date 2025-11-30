@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::table('project_editions', function (Blueprint $table) {
             $table->foreign('project_id')->references('id')->on('projects');
-            $table->foreign('note_id')->references('id')->on('notes');
         });
 
         Schema::table('notes', function (Blueprint $table) {
             $table->foreign('author_id')->references('id')->on('users');
+            $table->foreign('project_edition_id')->references('id')->on('project_editions');
         });
     }
 

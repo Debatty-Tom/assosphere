@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\Projects\Views;
 
+use App\HasNote;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;
@@ -14,6 +15,7 @@ use Hiker\Tracks\Trips\Trip;
 
 class SingleView extends ResourceTemplate
 {
+    use HasNote;
     /**
      * Return the tab label
      */
@@ -50,11 +52,8 @@ class SingleView extends ResourceTemplate
                         ])
                 ])
                 ->side([
-                    Section::make('Meta data')
-                        ->components([
-                            Text::make($project->created_at->format('d/m/Y H:i'))->label('Created at'),
-                            Text::make($project->updated_at->format('d/m/Y H:i'))->label('Updated at')
-                        ])
+                    Section::make('Notes')
+                        ->components($this->getResourceNotes($project))
                 ])
         ];
     }
