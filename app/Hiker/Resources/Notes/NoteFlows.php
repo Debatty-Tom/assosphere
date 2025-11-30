@@ -10,34 +10,39 @@ class NoteFlows extends FlowsRepository
     public function draft(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\NoteForm::class)
             ->chain('create');
     }
 
     public function create(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Save::class)
             ->chain('read');
     }
 
     public function edit(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\NoteForm::class)
             ->chain('update');
+
     }
 
     public function update(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Save::class)
             ->chain('read');
     }
 
     public function read(): Roadmap
     {
-        return roadmap();
+        return roadmap()
+            ->setTransitory()
+            ->show(Views\SingleView::class);
     }
 
     public function remove(): Roadmap
