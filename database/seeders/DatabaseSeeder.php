@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -22,5 +20,10 @@ class DatabaseSeeder extends Seeder
         $this->call(ProjectSeeder::class);
         $this->call(NotesSeeder::class);
         $this->call(ProjectEditionSeeder::class);
+        $this->call(StockLocationsSeeder::class);
+        $this->call(StockCategoriesSeeder::class);
+        $this->call(StockItemsSeeder::class);
+        $this->call(StockLotsSeeder::class);
+        $this->call(StockAssignmentsSeeder::class);
     }
 }
