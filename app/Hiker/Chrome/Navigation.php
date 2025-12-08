@@ -7,6 +7,7 @@ use App\Hiker\Resources\Organizations\Organization;
 use App\Hiker\Resources\Projects\Project;
 use App\Hiker\Resources\Roles\Role;
 use App\Hiker\Resources\Speakers\Speaker;
+use App\Hiker\Resources\StockItems\StockItem;
 use App\Hiker\Resources\Talks\Talk;
 use App\Hiker\Resources\Users\User;
 use Hiker\Components\Chrome\SearchBtn;
@@ -43,6 +44,7 @@ class Navigation extends NavigationConstructor
                     Link::resource(Talk::class),
                     Link::resource(Organization::class),
                     Link::resource(Project::class),
+                    Link::resource(StockItem::class),
                 ]),
             Group::make()
                 ->title('Website')
