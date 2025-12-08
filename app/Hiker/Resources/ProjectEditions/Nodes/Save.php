@@ -23,8 +23,7 @@ class Save extends Node implements Saveable
         $this->model = $trip->resource()->modelOrNew();
         $this->model->date = $bag->date;
         $this->model->description = $bag->description;
-        $this->model->project_id = basename(session()->previousUrl());
-
+        $this->model->project_id = $bag->project_id;
         $this->model->save();
     }
 

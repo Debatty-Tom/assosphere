@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\ProjectEditions;
 
+use Hiker\Models\Trip;
 use Hiker\Tracks\FlowsRepository;
 use Hiker\Tracks\Roadmap;
 

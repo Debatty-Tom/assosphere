@@ -15,6 +15,11 @@ class Note extends Model
         'note',
     ];
 
+    public function project() : BelongsTo
+    {
+        return $this->belongsTo(ProjectEdition::class);
+    }
+
     public function projectEdition() : BelongsTo
     {
         return $this->belongsTo(ProjectEdition::class);

@@ -3,6 +3,7 @@
 namespace App\Hiker\Resources\Projects\Views;
 
 use App\HasNote;
+use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;
@@ -42,7 +43,7 @@ class SingleView extends ResourceTemplate
                     Section::make('')
                         ->title('Editions')
                         ->button(
-                            Btn::make()->draft(new ProjectEdition())->label('New')
+                            Btn::make()->draft(new ProjectEdition)->data(['project_id' => $project->id])->label('New')
                         )
                         ->components([
                             ResourceTable::make(ProjectEdition::class, $this->resource->model(), 'projectEditions')
@@ -54,6 +55,9 @@ class SingleView extends ResourceTemplate
                 ->side([
                     Section::make('Notes')
                         ->components($this->getResourceNotes($project))
+                        ->button(
+                            Btn::make()->draft(new Note)->data(['project_id' => $project->id])->label('New')
+                        )
                 ])
         ];
     }

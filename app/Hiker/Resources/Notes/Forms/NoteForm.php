@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\Notes\Forms;
 
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Text\Text;
+use Hiker\Components\Fields\Textarea\Textarea;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
 
@@ -14,7 +15,7 @@ class NoteForm extends Form
      */
     public function subject(): string
     {
-        //
+        return 'Note';
     }
 
     /**
@@ -23,9 +24,10 @@ class NoteForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make('ProjectEdition', 'project_edition')
                 ->fields([
-                    Text::make('Name', 'name')
+                    Text::make('Title', 'title'),
+                    Textarea::make('Note', 'note'),
                 ])
         ];
     }
