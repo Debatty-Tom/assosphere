@@ -39,9 +39,9 @@ class Note extends Resource
     public static function getAvailableColumns(): array
     {
         return [
-            Attribute::make('id', 'ID', function ($resource) {
-                return Text::make($resource->id);
-            }),
+            Attributes\Title::class,
+            Attributes\Author::class,
+            Attributes\Note::class,
         ];
     }
 
@@ -50,7 +50,7 @@ class Note extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['id'];
+        return ['title', 'author', 'note'];
     }
 
     /**

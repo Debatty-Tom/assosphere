@@ -24,4 +24,9 @@ class Note extends Model
     {
         return $this->belongsTo(ProjectEdition::class);
     }
+
+    public function User() : BelongsTo
+    {
+        return $this->belongsTo(User::class, 'author_id');
+    }
 }
