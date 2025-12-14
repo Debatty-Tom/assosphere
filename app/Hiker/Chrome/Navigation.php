@@ -3,11 +3,14 @@
 namespace App\Hiker\Chrome;
 
 use App\Hiker\Resources\Articles\Article;
+use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\Organizations\Organization;
 use App\Hiker\Resources\Projects\Project;
 use App\Hiker\Resources\Roles\Role;
 use App\Hiker\Resources\Speakers\Speaker;
+use App\Hiker\Resources\StockCategories\StockCategory;
 use App\Hiker\Resources\StockItems\StockItem;
+use App\Hiker\Resources\StockLocations\StockLocation;
 use App\Hiker\Resources\Talks\Talk;
 use App\Hiker\Resources\Users\User;
 use Hiker\Components\Chrome\SearchBtn;
@@ -40,11 +43,18 @@ class Navigation extends NavigationConstructor
                 ->options($this->getOrganizationsNames()),
             Group::make()
                 ->links([
-                    Link::resource(Speaker::class),
-                    Link::resource(Talk::class),
-                    Link::resource(Organization::class),
+//                    Link::resource(Speaker::class),
+//                    Link::resource(Talk::class),
+//                    Link::resource(Organization::class),
+                    Link::resource(Note::class),
                     Link::resource(Project::class),
-                    Link::resource(StockItem::class),
+                    Link::make('Stock')
+                        ->icon('users')
+                        ->dropdown([
+                            Link::resource(StockItem::class),
+                            Link::resource(StockCategory::class),
+                            Link::resource(StockLocation::class),
+                        ]),
                 ]),
             Group::make()
                 ->title('Website')

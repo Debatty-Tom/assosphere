@@ -14,7 +14,7 @@ class StockLocation extends Resource
      */
     public static function singularLabel(): string
     {
-        //
+        return 'Stock Location';
     }
 
     /**
@@ -22,7 +22,7 @@ class StockLocation extends Resource
      */
     public static function pluralLabel(): string
     {
-        //
+        return 'Stock Locations';
     }
 
     /**
@@ -39,9 +39,7 @@ class StockLocation extends Resource
     public static function getAvailableColumns(): array
     {
         return [
-            Attribute::make('id', 'ID', function ($resource) {
-                return Text::make($resource->id);
-            }),
+            Attributes\Name::class,
         ];
     }
 
@@ -50,7 +48,7 @@ class StockLocation extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['id'];
+        return ['name'];
     }
 
     /**
@@ -58,6 +56,6 @@ class StockLocation extends Resource
      */
     public static function getDefaultOrderColumn(): string
     {
-        return 'id';
+        return 'name';
     }
 }

@@ -14,7 +14,7 @@ class StockCategory extends Resource
      */
     public static function singularLabel(): string
     {
-        //
+        return "Stock Category";
     }
 
     /**
@@ -22,7 +22,7 @@ class StockCategory extends Resource
      */
     public static function pluralLabel(): string
     {
-        //
+        return "Stock Categories";
     }
 
     /**
@@ -39,9 +39,9 @@ class StockCategory extends Resource
     public static function getAvailableColumns(): array
     {
         return [
-            Attribute::make('id', 'ID', function ($resource) {
-                return Text::make($resource->id);
-            }),
+            Attributes\Name::class,
+            Attributes\Color::class,
+            Attributes\Items::class,
         ];
     }
 
@@ -50,7 +50,7 @@ class StockCategory extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['id'];
+        return ['name', 'color', 'items'];
     }
 
     /**
