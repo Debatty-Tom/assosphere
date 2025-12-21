@@ -7,11 +7,18 @@ use Illuminate\Database\Seeder;
 
 class StockLocationsSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        StockLocation::factory()->count(10)->create();
+        $locations = [
+            ['name' => 'Entrepôt communal'],
+            ['name' => 'Salle des fêtes'],
+            ['name' => 'Local technique'],
+            ['name' => 'Container extérieur'],
+            ['name' => 'Garage municipal'],
+        ];
+
+        foreach ($locations as $location) {
+            StockLocation::create($location);
+        }
     }
 }
