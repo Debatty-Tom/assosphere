@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->unsignedBigInteger('stock_category_id');
-
+            $table->unsignedBigInteger('organization_id');
             $table->timestamps();
         });
     }

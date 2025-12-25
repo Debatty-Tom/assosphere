@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('stock_locations', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->unsignedBigInteger('organization_id');
             $table->timestamps();
         });
     }

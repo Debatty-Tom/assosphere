@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('color');
+            $table->boolean('expiration_date');
+            $table->unsignedBigInteger('organization_id');
             $table->timestamps();
         });
     }

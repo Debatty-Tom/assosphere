@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('reference');
             $table->string('name');
+            $table->unsignedBigInteger('organization_id');
             $table->timestamps();
         });
     }

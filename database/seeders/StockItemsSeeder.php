@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Organization;
 use App\Models\StockCategory;
 use App\Models\StockItem;
 use Illuminate\Database\Seeder;
@@ -55,19 +56,26 @@ class StockItemsSeeder extends Seeder
             ],
         ];
 
-        foreach ($stockItems as $categoryName => $items) {
-            $category = $categories[$categoryName] ?? null;
+        $organizations = Organization::all();
 
-            if (! $category) {
-                continue;
-            }
+        foreach ($organizations as $organization) {
 
-            foreach ($items as $itemName) {
-                StockItem::create([
-                    'name' => $itemName,
-                    'stock_category_id' => $category->id,
-                ]);
+            foreach ($stockItems as $categoryName => $items) {
+                $category = $categories[$categoryName] ?? null;
+
+                if (!$category) {
+                    continue;
+                }
+
+                foreach ($items as $itemName) {
+                    StockItem::create([
+                        'name' => $itemName,
+                        'stock_category_id' => $category->id,
+                        'organization_id' => $organization->id,
+                    ]);
+                }
             }
         }
+
     }
 }

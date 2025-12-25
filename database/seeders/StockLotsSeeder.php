@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Organization;
 use App\Models\StockItem;
 use App\Models\StockLocation;
 use App\Models\StockLot;
@@ -11,86 +12,33 @@ class StockLotsSeeder extends Seeder
 {
     public function run(): void
     {
-        $items = StockItem::all()->keyBy('name');
-        $locations = StockLocation::all()->keyBy('name');
+        $organizations = Organization::all();
 
-        $lots = [
-            [
-                'item' => 'Bouteille de Coca 25cl',
-                'location' => 'Entrepôt communal',
-                'quantity' => 120,
-                'expiration_date' => '2025-06-30',
-            ],
-            [
-                'item' => 'Vin chaud 1L',
-                'location' => 'Entrepôt communal',
-                'quantity' => 80,
-                'expiration_date' => '2025-01-15',
-            ],
-            [
-                'item' => 'Chips sel Lay’s 200g',
-                'location' => 'Salle des fêtes',
-                'quantity' => 60,
-                'expiration_date' => '2024-11-10',
-            ],
-            [
-                'item' => 'Gaufres',
-                'location' => 'Salle des fêtes',
-                'quantity' => 40,
-                'expiration_date' => '2024-12-05',
-            ],
-            [
-                'item' => 'Bière blonde 33cl',
-                'location' => 'Entrepôt communal',
-                'quantity' => 200,
-                'expiration_date' => '2025-08-20',
-            ],
-            [
-                'item' => 'Enceinte amplifiée',
-                'location' => 'Local technique',
-                'quantity' => 4,
-                'expiration_date' => null,
-            ],
-            [
-                'item' => 'Micro sans fil',
-                'location' => 'Local technique',
-                'quantity' => 6,
-                'expiration_date' => null,
-            ],
-            [
-                'item' => 'Table pliante',
-                'location' => 'Garage municipal',
-                'quantity' => 30,
-                'expiration_date' => null,
-            ],
-            [
-                'item' => 'Chaise pliante',
-                'location' => 'Garage municipal',
-                'quantity' => 120,
-                'expiration_date' => null,
-            ],
-            [
-                'item' => 'Gobelets réutilisables',
-                'location' => 'Container extérieur',
-                'quantity' => 500,
-                'expiration_date' => null,
-            ],
-        ];
+        foreach ($organizations as $organization) {
+            for ($i = 0; $i < 5; $i++) {
+                $organizationId = $organization->id;
+                $quantity = random_int(1, 100);
 
-        foreach ($lots as $lot) {
-            $item = $items[$lot['item']] ?? null;
-            $location = $locations[$lot['location']] ?? null;
+                $stockItem = $organization->stockItems()
+                    ->inRandomOrder()
+                    ->first();
 
-            if (! $item || ! $location) {
-                continue;
+                $stockLocation = $organization->stockLocations()
+                    ->inRandomOrder()
+                    ->first();
+
+                $expirationDate = $stockItem->stockCategory?->expiration_date
+                    ? fake()->dateTimeBetween(now(), '+2 years')
+                    : null;
+
+                StockLot::create([
+                    'stock_item_id' => $stockItem->id,
+                    'stock_location_id' => $stockLocation->id,
+                    'quantity' => $quantity,
+                    'expiration_date' => $expirationDate,
+                    'organization_id' => $organizationId,
+                ]);
             }
-
-            StockLot::create([
-                'stock_item_id' => $item->id,
-                'stock_location_id' => $location->id,
-                'quantity' => $lot['quantity'],
-                'expiration_date' => $lot['expiration_date'],
-            ]);
         }
     }
 }

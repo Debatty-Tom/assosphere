@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Organization;
 use App\Models\StockLocation;
 use Illuminate\Database\Seeder;
 
@@ -10,15 +11,20 @@ class StockLocationsSeeder extends Seeder
     public function run(): void
     {
         $locations = [
-            ['name' => 'Entrepôt communal'],
-            ['name' => 'Salle des fêtes'],
-            ['name' => 'Local technique'],
-            ['name' => 'Container extérieur'],
-            ['name' => 'Garage municipal'],
+            'Entrepôt communal',
+            'Salle des fêtes',
+            'Local technique',
+            'Container extérieur',
+            'Garage municipal',
         ];
 
-        foreach ($locations as $location) {
-            StockLocation::create($location);
+        $organizations = Organization::all();
+
+        foreach ($organizations as $organization) {
+            StockLocation::create([
+                'name' => $locations[random_int(0, 4)],
+                'organization_id' => $organization->id,
+            ]);
         }
     }
 }

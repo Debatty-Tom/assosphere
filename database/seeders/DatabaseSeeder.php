@@ -11,19 +11,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(OrganizationSeeder::class);
         $this->call(RolesSeeder::class);
         $this->call(UsersSeeder::class);
-        $this->call(SpeakersSeeder::class);
-        $this->call(TalksSeeder::class);
-        $this->call(ArticlesSeeder::class);
-        $this->call(OrganizationSeeder::class);
+        $this->call(OrganizationUserSeeder::class);
         $this->call(ProjectSeeder::class);
-        $this->call(NotesSeeder::class);
+//        $this->call(NotesSeeder::class);
         $this->call(ProjectEditionSeeder::class);
         $this->call(StockLocationsSeeder::class);
         $this->call(StockCategoriesSeeder::class);
         $this->call(StockItemsSeeder::class);
         $this->call(StockLotsSeeder::class);
         $this->call(StockAssignmentsSeeder::class);
+
+        $this->call(ArticlesSeeder::class);
+        $this->call(SpeakersSeeder::class);
+        $this->call(TalksSeeder::class);
     }
 }

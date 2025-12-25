@@ -16,6 +16,9 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('todo_id');
             $table->unsignedBigInteger('assigned_by');
+            $table->unsignedBigInteger('project_edition_id')->nullable();
+            $table->unsignedBigInteger('project_id')->nullable();
+            $table->unsignedBigInteger('organization_id');
             $table->timestamps();
         });
     }

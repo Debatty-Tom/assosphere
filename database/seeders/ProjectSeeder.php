@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Note;
+use App\Models\Organization;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -106,11 +107,13 @@ class ProjectSeeder extends Seeder
 
 
         $users = User::all();
+        $organizations = Organization::all();
 
         foreach ($projects as $projectData) {
             $project = Project::create([
                 'name' => $projectData['name'],
                 'description' => $projectData['description'],
+                'organization_id' => $organization = $organizations->random()->id,
             ]);
 
             foreach ($projectData['notes'] as $noteData) {
@@ -119,6 +122,7 @@ class ProjectSeeder extends Seeder
                     'note' => $noteData['note'],
                     'author_id' => $users->random()->id,
                     'project_id' => $project->id,
+                    'organization_id' => $organization,
                 ]);
             }
         }

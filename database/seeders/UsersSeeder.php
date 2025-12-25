@@ -20,8 +20,8 @@ class UsersSeeder extends Seeder
                 'name' => 'Test user',
                 'email' => 'test@example.com',
                 'password' => bcrypt('test'),
-                'role_id' => Role::firstWhere('reference', 'admin')->id,
             ]);
+
         User::factory(10)
             ->create();
     }

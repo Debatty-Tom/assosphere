@@ -11,6 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::table('roles', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
+
+        Schema::table('projects', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
+
+        Schema::table('assignments', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
+
+        Schema::table('notes', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
+
         Schema::table('project_editions', function (Blueprint $table) {
             $table->foreign('project_id')->references('id')->on('projects');
         });
@@ -23,16 +39,42 @@ return new class extends Migration
 
         Schema::table('stock_items', function (Blueprint $table) {
             $table->foreign('stock_category_id')->references('id')->on('stock_categories');
+            $table->foreign('organization_id')->references('id')->on('organizations');
         });
 
         Schema::table('stock_lots', function (Blueprint $table) {
             $table->foreign('stock_item_id')->references('id')->on('stock_items');
             $table->foreign('stock_location_id')->references('id')->on('stock_locations');
+            $table->foreign('organization_id')->references('id')->on('organizations');
         });
 
         Schema::table('stock_assignments', function (Blueprint $table) {
             $table->foreign('stock_lot_id')->references('id')->on('stock_lots');
             $table->foreign('project_edition_id')->references('id')->on('project_editions');
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
+
+        Schema::table('stock_categories', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
+
+        Schema::table('stock_locations', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
+
+        Schema::table('file_categories', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
+
+        Schema::table('files', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
+            $table->foreign('file_category_id')->references('id')->on('file_categories');
+        });
+
+        Schema::table('organization_user', function (Blueprint $table) {
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->foreign('organization_id')->references('id')->on('organizations');
+            $table->foreign('role_id')->references('id')->on('roles');
         });
     }
 

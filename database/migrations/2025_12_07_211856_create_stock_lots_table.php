@@ -17,6 +17,7 @@ return new class extends Migration
             $table->unsignedBigInteger('stock_location_id');
             $table->integer('quantity');
             $table->timestamp('expiration_date')->nullable();
+            $table->unsignedBigInteger('organization_id');
             $table->timestamps();
         });
     }

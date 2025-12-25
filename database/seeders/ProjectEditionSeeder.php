@@ -176,7 +176,8 @@ class ProjectEditionSeeder extends Seeder
         $users = User::all();
 
         foreach ($projectEditions as $projectName => $editions) {
-            $project = Project::where('name', $projectName)->first();
+            $project = Project::where('name', $projectName)->with('organization')->first();
+            $organization = $project->organization;
 
             if (! $project) {
                 continue;
@@ -195,6 +196,7 @@ class ProjectEditionSeeder extends Seeder
                         'note' => $noteData['note'],
                         'author_id' => $users->random()->id,
                         'project_edition_id' => $edition->id,
+                        'organization_id' => $organization->id,
                     ]);
                 }
             }
