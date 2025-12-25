@@ -25,7 +25,8 @@ class Account extends AccountConstructor
      */
     protected function subtitle() : ?string
     {
-        return $this->user()->role->name;
+        $user = $this->user();
+        return $user->organizations()->first()->pivot->role->name;
     }
 
     /**
