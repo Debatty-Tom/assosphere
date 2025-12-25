@@ -4,8 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Hiker\Models\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 
@@ -47,19 +47,15 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * The user's role
-     */
-    public function role(): BelongsTo
-    {
-        return $this->belongsTo(Role::class);
-    }
-    public function organization(): BelongsTo
-    {
-        return $this->belongsTo(Organization::class);
-    }
     public function notes(): HasMany
     {
         return $this->hasMany(Note::class);
+    }
+    public function organizations(): BelongsToMany
+    {
+        return $this->belongsToMany(Organization::class)
+            ->using(OrganizationUser::class)
+            ->withPivot('role_id')
+            ->withTimestamps();
     }
 }

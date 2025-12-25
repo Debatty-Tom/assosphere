@@ -11,7 +11,7 @@ use Whitecube\LaravelTimezones\Casts\TimezonedDatetime;
 
 class ProjectEdition extends Model
 {
-    use HasFactory, HasResource;
+    use HasResource;
     protected $fillable = [
         'description',
         'date',

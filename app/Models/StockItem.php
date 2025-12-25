@@ -9,8 +9,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StockItem extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
         'name',
     ];
@@ -22,5 +20,10 @@ class StockItem extends Model
     public function stockLots() : HasMany
     {
         return $this->hasMany(StockLot::class);
+    }
+
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
     }
 }

@@ -2,19 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Role extends Model
 {
-    use HasFactory;
-
-    /**
-     * The users that belong to this role
-     */
-    public function users(): HasMany
+    use HasResource;
+    public function organization(): BelongsTo
     {
-        return $this->hasMany(User::class);
+        return $this->belongsTo(Organization::class);
+    }
+
+    public function userOrganizations(): HasMany
+    {
+        return $this->hasMany(OrganizationUser::class);
     }
 }

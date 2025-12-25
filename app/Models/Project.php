@@ -3,13 +3,13 @@
 namespace App\Models;
 
 use Hiker\Tracks\Concerns\HasResource;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Project extends Model
 {
-    use HasFactory, HasResource;
+    use HasResource;
     protected $fillable = [
         'name',
         'description',
@@ -23,5 +23,10 @@ class Project extends Model
     public function notes() : HasMany
     {
         return $this->hasMany(Note::class);
+    }
+
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
     }
 }

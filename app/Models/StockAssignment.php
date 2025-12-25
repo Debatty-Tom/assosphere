@@ -2,22 +2,27 @@
 
 namespace App\Models;
 
+use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StockAssignment extends Model
 {
-    use HasFactory;
+    use HasFactory, HasResource;
 
-    public function stockLots() : HasMany
+    public function stockLot() : BelongsTo
     {
-        return $this->hasMany(StockLot::class);
+        return $this->BelongsTo(StockLot::class);
     }
 
     public function projectEdition() : BelongsTo
     {
         return $this->belongsTo(ProjectEdition::class);
+    }
+
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
     }
 }
