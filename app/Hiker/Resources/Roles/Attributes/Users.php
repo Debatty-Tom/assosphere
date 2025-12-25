@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\Roles\Attributes;
 
+use App\HasOrganization;
 use Hiker\Components\Text\Text;
 use Illuminate\Database\Eloquent\Builder;
 use Hiker\Structures\Archive\Attribute;
@@ -9,6 +10,8 @@ use Hiker\Views\Component;
 
 class Users extends Attribute
 {
+    use HasOrganization;
+
     public $key = 'users';
 
     public function title(): string
@@ -16,10 +19,10 @@ class Users extends Attribute
         return 'Users';
     }
 
-    public function eagerLoad(Builder $query): void
-    {
-        $query->withCount('users');
-    }
+//    public function eagerLoad(Builder $query): void
+//    {
+//        $query->withCount('users');
+//    }
 
     public function component($resource): Component
     {

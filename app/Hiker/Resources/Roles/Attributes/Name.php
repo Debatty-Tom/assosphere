@@ -21,8 +21,8 @@ class Name extends Attribute
         return Text::make($resource->name ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder
-    {
-        return $query->orderBy('name', $direction);
-    }
+//    public function orderQuery(Builder $query, string $direction): Builder
+//    {
+//        return $query->orderBy('name', $direction);
+//    }
 }

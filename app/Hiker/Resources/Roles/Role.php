@@ -4,8 +4,6 @@ namespace App\Hiker\Resources\Roles;
 
 use Hiker\Resource;
 use Hiker\Components\Icon\Icon;
-use Hiker\Components\Text\Text;
-use Hiker\Structures\Archive\Attribute;
 
 class Role extends Resource
 {
@@ -49,7 +47,7 @@ class Role extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['name', 'users'];
+        return ['name'];
     }
 
     /**
