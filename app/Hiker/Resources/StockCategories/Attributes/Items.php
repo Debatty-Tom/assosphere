@@ -2,13 +2,17 @@
 
 namespace App\Hiker\Resources\StockCategories\Attributes;
 
+use App\HasOrganization;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 class Items extends Attribute
 {
+    use HasOrganization;
+
     public $key = 'items';
 
     public function title(): string
@@ -16,9 +20,11 @@ class Items extends Attribute
         return 'Items';
     }
 
-    public function eagerLoad(Builder $query): void
+    public function eagerLoad(Relation $query): void
     {
-        $query->withCount('stockItems');
+        $query->withCount([
+            'stockItems' => fn ($q) => $q->forOrganization($this->getCurrentOrganization()->id),
+        ]);
     }
 
     public function component($resource): Component

@@ -12,6 +12,12 @@ class StockItem extends Model
     protected $fillable = [
         'name',
     ];
+
+    public function scopeForOrganization($query, int $organizationId)
+    {
+        return $query->where('organization_id', $organizationId);
+    }
+
     public function stockCategory() : BelongsTo
     {
         return $this->belongsTo(StockCategory::class);

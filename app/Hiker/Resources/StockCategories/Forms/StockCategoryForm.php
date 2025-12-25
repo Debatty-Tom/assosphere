@@ -5,6 +5,7 @@ namespace App\Hiker\Resources\StockCategories\Forms;
 use App\ColorsEnum;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Select\Select;
+use Hiker\Components\Fields\Switchfield\Switchfield;
 use Hiker\Components\Fields\Text\Text;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
@@ -32,7 +33,8 @@ class StockCategoryForm extends Form
                         ->placeholder('Select a color')
                         ->options(
                             $this->getColors()
-                        )
+                        ),
+                    Switchfield::make('Expiration', 'expiration'),
                 ])
         ];
     }

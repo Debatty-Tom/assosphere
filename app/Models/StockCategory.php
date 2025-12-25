@@ -2,17 +2,23 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StockCategory extends Model
 {
+    use HasResource;
     protected $fillable = [
         'name',
         'color',
     ];
+
+    protected $casts = [
+        'expiration_date' => 'boolean',
+    ];
+
     public function stockItems() : HasMany
     {
         return $this->hasMany(StockItem::class);
