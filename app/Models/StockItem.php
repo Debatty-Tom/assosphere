@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StockItem extends Model
 {
+    use HasResource;
     protected $fillable = [
         'name',
     ];

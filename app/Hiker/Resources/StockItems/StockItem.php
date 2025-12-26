@@ -63,6 +63,6 @@ class StockItem extends Resource
 
     public static function getDefaultOrderDirection(): string
     {
-        return 'desc';
+        return 'asc';
     }
 }

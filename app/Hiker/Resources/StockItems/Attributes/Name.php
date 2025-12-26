@@ -6,6 +6,7 @@ use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 class Name extends Attribute
 {
@@ -21,8 +22,8 @@ class Name extends Attribute
         return Text::make($resource->name ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder|Relation $query, string $direction): Builder|Relation
     {
-        return $query->orderBy('name', $direction);
+        return $query->orderBy('stock_items.name', $direction);
     }
 }
