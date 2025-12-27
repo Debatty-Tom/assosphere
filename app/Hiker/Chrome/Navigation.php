@@ -14,6 +14,7 @@ use App\Hiker\Resources\StockCategories\StockCategory;
 use App\Hiker\Resources\StockItems\StockItem;
 use App\Hiker\Resources\StockLocations\StockLocation;
 use App\Hiker\Resources\Talks\Talk;
+use App\Hiker\Resources\Tasks\Task;
 use App\Hiker\Resources\Users\User;
 use Hiker\Components\Chrome\SearchBtn;
 use Hiker\Components\Dropdown\Dropdown;
@@ -40,11 +41,19 @@ class Navigation extends NavigationConstructor
             $this->dashboard(),
             $this->search(),
             $this->organizationPicker(),
-
+            Group::make()
+                ->title('Administration')
+                ->links([
+                    Link::make('User management')
+                        ->icon('users')
+                        ->dropdown([
+                            Link::resource(User::class),
+                            Link::resource(Role::class),
+                        ])
+                ]),
             Group::make()
                 ->links([
                     Link::resource(Speaker::class),
-//                    Link::resource(Talk::class),
 //                    Link::resource(Organization::class),
                     Link::resource(Note::class),
                     Link::resource(Project::class),
@@ -55,23 +64,9 @@ class Navigation extends NavigationConstructor
                             Link::resource(StockCategory::class),
                             Link::resource(StockLocation::class),
                         ]),
-                    Link::resource(File::class)
+                    Link::resource(File::class),
+                    Link::resource(Task::class)
                 ]),
-            Group::make()
-                ->title('Website')
-                ->links([
-                    Link::resource(Article::class),
-                ]),
-            Group::make()
-                ->title('Administration')
-                ->links([
-                    Link::make('User management')
-                        ->icon('users')
-                        ->dropdown([
-                            Link::resource(User::class),
-                            Link::resource(Role::class),
-                        ])
-                ])
         ];
     }
 

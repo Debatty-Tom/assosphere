@@ -25,6 +25,11 @@ class Project extends Model
         return $this->hasMany(Note::class);
     }
 
+    public function assignments() : HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);

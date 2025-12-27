@@ -2,22 +2,35 @@
 
 namespace App\Models;
 
+use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Assignment extends Model
 {
+    use HasResource;
+
+    protected $table = 'assignments';
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
-    public function todo(): BelongsTo
+    public function task(): BelongsTo
     {
-        return $this->belongsTo(Todo::class);
+        return $this->belongsTo(Task::class);
     }
     public function assignedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_by');
+    }
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class);
+    }
+    public function projectEdition(): BelongsTo
+    {
+        return $this->belongsTo(ProjectEdition::class);
     }
     public function organization(): BelongsTo
     {

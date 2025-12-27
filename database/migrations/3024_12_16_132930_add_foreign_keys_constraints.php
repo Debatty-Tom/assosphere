@@ -19,10 +19,6 @@ return new class extends Migration
             $table->foreign('organization_id')->references('id')->on('organizations');
         });
 
-        Schema::table('assignments', function (Blueprint $table) {
-            $table->foreign('organization_id')->references('id')->on('organizations');
-        });
-
         Schema::table('notes', function (Blueprint $table) {
             $table->foreign('organization_id')->references('id')->on('organizations');
         });
@@ -75,6 +71,18 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('organization_id')->references('id')->on('organizations');
             $table->foreign('role_id')->references('id')->on('roles');
+        });
+
+        Schema::table('assignments', function (Blueprint $table) {
+            $table->foreign('task_id')->references('id')->on('tasks');
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->foreign('assigned_by')->references('id')->on('users');
+            $table->foreign('project_id')->references('id')->on('projects');
+            $table->foreign('project_edition_id')->references('id')->on('project_editions');
+        });
+
+        Schema::table('tasks', function (Blueprint $table) {
+            $table->foreign('organization_id')->references('id')->on('organizations');
         });
     }
 

@@ -36,6 +36,11 @@ class ProjectEdition extends Model
         return $this->hasMany(Note::class);
     }
 
+    public function assignments() : HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
     public function stockAssignments() : HasMany
     {
         return $this->hasMany(StockAssignment::class);

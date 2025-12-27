@@ -79,4 +79,9 @@ class Organization extends Model
     {
         return $this->hasMany(StockLocation::class);
     }
+
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class);
+    }
 }

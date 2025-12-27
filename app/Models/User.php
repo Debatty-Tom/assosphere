@@ -58,4 +58,11 @@ class User extends Authenticatable
             ->withPivot('role_id')
             ->withTimestamps();
     }
+
+    public function tasks(): BelongsToMany
+    {
+        return $this->belongsToMany(Task::class, Assignment::class)
+            ->withPivot('assigned_by')
+            ->withTimestamps();
+    }
 }

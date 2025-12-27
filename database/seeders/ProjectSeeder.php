@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Assignment;
 use App\Models\Note;
 use App\Models\Organization;
 use App\Models\Project;
+use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -30,6 +32,29 @@ class ProjectSeeder extends Seeder
                         'note' => 'Contacter la police locale et prévoir un agent de sécurité.',
                     ],
                 ],
+                'tasks' => [
+                    [
+                        'title' => 'Réserver les chalets',
+                        'description' => 'Contacter le fournisseur pour la location des chalets.',
+                    ],
+                    [
+                        'title' => 'Valider les exposants',
+                        'description' => 'Finaliser la liste des exposants participants.',
+                    ],
+                    [
+                        'title' => 'Installer les décorations',
+                        'description' => 'Mettre en place les illuminations et décorations de Noël.',
+                    ],
+                    [
+                        'title' => 'Planifier les animations',
+                        'description' => 'Définir les horaires des animations et spectacles.',
+                    ],
+                    [
+                        'title' => 'Organiser la sécurité',
+                        'description' => 'Coordonner les agents de sécurité et la police municipale.',
+                    ],
+                ]
+
             ],
             [
                 'name' => 'Fête de quartier',
@@ -48,6 +73,29 @@ class ProjectSeeder extends Seeder
                         'note' => 'Distribution de flyers et annonce sur les réseaux sociaux.',
                     ],
                 ],
+                'tasks' => [
+                    [
+                        'title' => 'Déposer la demande en mairie',
+                        'description' => 'Remplir et envoyer les documents d’autorisation.',
+                    ],
+                    [
+                        'title' => 'Commander le matériel',
+                        'description' => 'Réserver tables, bancs et barnums.',
+                    ],
+                    [
+                        'title' => 'Organiser la restauration',
+                        'description' => 'Prévoir le barbecue et la gestion des boissons.',
+                    ],
+                    [
+                        'title' => 'Recruter des bénévoles',
+                        'description' => 'Mobiliser les habitants pour aider à l’événement.',
+                    ],
+                    [
+                        'title' => 'Communiquer sur l’événement',
+                        'description' => 'Créer et distribuer les flyers et posts réseaux sociaux.',
+                    ],
+                ]
+
             ],
             [
                 'name' => 'Festival de musique en plein air',
@@ -66,6 +114,29 @@ class ProjectSeeder extends Seeder
                         'note' => 'Prévoir des bénévoles pour l’accueil et la billetterie.',
                     ],
                 ],
+                'tasks' => [
+                    [
+                        'title' => 'Sélectionner les artistes',
+                        'description' => 'Contacter les groupes et confirmer leur participation.',
+                    ],
+                    [
+                        'title' => 'Établir le planning',
+                        'description' => 'Organiser l’ordre et les horaires des concerts.',
+                    ],
+                    [
+                        'title' => 'Réserver la sonorisation',
+                        'description' => 'Louer le matériel de son et d’éclairage.',
+                    ],
+                    [
+                        'title' => 'Gérer la billetterie',
+                        'description' => 'Mettre en place la vente et le contrôle des billets.',
+                    ],
+                    [
+                        'title' => 'Prévoir la sécurité',
+                        'description' => 'Coordonner sécurité et secours.',
+                    ],
+                ]
+
             ],
             [
                 'name' => 'Brocante annuelle',
@@ -84,6 +155,28 @@ class ProjectSeeder extends Seeder
                         'note' => 'Mettre en place des déviations et barrières.',
                     ],
                 ],
+                'tasks' => [
+                    [
+                        'title' => 'Ouvrir les inscriptions',
+                        'description' => 'Mettre en ligne le formulaire pour les exposants.',
+                    ],
+                    [
+                        'title' => 'Attribuer les emplacements',
+                        'description' => 'Organiser le plan et numéroter les stands.',
+                    ],
+                    [
+                        'title' => 'Gérer la circulation',
+                        'description' => 'Installer barrières et déviations.',
+                    ],
+                    [
+                        'title' => 'Coordonner les bénévoles',
+                        'description' => 'Affecter les bénévoles aux zones.',
+                    ],
+                    [
+                        'title' => 'Nettoyage après l’événement',
+                        'description' => 'Prévoir le nettoyage du site.',
+                    ],
+                ]
             ],
             [
                 'name' => 'Soirée caritative',
@@ -102,6 +195,28 @@ class ProjectSeeder extends Seeder
                         'note' => 'Centraliser les dons et établir un bilan financier.',
                     ],
                 ],
+                'tasks' => [
+                    [
+                        'title' => 'Contacter les partenaires',
+                        'description' => 'Solliciter sponsors et partenaires locaux.',
+                    ],
+                    [
+                        'title' => 'Organiser le programme',
+                        'description' => 'Préparer discours, animations et enchères.',
+                    ],
+                    [
+                        'title' => 'Gérer la logistique',
+                        'description' => 'Réserver la salle, le matériel et le traiteur.',
+                    ],
+                    [
+                        'title' => 'Coordonner les bénévoles',
+                        'description' => 'Répartir les rôles le soir de l’événement.',
+                    ],
+                    [
+                        'title' => 'Clôturer le bilan financier',
+                        'description' => 'Centraliser les dons et établir le bilan.',
+                    ],
+                ]
             ],
         ];
 
@@ -113,7 +228,7 @@ class ProjectSeeder extends Seeder
             $project = Project::create([
                 'name' => $projectData['name'],
                 'description' => $projectData['description'],
-                'organization_id' => $organization = $organizations->random()->id,
+                'organization_id' => $organizationID = $organizations->random()->id,
             ]);
 
             foreach ($projectData['notes'] as $noteData) {
@@ -122,8 +237,30 @@ class ProjectSeeder extends Seeder
                     'note' => $noteData['note'],
                     'author_id' => $users->random()->id,
                     'project_id' => $project->id,
-                    'organization_id' => $organization,
+                    'organization_id' => $organizationID,
                 ]);
+            }
+
+            foreach ($projectData['tasks'] as $taskData) {
+                $task = Task::create([
+                    'title' => $taskData['title'],
+                    'description' => $taskData['description'],
+                    'date' => fake()->dateTimeBetween(now(), '+1 year'),
+                    'organization_id' => $organizationID,
+                ]);
+
+                $assigned_by = $users->random()->id;
+                $taskUsers = $users->random(2);
+
+                foreach ($taskUsers as $taskUser) {
+                    Assignment::create([
+                        'task_id' => $task->id,
+                        'user_id' => $taskUser->id,
+                        'assigned_by' => $assigned_by,
+                        'project_id' => $project->id,
+                        'project_edition_id' => null,
+                    ]);
+                }
             }
         }
     }

@@ -3,9 +3,7 @@
 namespace App\Hiker\Resources\Projects;
 
 use Hiker\Components\Icon\Icon;
-use Hiker\Components\Text\Text;
 use Hiker\Resource;
-use Hiker\Structures\Archive\Attribute;
 
 class Project extends Resource
 {
