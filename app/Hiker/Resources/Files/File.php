@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Hiker\Resources\Files;
+
+use Hiker\Components\Icon\Icon;
+use Hiker\Components\Text\Text;
+use Hiker\Resource;
+use Hiker\Structures\Archive\Attribute;
+
+class File extends Resource
+{
+    /**
+     * Get the resource singular display label
+     */
+    public static function singularLabel(): string
+    {
+        return 'File';
+    }
+
+    /**
+     * Get the resource plural display label
+     */
+    public static function pluralLabel(): string
+    {
+        return 'Files';
+    }
+
+    /**
+     * Get the resource's default icon
+     */
+    public static function icon(): Icon
+    {
+        return Icon::make('box');
+    }
+
+    /**
+     * Get the full list of available columns for display
+     */
+    public static function getAvailableColumns(): array
+    {
+        return [
+            Attributes\Label::class,
+        ];
+    }
+
+    /**
+     * Get the columns to be displayed by default
+     */
+    public static function getDefaultColumns(): array
+    {
+        return ['label'];
+    }
+
+    /**
+     * Get the default order by config
+     */
+    public static function getDefaultOrderColumn(): string
+    {
+        return 'label';
+    }
+}

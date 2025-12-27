@@ -3,8 +3,10 @@
 namespace App\Hiker\Chrome;
 
 use App\Hiker\Resources\Articles\Article;
+use App\Hiker\Resources\Files\File;
 use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\Organizations\Organization;
+use App\Hiker\Resources\Organizations\OrganizationFlows;
 use App\Hiker\Resources\Projects\Project;
 use App\Hiker\Resources\Roles\Role;
 use App\Hiker\Resources\Speakers\Speaker;
@@ -37,13 +39,11 @@ class Navigation extends NavigationConstructor
         return [
             $this->dashboard(),
             $this->search(),
-            Select::make('Organizations', 'organization')
-                ->placeholder('Select an organization')
-                ->rules(['required'])
-                ->options($this->getOrganizationsNames()),
+            $this->organizationPicker(),
+
             Group::make()
                 ->links([
-//                    Link::resource(Speaker::class),
+                    Link::resource(Speaker::class),
 //                    Link::resource(Talk::class),
 //                    Link::resource(Organization::class),
                     Link::resource(Note::class),
@@ -55,6 +55,7 @@ class Navigation extends NavigationConstructor
                             Link::resource(StockCategory::class),
                             Link::resource(StockLocation::class),
                         ]),
+                    Link::resource(File::class)
                 ]),
             Group::make()
                 ->title('Website')
@@ -95,6 +96,14 @@ class Navigation extends NavigationConstructor
         return [
             //
         ];
+    }
+
+    protected function organizationPicker()
+    {
+        return Select::make('Organizations', 'organization')
+            ->placeholder('Select an organization')
+            ->rules(['required'])
+            ->options($this->getOrganizationsNames());
     }
 
 }

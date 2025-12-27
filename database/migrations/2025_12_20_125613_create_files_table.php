@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('file_category_id');
             $table->string('src');
             $table->string('label');
+            $table->string('description');
             $table->unsignedBigInteger('organization_id');
             $table->timestamps();
         });
