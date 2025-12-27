@@ -7,12 +7,6 @@ use Hiker\Tracks\Roadmap;
 
 class RoleFlows extends FlowsRepository
 {
-    public function index(): Roadmap
-    {
-        return roadmap()
-            ->setTransitory()
-            ->show(Views\indexView::class);
-    }
     /**
      * Returns the "draft" roadmap definition.
      * Draft is only used by graphical UI clients and is used to prepare

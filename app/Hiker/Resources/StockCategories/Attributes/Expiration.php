@@ -2,6 +2,8 @@
 
 namespace App\Hiker\Resources\StockCategories\Attributes;
 
+use App\HasOrganization;
+use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
@@ -9,7 +11,9 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Expiration extends Attribute
 {
-    public $key = 'expiration';
+    use HasOrganization;
+
+    public $key = 'expiration_date';
 
     public function title(): string
     {
@@ -18,11 +22,15 @@ class Expiration extends Attribute
 
     public function component($resource): Component
     {
-        return Text::make($resource->expiration ?? null);
+        return $resource->expiration_date
+            ? Icon::make('checkmark')
+            : Icon::make('close');
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query->orderBy('expiration', $direction);
+        return $query
+            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
+            ->orderBy('expiration_date', $direction);
     }
 }

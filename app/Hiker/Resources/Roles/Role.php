@@ -47,7 +47,7 @@ class Role extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['name'];
+        return ['name', 'users'];
     }
 
     /**

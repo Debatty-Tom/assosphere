@@ -7,7 +7,6 @@ use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\Relation;
 
 class Items extends Attribute
 {
@@ -20,7 +19,7 @@ class Items extends Attribute
         return 'Items';
     }
 
-    public function eagerLoad(Relation $query): void
+    public function eagerLoad(Builder $query): void
     {
         $query->withCount([
             'stockItems' => fn ($q) => $q->forOrganization($this->getCurrentOrganization()->id),
@@ -34,6 +33,10 @@ class Items extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query->orderBy('items', $direction);
+        return $query
+            ->join('users', 'users.category_id', '=', 'categories.id')
+            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
+            ->groupBy('categories.id')
+            ->orderBy('users.name', $direction);
     }
 }

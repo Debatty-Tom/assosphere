@@ -7,12 +7,6 @@ use Hiker\Tracks\Roadmap;
 
 class StockCategoryFlows extends FlowsRepository
 {
-    public function index(): Roadmap
-    {
-        return roadmap()
-            ->setTransitory()
-            ->show(Views\indexView::class);
-    }
     public function draft(): Roadmap
     {
         return roadmap()

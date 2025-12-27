@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\StockCategories\Attributes;
 
+use App\HasOrganization;
 use Hiker\Components\Badge\Badge;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Color extends Attribute
 {
+    use HasOrganization;
+
     public $key = 'color';
 
     public function title(): string
@@ -26,6 +29,8 @@ class Color extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query->orderBy('color', $direction);
+        return $query
+            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
+            ->orderBy('color', $direction);
     }
 }

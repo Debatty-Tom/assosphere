@@ -2,14 +2,16 @@
 
 namespace App\Hiker\Resources\Tasks\Attributes;
 
+use App\HasOrganization;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\Relation;
 
 class Description extends Attribute
 {
+    use HasOrganization;
+
     public $key = 'description';
 
     public function title(): string
@@ -24,6 +26,8 @@ class Description extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query->orderBy('description', $direction);
+        return $query
+            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
+            ->orderBy('description', $direction);
     }
 }

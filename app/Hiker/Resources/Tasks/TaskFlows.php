@@ -7,13 +7,6 @@ use Hiker\Tracks\Roadmap;
 
 class TaskFlows extends FlowsRepository
 {
-    public function index(): Roadmap
-    {
-        return roadmap()
-            ->setTransitory()
-            ->show(Views\indexView::class);
-    }
-
     public function draft(): Roadmap
     {
         return roadmap()

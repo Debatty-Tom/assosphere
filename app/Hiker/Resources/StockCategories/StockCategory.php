@@ -42,6 +42,7 @@ class StockCategory extends Resource
             Attributes\Name::class,
             Attributes\Color::class,
             Attributes\Items::class,
+            Attributes\Expiration::class,
         ];
     }
 
@@ -50,7 +51,7 @@ class StockCategory extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['name', 'color', 'items'];
+        return ['name', 'color', 'items', 'expiration_date'];
     }
 
     /**

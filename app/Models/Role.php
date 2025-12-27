@@ -15,7 +15,7 @@ class Role extends Model
         return $this->belongsTo(Organization::class);
     }
 
-    public function userOrganizations(): HasMany
+    public function organizationUsers(): HasMany
     {
         return $this->hasMany(OrganizationUser::class);
     }
