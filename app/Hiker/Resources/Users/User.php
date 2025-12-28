@@ -2,6 +2,8 @@
 
 namespace App\Hiker\Resources\Users;
 
+use App\Models\OrganizationUser;
+use App\Models\Role;
 use Hiker\Resource;
 use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
@@ -44,6 +46,9 @@ class User extends Resource
             Attributes\Name::class,
             Attributes\Email::class,
             Attributes\Role::class,
+            Attribute::make('id', 'ID', function ($resource) {
+                return Text::make($resource->id);
+            }),
         ];
     }
 
@@ -52,7 +57,7 @@ class User extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['name', 'email', 'role'];
+        return [ 'id', 'name', 'email', 'role'];
     }
 
     /**
@@ -80,5 +85,14 @@ class User extends Resource
         return parent::searchResultComponent($search)
             ->label($this->model()->name)
             ->secondary($this->model()->email);
+    }
+
+    public function roleForOrganization(int $organizationId): ?Role
+    {
+        return $this->model()
+            ->organizations()
+            ->where('organization_id', $organizationId)
+            ->first()
+            ->pivot->role;
     }
 }

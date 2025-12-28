@@ -8,6 +8,13 @@ use Hiker\Tracks\Roadmap;
 
 class UserFlows extends FlowsRepository
 {
+    public function index(): Roadmap
+    {
+        return roadmap()
+            ->setTransitory()
+            ->show(Views\IndexView::class);
+    }
+
     /**
      * Returns the "draft" roadmap definition.
      * Draft is only used by graphical UI clients and is used to prepare
@@ -29,8 +36,8 @@ class UserFlows extends FlowsRepository
     public function create(): Roadmap
     {
         return roadmap()
-            //
-            ->chain('read');
+            ->save(Nodes\Save::class)
+            ->chain('index');
     }
 
     /**
@@ -42,7 +49,8 @@ class UserFlows extends FlowsRepository
     {
         return roadmap()
             ->setTransitory()
-            //
+            ->run(Nodes\PrepareUser::class)
+            ->show(Forms\EditForm::class)
             ->chain('update');
     }
 
@@ -54,7 +62,7 @@ class UserFlows extends FlowsRepository
     public function update(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Update::class)
             ->chain('read');
     }
 

@@ -2,13 +2,15 @@
 
 namespace App\Hiker\Resources\Users\Attributes;
 
+use App\HasOrganization;
 use Hiker\Components\Text\Text;
-use Illuminate\Contracts\Database\Eloquent\Builder;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 
 class Role extends Attribute
 {
+    use HasOrganization;
+
     public $key = 'role';
     public bool $orderable = false;
 
@@ -17,13 +19,12 @@ class Role extends Attribute
         return 'Role';
     }
 
-    public function eagerLoad(Builder $query): void
-    {
-        $query->with('role');
-    }
-
     public function component($resource): Component
     {
-        return Text::make($resource->role->name)->icon('shield');
+        return Text::make(
+            optional($resource->roleForOrganization(
+                $this->getCurrentOrganization()->id
+            ))->name
+        )->icon('shield');
     }
 }

@@ -2,14 +2,18 @@
 
 namespace App\Hiker\Resources\Users\Attributes;
 
+use App\HasOrganization;
 use Hiker\Components\Text\Text;
 use Illuminate\Database\Eloquent\Builder;
 use Hiker\Structures\Archive\Attribute;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Storage;
 use Hiker\Views\Component;
 
 class Name extends Attribute
 {
+    use HasOrganization;
+
     public $key = 'name';
 
     public function title(): string
@@ -23,8 +27,10 @@ class Name extends Attribute
             ->image(Storage::url('users/user-1.webp'));
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder
+    public function orderQuery(Builder|Relation $query, string $direction): Builder|Relation
     {
-        return $query->orderBy('name', $direction);
+        return $query
+            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
+            ->orderBy('name', $direction);
     }
 }
