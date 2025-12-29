@@ -26,8 +26,6 @@ class Date extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query
-            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
-            ->orderBy('date', $direction);
+        return $query->orderBy('date', $direction);
     }
 }

@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Hiker\Resources\Projects\Views\Tabs;
+
+use App\HasNote;
+use App\HasOrganization;
+use App\HasTask;
+use App\Hiker\Resources\Notes\Note;
+use App\Hiker\Resources\ProjectEditions\ProjectEdition;
+use App\Hiker\Resources\Tasks\Task;
+use Hiker\Components\Btn\Btn;
+use Hiker\Components\InnerTabs\InnerTab;
+use Hiker\Components\Layouts\Layout;
+use Hiker\Components\Section\Section;
+use Hiker\Components\Tableview\ResourceTable;
+use Hiker\Tracks\Trips\Trip;
+use Illuminate\Database\Eloquent\Model;
+
+class ProjectMainTab extends InnerTab
+{
+    use HasOrganization, HasNote, HasTask;
+
+    public function __construct()
+    {
+        parent::__construct('Project');
+
+        $this->label('Dashboard');
+    }
+
+    /**
+     * Return the template's components
+     */
+    public function components(Trip $trip): array
+    {
+        $project = $trip->resource()->model();
+
+        return [
+            Layout::make()
+                ->fullwidth()
+                ->sidebar()
+                ->main($this->main($project))
+                ->side($this->side($project))
+        ];
+    }
+
+    protected function main(Model $project): array
+    {
+        return [
+            Section::make('')
+                ->title('Editions')
+                ->button(
+                    Btn::make()->draft(new ProjectEdition)->data(['project_id' => $project->id])->label('New')
+                )
+                ->components([
+                    ResourceTable::make(ProjectEdition::class, $project, 'projectEditions')
+                        ->setComponentId('index')
+                        ->cta(ProjectEdition::class::hasRoadmap('draft'))
+                        ->addUrl(ProjectEdition::class)
+                ])
+        ];
+    }
+
+    protected function side(Model $project): array
+    {
+        return [
+            Section::make('Notes')
+                ->components($this->getResourceNotes($project))
+                ->button(
+                    Btn::make()->draft(new Note)->data(['project_id' => $project->id])->label('New')
+                ),
+            Section::make('Tasks')
+                ->components($this->getResourceTasks($project))
+                ->button(
+                    Btn::make()->draft(new Task)->data(['project_id' => $project->id])->label('New')
+                ),
+        ];
+    }
+}
