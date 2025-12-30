@@ -40,7 +40,6 @@ class AssignedBy extends Attribute
         return $query->select('tasks.*')
             ->join('assignments', 'assignments.task_id', '=', 'tasks.id')
             ->join('users', 'users.id', '=', 'assignments.assigned_by')
-            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
             ->groupBy('tasks.id')
             ->orderByRaw('MIN(users.name) ' . $direction);
     }

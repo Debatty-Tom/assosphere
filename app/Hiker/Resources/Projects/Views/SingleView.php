@@ -31,9 +31,9 @@ class SingleView extends TabbedResourceView
     public function tabs()
     {
         return [
-            Tabs\ProjectEditionMainTab::class,
-            Tabs\ProjectEditionTaskIndexTab::class,
-            Tabs\ProjectEditionNotesIndexTab::class,
+            Tabs\ProjectMainTab::class,
+            Tabs\ProjectTaskIndexTab::class,
+            Tabs\ProjectNotesIndexTab::class,
         ];
     }
 }

@@ -13,6 +13,7 @@ use App\Hiker\Resources\Speakers\Speaker;
 use App\Hiker\Resources\StockCategories\StockCategory;
 use App\Hiker\Resources\StockItems\StockItem;
 use App\Hiker\Resources\StockLocations\StockLocation;
+use App\Hiker\Resources\Stocks\Stock;
 use App\Hiker\Resources\Talks\Talk;
 use App\Hiker\Resources\Tasks\Task;
 use App\Hiker\Resources\Users\User;
@@ -57,6 +58,8 @@ class Navigation extends NavigationConstructor
 //                    Link::resource(Organization::class),
                     Link::resource(Note::class),
                     Link::resource(Project::class),
+                    Link::resource(Stock::class),
+
                     Link::make('Stock')
                         ->icon('users')
                         ->dropdown([

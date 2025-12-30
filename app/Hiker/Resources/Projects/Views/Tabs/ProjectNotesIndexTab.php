@@ -29,7 +29,7 @@ class ProjectNotesIndexTab extends InnerTab
             ResourceTable::make(Note::class)
                 ->setComponentId('index')
                 ->rowsQuery(function ($table) use ($resource) {
-                    return \App\Models\Note::query()
+                    return $table->prepareResourceQuery()
                         ->where('project_id', $resource->id);
                 })
                 ->cta(Note::class::hasRoadmap('draft'))

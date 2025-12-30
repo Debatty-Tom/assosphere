@@ -29,7 +29,7 @@ class ProjectTaskIndexTab extends InnerTab
             ResourceTable::make(Task::class)
                 ->setComponentId('index')
                 ->rowsQuery(function ($table) use ($resource) {
-                    return \App\Models\Task::query()
+                    return $table->prepareResourceQuery()
                         ->whereHas('assignments', function ($q) use ($resource) {
                             $q->where('project_id', $resource->id);
                         });

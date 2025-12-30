@@ -11,8 +11,6 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Color extends Attribute
 {
-    use HasOrganization;
-
     public $key = 'color';
 
     public function title(): string
@@ -29,8 +27,6 @@ class Color extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query
-            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
-            ->orderBy('color', $direction);
+        return $query->orderBy('color', $direction);
     }
 }

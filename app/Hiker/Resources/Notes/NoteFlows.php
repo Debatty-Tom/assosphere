@@ -7,6 +7,13 @@ use Hiker\Tracks\Roadmap;
 
 class NoteFlows extends FlowsRepository
 {
+    public function index(): Roadmap
+    {
+        return roadmap()
+            ->setTransitory()
+            ->show(Views\IndexView::class);
+    }
+
     public function draft(): Roadmap
     {
         return roadmap()

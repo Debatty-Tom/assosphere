@@ -11,8 +11,6 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Expiration extends Attribute
 {
-    use HasOrganization;
-
     public $key = 'expiration_date';
 
     public function title(): string
@@ -29,8 +27,6 @@ class Expiration extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query
-            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
-            ->orderBy('expiration_date', $direction);
+        return $query->orderBy('expiration_date', $direction);
     }
 }

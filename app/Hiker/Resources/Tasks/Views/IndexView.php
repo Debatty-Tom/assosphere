@@ -14,8 +14,12 @@ class IndexView extends ResourceIndex
 
     protected function getTableview(Trip $trip)
     {
-        return ResourceTable::make(Task::class, $this->getCurrentOrganization(), 'tasks')
+        return ResourceTable::make(Task::class)
             ->setComponentId('task-index')
+            ->rowsQuery(function ($table) {
+                return $table->prepareResourceQuery()
+                        ->where('organization_id', $this->getCurrentOrganization()->id);
+            })
             ->keyBy($trip->resource()::newModel()->getKeyName())
             ->cta($trip->resource()::hasRoadmap('draft'))
             ->addUrl($this->getDraftUrl($trip))

@@ -10,8 +10,6 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Name extends Attribute
 {
-    use HasOrganization;
-
     public $key = 'name';
 
     public function title(): string
@@ -26,8 +24,6 @@ class Name extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query
-            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
-            ->orderBy('name', $direction);
+        return $query->orderBy('name', $direction);
     }
 }

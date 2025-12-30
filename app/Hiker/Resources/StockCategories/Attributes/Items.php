@@ -35,7 +35,6 @@ class Items extends Attribute
     {
         return $query
             ->join('users', 'users.category_id', '=', 'categories.id')
-            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
             ->groupBy('categories.id')
             ->orderBy('users.name', $direction);
     }

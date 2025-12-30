@@ -15,6 +15,8 @@ class Users extends Attribute
 
     public $key = 'users';
 
+    public bool $orderable = false;
+
     public function title(): string
     {
         return 'Users';
@@ -35,15 +37,4 @@ class Users extends Attribute
     {
         return Text::make($resource->users_count ?? null)->icon('users');
     }
-
-    public function orderQuery(Builder|Relation $query, string $direction): Builder|Relation
-    {
-        return $query
-            ->leftJoin('organization_user', 'organization_user.role_id', '=', 'roles.id')
-            ->where('organization_user.organization_id', $this->getCurrentOrganization()->id)
-            ->select('roles.*')
-            ->groupBy('roles.id')
-            ->orderByRaw('COUNT(organization_user.user_id) ' . $direction);
-    }
-
 }

@@ -9,6 +9,8 @@ use Hiker\Components\Actions\Action;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Card\Card;
 use Hiker\Components\Card\Modifiers\CardPadding;
+use Hiker\Components\DisplayFields\DisplayIconfield\DisplayIconfield;
+use Hiker\Components\FileCard\FileCard;
 use Hiker\Components\Header\Header;
 use Hiker\Components\HStack\HStack;
 use Hiker\Components\Layouts\Layout;
@@ -28,6 +30,7 @@ class IndexView extends ResourceIndex
     {
         return [
             Layout::make([])
+                ->fullWidth()
                 ->sidebar()
                 ->header([$this->getHeader($trip)])
                 ->main($this->getTableview($trip))
@@ -56,24 +59,25 @@ class IndexView extends ResourceIndex
                 'deleted_filter' => request()->input('index-deleted_filter'),
             ]),
 
-//            ResourceList::make(File::class, new(File::class), $this->getCurrentOrganization(), 'files')
-//                ->title('Attachments')
+//            ResourceList::make(File::class, new(File::class))
 //                ->row(FileCard::class)
 //                ->paginate(20)
 //                ->each(function ($card, $file) {
 //                    $card->path($file->fullpath)
 //                        ->filename($file->label)
 //                        ->actions($this->getFileActions($file))
-//                        ->icon(DisplayIconfield::make('file-pdf'))
 //                        ->size(Filesize::bytesToHuman($file->size))
-//                        ->date('Updated '.$file->updated_at->diffForHumans());
+//                        ->date('Updated ' . $file->updated_at->diffForHumans());
 //                })
-//                ->rowsQuery(function ($list) {
-//                    return $list->prepareResourceQuery()->latest();
+//                ->rowsQuery(function ($table) {
+//                    return \App\Models\File::query()
+//                        ->whereHas('organization', function ($q) {
+//                            $q->where('organization_id', $this->getCurrentOrganization()->id);
+//                        });
 //                })
 //                ->rowsUrl(function ($file) {
 //                    return route('hiker.client.resource.read', $file->parameters());
-//                }),
+//                })
         ];
     }
 
