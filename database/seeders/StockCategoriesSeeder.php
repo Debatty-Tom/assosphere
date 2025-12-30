@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\AlertType;
 use App\Models\Organization;
+use App\Models\StockAlert;
 use App\Models\StockCategory;
 use App\Models\StockItem;
+use App\Models\StockLot;
 use Illuminate\Database\Seeder;
 
 class StockCategoriesSeeder extends Seeder
@@ -107,11 +110,19 @@ class StockCategoriesSeeder extends Seeder
                 }
 
                 foreach ($items as $itemName) {
-                    StockItem::create([
+                    $stockItem = StockItem::create([
                         'name' => $itemName,
                         'stock_category_id' => $category->id,
                         'organization_id' => $organization->id,
                     ]);
+
+                    if ($stockItem->id === 3) {
+                        StockAlert::create([
+                            'type' => AlertType::Item,
+                            'stock_item_id' => $stockItem->id,
+                            'organization_id' => $organization->id,
+                        ]);
+                    }
                 }
             }
 

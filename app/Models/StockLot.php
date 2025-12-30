@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StockLot extends Model
 {
@@ -28,5 +29,10 @@ class StockLot extends Model
     public function stockAssignment() : BelongsTo
     {
         return $this->belongsTo(StockAssignment::class);
+    }
+
+    public function stockAlerts() : HasMany
+    {
+        return $this->hasMany(StockAlert::class);
     }
 }

@@ -34,4 +34,9 @@ class StockItem extends Model
     {
         return $this->belongsTo(Organization::class);
     }
+
+    public function stockAlerts() : HasMany
+    {
+        return $this->hasMany(StockAlert::class);
+    }
 }

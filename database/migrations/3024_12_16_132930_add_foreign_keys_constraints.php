@@ -89,6 +89,13 @@ return new class extends Migration
         Schema::table('tasks', function (Blueprint $table) {
             $table->foreign('organization_id')->references('id')->on('organizations');
         });
+
+        Schema::table('stock_alerts', function (Blueprint $table) {
+            $table->foreign('stock_lot_id')->references('id')->on('stock_lots');
+            $table->foreign('stock_item_id')->references('id')->on('stock_items');
+            $table->foreign('project_edition_id')->references('id')->on('project_editions');
+            $table->foreign('organization_id')->references('id')->on('organizations');
+        });
     }
 
     /**

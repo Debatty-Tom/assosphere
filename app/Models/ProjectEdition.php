@@ -45,4 +45,9 @@ class ProjectEdition extends Model
     {
         return $this->hasMany(StockAssignment::class);
     }
+
+    public function stockAlerts() : HasMany
+    {
+        return $this->hasMany(StockAlert::class);
+    }
 }

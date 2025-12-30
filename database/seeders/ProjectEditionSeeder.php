@@ -2,10 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\AlertType;
 use App\Models\Assignment;
 use App\Models\Note;
 use App\Models\Project;
 use App\Models\ProjectEdition;
+use App\Models\StockAlert;
+use App\Models\StockLot;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -190,6 +193,37 @@ class ProjectEditionSeeder extends Seeder
                             'project_edition_id' => $edition->id,
                         ]);
                     }
+                }
+
+                if ($edition->id === 5){
+                    $quantity = random_int(1, 100);
+
+                    $stockItem = $organization->stockItems()
+                        ->inRandomOrder()
+                        ->first();
+
+                    $stockLocation = $organization->stockLocations()
+                        ->inRandomOrder()
+                        ->first();
+
+                    $expirationDate = $stockItem->stockCategory?->expiration_date
+                        ? fake()->dateTimeBetween(now(), '+2 years')
+                        : null;
+
+                    $stockLot = StockLot::create([
+                        'stock_item_id' => $stockItem->id,
+                        'stock_location_id' => $stockLocation->id,
+                        'quantity' => $quantity,
+                        'expiration_date' => $expirationDate,
+                        'organization_id' => $organization->id,
+                    ]);
+
+                    StockAlert::create([
+                        'type' => AlertType::ProjectEdition,
+                        'stock_lot_id' => $stockLot->id,
+                        'project_edition_id' => $edition->id,
+                        'organization_id' => $organization->id,
+                    ]);
                 }
             }
         }

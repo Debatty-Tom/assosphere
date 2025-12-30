@@ -2,16 +2,20 @@
 
 namespace App\Hiker\Resources\Stocks\Views\Tabs;
 
+use App\AlertType;
 use App\HasNote;
 use App\HasOrganization;
 use App\HasTask;
 use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\Tasks\Task;
+use App\Models\StockAlert;
+use App\Models\StockAssignment;
 use App\Models\StockCategory;
 use App\Models\StockItem;
 use App\Models\StockLocation;
 use App\Models\StockLot;
+use Carbon\Carbon;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Card\Card;
 use Hiker\Components\Grid\Grid;
@@ -70,14 +74,65 @@ class StockDashboardTab extends InnerTab
     {
         $cards = [];
 
+        $stockAlerts = StockAlert::where('organization_id', $this->getCurrentOrganization()->id)->limit(3)->get();
+
+        foreach ($stockAlerts as $alert) {
+            $cards[] = $this->alertCard($alert);
+        }
+
         return $cards;
     }
 
-    protected function alertCard(): Card
+    protected function alertCard(StockAlert $alert): Card
     {
-        return Card::make([
+        $data = $this->getAlertCardData($alert);
 
-        ]);
+        return Card::make([
+            HStack::make([
+                $data['icon'],
+                VStack::make([
+                    Text::make($data['title']),
+                    Text::make($data['description']),
+                ]),
+            ])->justify('start'),
+        ])->css(['background-color' => $data['bg-color'], 'color' => $data['color'], 'width' => '100%', 'max-width' => '33%']);
+    }
+
+    protected function getAlertCardData(StockAlert $alert): array
+    {
+        $data = [];
+        $itemCount = 0;
+
+        $type = $alert->type;
+        $stockLot = $alert->stockLot;
+        $stockItem = $alert->stockItem;
+        $projectEdition = $alert->projectEdition;
+
+        if ($type === AlertType::Item->name) {
+            foreach (StockLot::where('stock_item_id', $stockItem->id)->get() as $lot) {
+                $itemCount += $lot->quantity;
+            }
+
+            $data['title'] = 'Low stock';
+            $data['description'] = 'There is only ' . $itemCount . ' ' . $stockItem->name;
+            $data['icon'] = Icon::make('box');
+            $data['color'] = '#1447E6';
+            $data['bg-color'] = '#BEDBFF';
+        } elseif ($type === AlertType::Expiration->name) {
+            $data['title'] = 'Nearly expired items';
+            $data['description'] = $stockLot->quantity . ' of ' . $stockLot->stockItem->stockCategory->name . ' expire in ' . Carbon::parse($stockLot->expiration_date)->diffForHumans();
+            $data['icon'] = Icon::make("alert-circle");
+            $data['color'] = '#C10007';
+            $data['bg-color'] = '#F54900';
+        } elseif ($type === AlertType::ProjectEdition->name) {
+            $data['title'] = 'Missing items';
+            $data['description'] = 'There is still ' . $stockLot->quantity . ' ' . $stockLot->stockItem->name . ' to buy for the project: ' . $projectEdition->project->name;
+            $data['icon'] = Icon::make('alert-circle');
+            $data['color'] = '#A65F00';
+            $data['bg-color'] = '#FEFCE8';
+        }
+
+        return $data;
     }
 
     protected function getStockLocationsCardSection(): Card
@@ -121,7 +176,7 @@ class StockDashboardTab extends InnerTab
         return Card::make([
             Header::make()->title($title)->css(['margin-bottom' => '0']),
             HStack::make($cards)->justify('start'),
-        ])->css(['background-color' => '#E5E5E5']);
+        ]);
     }
 
     protected function getSummaryCardsSection(): HStack
