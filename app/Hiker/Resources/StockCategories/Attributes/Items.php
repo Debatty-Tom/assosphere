@@ -14,6 +14,8 @@ class Items extends Attribute
 
     public $key = 'items';
 
+    public bool $orderable = false;
+
     public function title(): string
     {
         return 'Items';
@@ -29,13 +31,5 @@ class Items extends Attribute
     public function component($resource): Component
     {
         return Text::make($resource->stock_items_count)->icon('box');
-    }
-
-    public function orderQuery(Builder $query, string $direction): Builder
-    {
-        return $query
-            ->join('users', 'users.category_id', '=', 'categories.id')
-            ->groupBy('categories.id')
-            ->orderBy('users.name', $direction);
     }
 }

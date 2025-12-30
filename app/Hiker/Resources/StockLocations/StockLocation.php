@@ -6,6 +6,7 @@ use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
 use Hiker\Resource;
 use Hiker\Structures\Archive\Attribute;
+use Illuminate\Database\Eloquent\Builder;
 
 class StockLocation extends Resource
 {
@@ -57,5 +58,10 @@ class StockLocation extends Resource
     public static function getDefaultOrderColumn(): string
     {
         return 'name';
+    }
+
+    public static function indexQuery($query): Builder
+    {
+        return $query->where('stock_locations.organization_id', auth()->user()?->currentOrganization?->id);
     }
 }

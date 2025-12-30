@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\Tasks;
 
 use Hiker\Components\Icon\Icon;
 use Hiker\Resource;
+use Illuminate\Database\Eloquent\Builder;
 
 class Task extends Resource
 {
@@ -65,4 +66,9 @@ class Task extends Resource
     {
         return 'desc';
     }
+
+//    public static function indexQuery($query): Builder
+//    {
+//        return $query->where('tasks.organization_id', auth()->user()?->currentOrganization?->id);
+//    }
 }

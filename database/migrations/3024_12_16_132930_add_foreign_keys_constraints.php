@@ -11,6 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::table('users', function (Blueprint $table) {
+            $table->foreign('current_organization_id')->references('id')->on('organizations');
+            $table->foreign('default_organization_id')->references('id')->on('organizations');
+        });
+
         Schema::table('roles', function (Blueprint $table) {
             $table->foreign('organization_id')->references('id')->on('organizations');
         });

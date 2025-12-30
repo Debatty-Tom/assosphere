@@ -6,6 +6,7 @@ use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
 use Hiker\Resource;
 use Hiker\Structures\Archive\Attribute;
+use Illuminate\Database\Eloquent\Builder;
 
 class StockCategory extends Resource
 {
@@ -60,5 +61,10 @@ class StockCategory extends Resource
     public static function getDefaultOrderColumn(): string
     {
         return 'id';
+    }
+
+    public static function indexQuery($query): Builder
+    {
+        return $query->where('stock_categories.organization_id', auth()->user()?->currentOrganization?->id);
     }
 }

@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\Roles;
 
 use Hiker\Resource;
 use Hiker\Components\Icon\Icon;
+use Illuminate\Database\Eloquent\Builder;
 
 class Role extends Resource
 {
@@ -56,5 +57,10 @@ class Role extends Resource
     public static function getDefaultOrderColumn(): string
     {
         return 'name';
+    }
+
+    public static function indexQuery($query): Builder
+    {
+        return $query->where('roles.organization_id', auth()->user()?->currentOrganization?->id);
     }
 }

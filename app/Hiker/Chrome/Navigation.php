@@ -59,14 +59,6 @@ class Navigation extends NavigationConstructor
                     Link::resource(Note::class),
                     Link::resource(Project::class),
                     Link::resource(Stock::class),
-
-                    Link::make('Stock')
-                        ->icon('users')
-                        ->dropdown([
-                            Link::resource(StockItem::class),
-                            Link::resource(StockCategory::class),
-                            Link::resource(StockLocation::class),
-                        ]),
                     Link::resource(File::class),
                     Link::resource(Task::class)
                 ]),

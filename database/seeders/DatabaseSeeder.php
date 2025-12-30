@@ -13,14 +13,11 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(OrganizationSeeder::class);
         $this->call(UsersSeeder::class);
-        $this->call(RolesSeeder::class);
-        $this->call(OrganizationUserSeeder::class);
         $this->call(ProjectSeeder::class);
 //        $this->call(NotesSeeder::class);
         $this->call(ProjectEditionSeeder::class);
         $this->call(StockLocationsSeeder::class);
         $this->call(StockCategoriesSeeder::class);
-        $this->call(StockItemsSeeder::class);
         $this->call(StockLotsSeeder::class);
         $this->call(StockAssignmentsSeeder::class);
 

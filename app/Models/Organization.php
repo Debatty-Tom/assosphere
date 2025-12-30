@@ -84,4 +84,14 @@ class Organization extends Model
     {
         return $this->hasMany(Task::class);
     }
+
+    public function currentUsers(): HasMany
+    {
+        return $this->hasMany(User::class, 'current_organization_id');
+    }
+
+    public function defaultUsers(): HasMany
+    {
+        return $this->hasMany(User::class, 'default_organization_id');
+    }
 }

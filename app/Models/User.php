@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Hiker\Models\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
@@ -64,5 +65,15 @@ class User extends Authenticatable
         return $this->belongsToMany(Task::class, Assignment::class)
             ->withPivot('assigned_by')
             ->withTimestamps();
+    }
+
+    public function currentOrganization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class, 'current_organization_id');
+    }
+
+    public function defaultOrganization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class, 'default_organization_id');
     }
 }

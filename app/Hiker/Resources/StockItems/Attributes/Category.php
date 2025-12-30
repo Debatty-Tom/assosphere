@@ -30,8 +30,8 @@ class Category extends Attribute
     public function orderQuery(Builder $query, string $direction): Builder
     {
         return $query
-            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
-            ->join('stock_categories', 'stock_categories.id', '=', 'stock_items.category_id')
+            ->select('stock_items.*')
+            ->join('stock_categories', 'stock_categories.id', '=', 'stock_items.stock_category_id')
             ->orderBy('stock_categories.name', $direction);
     }
 }

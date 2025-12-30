@@ -14,6 +14,6 @@ trait HasOrganization
     }
     public function getCurrentOrganization(): Organization
     {
-        return Auth::user()->organizations()->first();
+        return Auth::user()->currentOrganization;
     }
 }

@@ -27,8 +27,6 @@ class Name extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query
-            ->where('organization_id', '=', $this->getCurrentOrganization()->id)
-            ->orderBy('stock_items.name', $direction);
+        return $query->orderBy('stock_items.name', $direction);
     }
 }

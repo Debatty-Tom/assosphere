@@ -14,7 +14,7 @@ class StockLocation extends Model
     ];
     public function stockLots() : HasMany
     {
-        return $this->hasMany(StockItem::class);
+        return $this->hasMany(StockLot::class);
     }
 
     public function organization(): BelongsTo
