@@ -23,6 +23,7 @@ class StockLocationsSeeder extends Seeder
         foreach ($organizations as $organization) {
             StockLocation::create([
                 'name' => $locations[random_int(0, 4)],
+                'address' => fake()->address,
                 'organization_id' => $organization->id,
             ]);
         }
