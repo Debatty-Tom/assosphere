@@ -43,6 +43,7 @@ class StockItem extends Resource
         return [
             Attributes\Name::class,
             Attributes\Category::class,
+            Attributes\ItemCount::class,
         ];
     }
 
@@ -51,7 +52,7 @@ class StockItem extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['name', 'category'];
+        return ['name', 'category', 'item_count'];
     }
 
     /**
