@@ -2,34 +2,23 @@
 
 namespace App\Hiker\Chrome;
 
-use App\Hiker\Resources\Articles\Article;
+use App\HasOrganization;
 use App\Hiker\Resources\Files\File;
 use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\Organizations\Organization;
-use App\Hiker\Resources\Organizations\OrganizationFlows;
 use App\Hiker\Resources\Projects\Project;
 use App\Hiker\Resources\Roles\Role;
 use App\Hiker\Resources\Speakers\Speaker;
-use App\Hiker\Resources\StockCategories\StockCategory;
-use App\Hiker\Resources\StockItems\StockItem;
-use App\Hiker\Resources\StockLocations\StockLocation;
 use App\Hiker\Resources\Stocks\Stock;
-use App\Hiker\Resources\Talks\Talk;
 use App\Hiker\Resources\Tasks\Task;
 use App\Hiker\Resources\Users\User;
-use Hiker\Components\Chrome\SearchBtn;
-use Hiker\Components\Dropdown\Dropdown;
-use Hiker\Components\Dropdown\Section;
-use Hiker\Components\Fields\Select\Select;
-use Hiker\Components\Icon\Icon;
 use Hiker\Components\Navigation\Group;
 use Hiker\Components\Navigation\Link;
 use Hiker\Components\Navigation\NavigationConstructor;
-use Illuminate\Support\Facades\Log;
 
 class Navigation extends NavigationConstructor
 {
-    public array $organizationsNames = [];
+    use HasOrganization;
 
     /**
      * Return the navigation items
@@ -65,17 +54,6 @@ class Navigation extends NavigationConstructor
         ];
     }
 
-    public function getOrganizationsNames(): array
-    {
-        $organizations = \App\Models\Organization::all();
-        $names = [];
-        foreach ($organizations as $organization) {
-            $value = $organization->name;
-            $names[$value] = $value;
-        }
-        return $names;
-    }
-
     /**
      * Return the sticky navigation items
      *
@@ -90,10 +68,27 @@ class Navigation extends NavigationConstructor
 
     protected function organizationPicker()
     {
-        return Select::make('Organizations', 'organization')
-            ->placeholder('Select an organization')
-            ->rules(['required'])
-            ->options($this->getOrganizationsNames());
+        return Group::make()
+            ->links([
+                Link::make('Organizations')
+                    ->icon('users')
+                    ->dropdown($this->getOrganizationsLinks())
+            ]);
     }
 
+    protected function getOrganizationsLinks(): array
+    {
+        $links = [];
+
+        foreach ($this->getUserOrganizations() as $organization) {
+            $links[] = Link::make(
+                $organization->name,
+            )
+                ->activity('dashboard')
+                ->flow(new Organization, 'switch')
+                ->data(['organization' => $organization]);
+        };
+
+        return $links;
+    }
 }

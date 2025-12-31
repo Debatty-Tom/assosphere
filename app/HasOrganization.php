@@ -10,7 +10,7 @@ trait HasOrganization
 {
     public function getUserOrganizations(): Collection
     {
-        return Organization::where('user_id', Auth::id())->get();
+        return Auth::user()->organizations;
     }
     public function getCurrentOrganization(): Organization
     {
