@@ -106,7 +106,6 @@ class StockDashboardTab extends InnerTab
         $type = $alert->type;
         $stockLot = $alert->stockLot;
         $stockItem = $alert->stockItem;
-        $projectEdition = $alert->projectEdition;
 
         if ($type === AlertType::Item->name) {
             foreach (StockLot::where('stock_item_id', $stockItem->id)->get() as $lot) {
@@ -123,10 +122,10 @@ class StockDashboardTab extends InnerTab
             $data['description'] = $stockLot->quantity . ' of ' . $stockLot->stockItem->stockCategory->name . ' expire in ' . Carbon::parse($stockLot->expiration_date)->diffForHumans();
             $data['icon'] = Icon::make("alert-circle");
             $data['color'] = '#C10007';
-            $data['bg-color'] = '#F54900';
+            $data['bg-color'] = '#FFC9C9';
         } elseif ($type === AlertType::ProjectEdition->name) {
             $data['title'] = 'Missing items';
-            $data['description'] = 'There is still ' . $stockLot->quantity . ' ' . $stockLot->stockItem->name . ' to buy for the project: ' . $projectEdition->project->name;
+            $data['description'] = 'There is still ' . $stockLot->quantity . ' ' . $stockLot->stockItem->name . ' to buy';
             $data['icon'] = Icon::make('alert-circle');
             $data['color'] = '#A65F00';
             $data['bg-color'] = '#FEFCE8';
