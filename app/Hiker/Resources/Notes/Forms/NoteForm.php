@@ -28,16 +28,26 @@ class NoteForm extends Form
     {
         return [
             Step::make('ProjectEdition', 'project_edition')
-                ->fields([
+                ->fields(array_merge([
                     Text::make('Title', 'title'),
                     Textarea::make('Note', 'note'),
-                    Select::make('Linked project', 'project')
-                        ->emptyOption('Not link to a project')
-                        ->options($this->getOrganizationProjects()),
-                    Select::make('Linked project edition', 'project_edition')
-                        ->emptyOption('Not link to a project edition')
-                        ->options($this->getOrganizationProjectEditions())
-                ])
+                ], $this->getSelects($bag)))
+        ];
+    }
+
+    protected function getSelects(Baggage $bag): array
+    {
+        if ($bag->project_edition_id || $bag->project_id) {
+            return [];
+        }
+
+        return [
+            Select::make('Linked project', 'project_id')
+                ->emptyOption('Not link to a project')
+                ->options($this->getOrganizationProjects()),
+            Select::make('Linked project edition', 'project_edition_idw')
+                ->emptyOption('Not link to a project edition')
+                ->options($this->getOrganizationProjectEditions())
         ];
     }
 }

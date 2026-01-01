@@ -27,8 +27,8 @@ class Save extends Node implements Saveable
         $this->model->title = $bag->title;
         $this->model->note = $bag->note;
         $this->model->author_id = $trip->user()->id;
-        $this->model->project_id = $bag->project ?? null;
-        $this->model->project_edition_id = $bag->project_edition ?? null;
+        $this->model->project_id = $bag->project_id ?? null;
+        $this->model->project_edition_id = $bag->project_edition_id ?? null;
         $this->model->organization_id = $this->getCurrentOrganization()->id;
 
         $this->model->save();
