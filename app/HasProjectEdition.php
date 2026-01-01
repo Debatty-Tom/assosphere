@@ -11,4 +11,11 @@ trait HasProjectEdition
     {
         return ProjectEdition::with('project', 'stockAssignments')->findOrFail($model->id ?? $this->resource->id());
     }
+
+    protected function getProjectEditionName(ProjectEdition $projectEdition): string
+    {
+        $project = $projectEdition->project;
+
+        return $project->name . ' - ' . $projectEdition->date->format('d-m-Y');
+    }
 }

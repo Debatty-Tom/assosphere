@@ -2,7 +2,9 @@
 
 namespace App\Hiker\Resources\Notes\Forms;
 
+use App\HasOrganization;
 use Hiker\Components\Editor\Step;
+use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\Fields\Text\Text;
 use Hiker\Components\Fields\Textarea\Textarea;
 use Hiker\Nodes\Form;
@@ -10,6 +12,7 @@ use Hiker\Tracks\Baggage;
 
 class NoteForm extends Form
 {
+    use HasOrganization;
     /**
      * Get the form's subject line
      */
@@ -28,6 +31,12 @@ class NoteForm extends Form
                 ->fields([
                     Text::make('Title', 'title'),
                     Textarea::make('Note', 'note'),
+                    Select::make('Linked project', 'project')
+                        ->emptyOption('Not link to a project')
+                        ->options($this->getOrganizationProjects()),
+                    Select::make('Linked project edition', 'project_edition')
+                        ->emptyOption('Not link to a project edition')
+                        ->options($this->getOrganizationProjectEditions())
                 ])
         ];
     }

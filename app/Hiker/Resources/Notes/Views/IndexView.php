@@ -15,12 +15,6 @@ class IndexView extends ResourceIndex
     {
         return ResourceTable::make($trip->resource())
             ->setComponentId('index')
-            ->rowsQuery(function ($table) {
-                return $table->prepareResourceQuery()
-                    ->whereHas('organization', function ($q) {
-                        $q->where('organization_id', $this->getCurrentOrganization()->id);
-                    });
-            })
             ->cta($trip->resource()::hasRoadmap('draft'))
             ->addUrl($this->getDraftUrl($trip));
     }

@@ -12,8 +12,33 @@ trait HasOrganization
     {
         return Auth::user()->organizations;
     }
+
     public function getCurrentOrganization(): Organization
     {
         return Auth::user()->currentOrganization;
+    }
+
+    protected function getOrganizationProjects(): array
+    {
+        $projects = [];
+
+        foreach ($this->getCurrentOrganization()->projects as $project) {
+            $projects[$project->id] = $project->name;
+        }
+
+        return $projects;
+    }
+
+    protected function getOrganizationProjectEditions(): array
+    {
+        $projectEditions = [];
+
+        foreach ($this->getCurrentOrganization()->projects as $project) {
+            foreach ($project->projectEditions as $edition) {
+                $projectEditions[$edition->id] = $project->name . ' - ' . $edition->date->format('d-m-Y');
+            }
+        }
+
+        return $projectEditions;
     }
 }

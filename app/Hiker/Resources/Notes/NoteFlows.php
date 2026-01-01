@@ -55,14 +55,15 @@ class NoteFlows extends FlowsRepository
     public function remove(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\DeleteForm::class)
             ->chain('delete');
     }
 
     public function delete(): Roadmap
     {
         return roadmap()
-            //
+            ->run(Nodes\Delete::class)
             ->chain('index');
     }
 }
