@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\Projects\Views\Tabs;
 
 use App\HasNote;
 use App\HasOrganization;
+use App\HasResourceTable;
 use App\HasTask;
 use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
@@ -13,12 +14,13 @@ use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Layouts\Layout;
 use Hiker\Components\Section\Section;
 use Hiker\Components\Tableview\ResourceTable;
+use Hiker\Resource;
 use Hiker\Tracks\Trips\Trip;
 use Illuminate\Database\Eloquent\Model;
 
 class ProjectMainTab extends InnerTab
 {
-    use HasOrganization, HasNote, HasTask;
+    use HasOrganization, HasNote, HasTask, HasResourceTable;
 
     public function __construct()
     {
@@ -33,6 +35,8 @@ class ProjectMainTab extends InnerTab
     public function components(Trip $trip): array
     {
         $project = $trip->resource()->model();
+
+        $trip->baggage()->setAttribute('project_id', $project->id);
 
         return [
             Layout::make()
@@ -55,7 +59,7 @@ class ProjectMainTab extends InnerTab
                     ResourceTable::make(ProjectEdition::class, $project, 'projectEditions')
                         ->setComponentId('index')
                         ->cta(ProjectEdition::class::hasRoadmap('draft'))
-                        ->addUrl(ProjectEdition::class)
+                        ->addUrl($this->getDraftUrl(new ProjectEdition, ['project_id' => $project->id]))
                 ])
         ];
     }

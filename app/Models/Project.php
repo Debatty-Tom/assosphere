@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends Model
 {
-    use HasResource;
+    use HasResource, SoftDeletes;
     protected $fillable = [
         'name',
         'description',
@@ -18,17 +19,17 @@ class Project extends Model
 
     public function projectEditions() : HasMany
     {
-        return $this->hasMany(ProjectEdition::class);
+        return $this->hasMany(ProjectEdition::class)->withTrashed();
     }
 
     public function notes() : HasMany
     {
-        return $this->hasMany(Note::class);
+        return $this->hasMany(Note::class)->withTrashed();
     }
 
     public function assignments() : HasMany
     {
-        return $this->hasMany(Assignment::class);
+        return $this->hasMany(Assignment::class)->withTrashed();
     }
 
     public function organization(): BelongsTo
@@ -41,6 +42,6 @@ class Project extends Model
         return $this->belongsToMany(
             Task::class,
             'assignments'
-        );
+        )->withTrashed();
     }
 }

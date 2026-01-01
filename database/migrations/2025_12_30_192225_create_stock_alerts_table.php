@@ -19,6 +19,7 @@ return new class extends Migration
             $table->unsignedBigInteger('project_edition_id')->nullable();
             $table->unsignedBigInteger('organization_id');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

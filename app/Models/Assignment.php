@@ -5,10 +5,11 @@ namespace App\Models;
 use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Assignment extends Model
 {
-    use HasResource;
+    use HasResource, SoftDeletes;
 
     protected $table = 'assignments';
 

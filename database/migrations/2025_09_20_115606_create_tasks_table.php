@@ -18,6 +18,7 @@ return new class extends Migration
             $table->timestamp('date');
             $table->unsignedBigInteger('organization_id');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

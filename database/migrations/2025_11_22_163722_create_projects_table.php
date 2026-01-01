@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->unsignedBigInteger('organization_id');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

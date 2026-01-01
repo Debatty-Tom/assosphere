@@ -7,11 +7,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Whitecube\LaravelTimezones\Casts\TimezonedDatetime;
 
 class ProjectEdition extends Model
 {
-    use HasResource;
+    use HasResource, SoftDeletes;
     protected $fillable = [
         'description',
         'date',
@@ -28,26 +29,26 @@ class ProjectEdition extends Model
 
     public function project() : BelongsTo
     {
-        return $this->belongsTo(Project::class);
+        return $this->belongsTo(Project::class)->withTrashed();
     }
 
     public function notes() : HasMany
     {
-        return $this->hasMany(Note::class);
+        return $this->hasMany(Note::class)->withTrashed();
     }
 
     public function assignments() : HasMany
     {
-        return $this->hasMany(Assignment::class);
+        return $this->hasMany(Assignment::class)->withTrashed();
     }
 
     public function stockAssignments() : HasMany
     {
-        return $this->hasMany(StockAssignment::class);
+        return $this->hasMany(StockAssignment::class)->withTrashed();
     }
 
     public function stockAlerts() : HasMany
     {
-        return $this->hasMany(StockAlert::class);
+        return $this->hasMany(StockAlert::class)->withTrashed();
     }
 }

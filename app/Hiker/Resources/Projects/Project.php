@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\Projects;
 
 use Hiker\Components\Icon\Icon;
 use Hiker\Resource;
+use Illuminate\Database\Eloquent\Builder;
 
 class Project extends Resource
 {
@@ -61,5 +62,10 @@ class Project extends Resource
     public static function getDefaultOrderDirection(): string
     {
         return 'desc';
+    }
+
+    public static function indexQuery($query): Builder
+    {
+        return $query->where('projects.organization_id', auth()->user()?->currentOrganization?->id)->withTrashed();
     }
 }

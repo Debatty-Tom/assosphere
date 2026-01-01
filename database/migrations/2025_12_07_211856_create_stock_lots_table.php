@@ -19,6 +19,7 @@ return new class extends Migration
             $table->timestamp('expiration_date')->nullable();
             $table->unsignedBigInteger('organization_id');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

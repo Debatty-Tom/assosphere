@@ -2,12 +2,15 @@
 
 namespace App\Hiker\Resources\ProjectEditions\Nodes;
 
+use App\HasCheckBox;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Runnable;
 use Hiker\Tracks\Trips\Trip;
 
 class Delete extends Node implements Runnable
 {
+    use HasCheckBox;
+
     public function execute(Trip $trip): void
     {
         $projectEdition = $trip->resource()->model();
@@ -50,16 +53,4 @@ class Delete extends Node implements Runnable
 
         $projectEdition->delete();
     }
-
-    protected function extractCheckedIds($bag, string $prefix): array
-    {
-        return collect($bag)
-            ->filter(fn ($value, $key) =>
-                str_starts_with($key, $prefix) && $value === true
-            )
-            ->keys()
-            ->map(fn ($key) => (int) str_replace($prefix, '', $key))
-            ->toArray();
-    }
-
 }
