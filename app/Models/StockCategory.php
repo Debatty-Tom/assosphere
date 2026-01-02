@@ -6,10 +6,11 @@ use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class StockCategory extends Model
 {
-    use HasResource;
+    use HasResource, SoftDeletes;
     protected $fillable = [
         'name',
         'color',
