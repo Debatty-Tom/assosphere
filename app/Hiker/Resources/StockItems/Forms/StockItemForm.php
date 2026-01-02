@@ -30,9 +30,7 @@ class StockItemForm extends Form
             Step::make('First step', 'step_one')
                 ->fields([
                     Text::make('Name', 'name'),
-                    Select::make('Category', 'category')
-                        ->placeholder('Setect a category')
-                        ->options($this->getCategories()),
+                    $this->getCategoryField($bag),
                 ])
         ];
     }
@@ -40,5 +38,16 @@ class StockItemForm extends Form
     protected function getCategories(): array
     {
         return $this->getCurrentOrganization()->stockCategories()->pluck('name','id')->toArray();
+    }
+
+    protected function getCategoryField(Baggage $bag)
+    {
+        if ($bag->category) {
+            return '';
+        }
+
+        return Select::make('Category', 'category')
+            ->placeholder('Setect a category')
+            ->options($this->getCategories());
     }
 }
