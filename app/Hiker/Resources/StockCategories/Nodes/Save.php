@@ -3,6 +3,7 @@
 namespace App\Hiker\Resources\StockCategories\Nodes;
 
 use App\HasOrganization;
+use App\Hiker\Resources\StockCategories\StockCategory;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Saveable;
 use Hiker\Tracks\Trips\Trip;
@@ -23,7 +24,9 @@ class Save extends Node implements Saveable
     {
         $bag = $trip->baggage();
 
-        $this->model = $trip->resource()->modelOrNew();
+        $resource = app(StockCategory::class);
+
+        $this->model = $resource->modelOrNew();
         $this->model->name = $bag->name;
         $this->model->color = $bag->color;
         $this->model->expiration_date = (bool) $bag->expiration;

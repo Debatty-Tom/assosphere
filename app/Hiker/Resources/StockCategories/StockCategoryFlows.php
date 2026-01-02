@@ -25,20 +25,22 @@ class StockCategoryFlows extends FlowsRepository
     public function edit(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\StockCategoryForm::class)
             ->chain('update');
     }
 
     public function update(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Update::class)
             ->chain('read');
     }
 
     public function read(): Roadmap
     {
-        return roadmap();
+        return roadmap()
+            ->show(Views\SingleView::class);
     }
 
     public function remove(): Roadmap
