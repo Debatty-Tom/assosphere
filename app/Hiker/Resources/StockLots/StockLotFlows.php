@@ -10,14 +10,15 @@ class StockLotFlows extends FlowsRepository
     public function draft(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\StockLotForm::class)
             ->chain('create');
     }
 
     public function create(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Save::class)
             ->chain('read');
     }
 
