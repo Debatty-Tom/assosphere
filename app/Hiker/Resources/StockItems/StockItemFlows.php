@@ -25,14 +25,15 @@ class StockItemFlows extends FlowsRepository
     public function edit(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\StockItemForm::class)
             ->chain('update');
     }
 
     public function update(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Update::class)
             ->chain('read');
     }
 

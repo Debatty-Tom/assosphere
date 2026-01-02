@@ -3,15 +3,21 @@
 namespace App\Hiker\Resources\Stocks\Views\Tabs;
 
 use App\HasOrganization;
+use App\HasResourceTable;
 use App\Hiker\Resources\StockItems\StockItem;
-use App\Hiker\Resources\Tasks\Task;
+use App\Hiker\Resources\Stocks\Stock;
+use Hiker\Components\Btn\Btn;
+use Hiker\Components\Btn\Modifiers\BtnSize;
+use Hiker\Components\HStack\HStack;
 use Hiker\Components\InnerTabs\InnerTab;
+use Hiker\Components\Section\Section;
 use Hiker\Components\Tableview\ResourceTable;
+use Hiker\Components\Text\Text;
 use Hiker\Tracks\Trips\Trip;
 
 class StockItemsIndexTab extends InnerTab
 {
-    use HasOrganization;
+    use HasOrganization, HasResourceTable;
 
     /**
      * Create a new InnerTab instance.
@@ -28,10 +34,20 @@ class StockItemsIndexTab extends InnerTab
     public function components(Trip $trip)
     {
         return [
-            ResourceTable::make(new StockItem)
-                ->setComponentId('index')
-                ->cta(StockItem::class::hasRoadmap('draft'))
-                ->addUrl(StockItem::class)
+            Section::make($this->label)
+                ->button(
+                    Btn::make()
+                        ->flow(new Stock, 'stockItemDraft')
+                        ->label('New item')
+                        ->icon('plus')
+                        ->size(BtnSize::Small))
+                ->components([
+                    ResourceTable::make(new StockItem)
+                        ->setComponentId('index')
+                        ->cta(StockItem::class::hasRoadmap('draft'))
+                        ->addUrl($this->getDraftUrl(new StockItem))
+                        ->paginate(10),
+                ])
         ];
     }
 }
