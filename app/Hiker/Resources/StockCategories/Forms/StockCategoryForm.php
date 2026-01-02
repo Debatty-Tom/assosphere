@@ -34,7 +34,7 @@ class StockCategoryForm extends Form
                         ->options(
                             $this->getColors()
                         ),
-                    Switchfield::make('Expiration', 'expiration'),
+                    Switchfield::make('ExpirationDate', 'expiration_date'),
                 ])
         ];
     }

@@ -7,7 +7,7 @@ use Hiker\Tracks\Trips\Trip;
 
 trait HasActions
 {
-    protected function getActions(Trip $trip, bool $archive = false): array
+    protected function getActions(Trip $trip, bool $archive = false, array $params = []): array
     {
         $actions = [];
 
@@ -16,6 +16,7 @@ trait HasActions
             ->setComponentId($trip->resource()->key() . '-edit-btn')
             ->label('Edit')
             ->icon('edit')
+            ->data($params)
             ->modifiers('primary');
 
         if ($archive) {

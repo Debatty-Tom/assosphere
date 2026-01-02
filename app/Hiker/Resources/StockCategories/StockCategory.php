@@ -43,7 +43,7 @@ class StockCategory extends Resource
             Attributes\Name::class,
             Attributes\Color::class,
             Attributes\Items::class,
-            Attributes\Expiration::class,
+            Attributes\ExpirationDate::class,
         ];
     }
 

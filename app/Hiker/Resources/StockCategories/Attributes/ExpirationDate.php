@@ -9,13 +9,13 @@ use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
 
-class Expiration extends Attribute
+class ExpirationDate extends Attribute
 {
     public $key = 'expiration_date';
 
     public function title(): string
     {
-        return 'Expiration';
+        return 'Expiration Date';
     }
 
     public function component($resource): Component
