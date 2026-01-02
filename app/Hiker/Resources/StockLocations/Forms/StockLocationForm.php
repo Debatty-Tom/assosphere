@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\StockLocations\Forms;
 
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Text\Text;
+use Hiker\Components\Fields\Textarea\Textarea;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
 
@@ -25,7 +26,8 @@ class StockLocationForm extends Form
         return [
             Step::make('First step', 'step_one')
                 ->fields([
-                    Text::make('Name', 'name')
+                    Text::make('Name', 'name'),
+                    Textarea::make('Address', 'address'),
                 ])
         ];
     }

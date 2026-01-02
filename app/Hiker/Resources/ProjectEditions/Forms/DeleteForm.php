@@ -50,7 +50,7 @@ class DeleteForm extends Form
     protected function getWarningField(string $title, array $components, bool $checkbox = true): Component
     {
         if ($checkbox) {
-            $subtitle= 'Please select the following resource that must be deleted with the project edition. If you don‘t select them, you will be able to find them in there dedicated index page to reassign them to another resource.';
+            $subtitle = 'Please select the following resource that must be deleted with the project edition. If you don‘t select them, you will be able to find them in there dedicated index page to reassign them to another resource.';
         } else {
             $subtitle = 'These items will return to your storage, you can now reassign them.';
         }

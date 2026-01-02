@@ -27,6 +27,7 @@ class Update extends Node implements Saveable
 
         $this->model = $trip->resource()->modelOrNew();
         $this->model->name = $bag->name;
+        $this->model->address = $bag->address;
         $this->model->organization_id = $this->getCurrentOrganization()->id;
 
         $this->model->save();

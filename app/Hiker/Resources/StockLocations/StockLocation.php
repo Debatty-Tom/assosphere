@@ -41,6 +41,7 @@ class StockLocation extends Resource
     {
         return [
             Attributes\Name::class,
+            Attributes\Address::class,
         ];
     }
 

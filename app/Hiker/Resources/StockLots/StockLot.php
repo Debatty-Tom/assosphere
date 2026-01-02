@@ -51,7 +51,7 @@ class StockLot extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['quantity', 'location', 'expiration_date', 'alerts'];
+        return ['quantity', 'item_name', 'location', 'expiration_date', 'alerts'];
     }
 
     /**

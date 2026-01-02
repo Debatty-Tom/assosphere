@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Hiker\Resources\StockLocations\Views;
+
+use App\HasActions;
+use App\HasResourceTable;
+use App\Hiker\Resources\StockItems\StockItem;
+use App\Hiker\Resources\StockLots\Attributes\ItemName;
+use App\Hiker\Resources\StockLots\StockLot;
+use Hiker\Components\Badge\Badge;
+use Hiker\Components\Btn\Btn;
+use Hiker\Components\Header\Header;
+use Hiker\Components\HStack\HStack;
+use Hiker\Components\Icon\Icon;
+use Hiker\Components\Layouts\Layout;
+use Hiker\Components\Section\Section;
+use Hiker\Components\Tableview\ResourceTable;
+use Hiker\Components\Text\Text;
+use Hiker\Nodes\ResourceTemplate;
+use Hiker\Tracks\Trips\Trip;
+
+class SingleView extends ResourceTemplate
+{
+    use HasActions, HasResourceTable;
+    /**
+     * Return the tab label
+     */
+    public function label(): string
+    {
+        return $this->resource->model()->name;
+    }
+
+    /**
+     * Return the template's components
+     */
+    public function components(Trip $trip): array
+    {
+        return [
+            Layout::make()
+                ->fullWidth()
+                ->sideBar()
+                ->header([
+                    Header::make()
+                        ->title($this->label())
+                        ->extras([
+                            Text::make($trip->resource()->address)
+                        ])
+                        ->actions($this->getActions($trip))
+                ])
+                ->main($this->getMain($trip))
+                ->side($this->getSide($trip))
+        ];
+    }
+
+    protected function getMain(Trip $trip): array
+    {
+        $resource = $trip->resource();
+        return [
+            Section::make('Stock lots')
+                ->button(Btn::make()->label('Add lot')->draft(new StockLot)->data(['item_id' => $trip->resource()->id()]))
+                ->components([
+                    ResourceTable::make(new StockLot, $trip->resource(), 'stockLots')
+                        ->setComponentId('index')
+                        ->keyBy($trip->resource()::newModel()->getKeyName())
+                        ->cta($trip->resource()::hasRoadmap('draft'))
+                        ->attribute(ItemName::instanciate())
+                        ->addUrl($this->getDraftUrl(new StockLot, ['item_id' => $trip->resource()->id()]))
+                        ->onAction('deleted_filter', [$this, 'setQuery'])
+                        ->query('deleted_filter', [$this, 'deleted_filter'])
+                        ->setQuery([
+                            'deleted_filter' => request()->input('index-deleted_filter'),
+                        ])
+                ])
+        ];
+    }
+
+    protected function getSide(Trip $trip): array
+    {
+        return [
+            Section::make('Location data')
+                ->components([
+                    HStack::make([
+                        Text::make('Location name:'),
+                        Text::make($trip->resource()->name),
+                    ])->align('center'),
+                    HStack::make([
+                        Text::make('Location address:'),
+                        Text::make($trip->resource()->address),
+                    ])->align('center'),
+                ])
+        ];
+    }
+}
