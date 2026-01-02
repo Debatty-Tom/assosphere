@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\Projects\Views;
 
+use App\HasActions;
 use App\HasNote;
 use App\HasTask;
 use Hiker\Components\Btn\Btn;
@@ -14,6 +15,7 @@ use Hiker\Tracks\Trips\Trip;
 
 class SingleView extends TabbedResourceView
 {
+    use HasActions;
     /**
      * Return the tab label
      */
@@ -40,38 +42,8 @@ class SingleView extends TabbedResourceView
         return [
             Header::make()->title($this->label())
                 ->extras([Text::make($trip->resource()->description)])
-                ->actions($this->getAction($trip)),
+                ->actions($this->getActions($trip, true)),
         ];
-    }
-
-    protected function getAction(Trip $trip): array
-    {
-        $buttons = [];
-
-        $buttons[] = Btn::make()
-            ->flow($trip->resource(), 'edit')
-            ->setComponentId($trip->resource()->key().'-edit-btn')
-            ->label('Edit')
-            ->icon('edit')
-            ->modifiers('primary');
-
-        if ($trip->resource()->model()->trashed()) {
-            $buttons[] = Btn::make()
-                ->flow($trip->resource(), 'restore')
-                ->setComponentId($trip->resource()->key().'-restore-btn')
-                ->label('Restore')
-                ->icon('archive')
-                ->modifiers('secondary');
-        } else {
-            $buttons[] = Btn::make()
-                ->flow($trip->resource(), 'remove')
-                ->setComponentId($trip->resource()->key().'-archive-btn')
-                ->label('Archive')
-                ->icon('archive')
-                ->modifiers('secondary');
-            }
-
-        return $buttons;
     }
 
     /**

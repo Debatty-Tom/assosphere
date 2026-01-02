@@ -2,11 +2,11 @@
 
 namespace App\Hiker\Resources\Notes\Views;
 
+use App\HasActions;
 use App\HasProjectEdition;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\Projects\Project;
 use App\Models\Note;
-use Hiker\Components\Btn\Btn;
 use Hiker\Components\Card\Card;
 use Hiker\Components\Card\Modifiers\CardPadding;
 use Hiker\Components\Header\Header;
@@ -15,11 +15,10 @@ use Hiker\Components\Section\Section;
 use Hiker\Components\Text\Text;
 use Hiker\Nodes\ResourceTemplate;
 use Hiker\Tracks\Trips\Trip;
-use function Laravel\Prompts\text;
 
 class SingleView extends ResourceTemplate
 {
-    use HasProjectEdition;
+    use HasProjectEdition, HasActions;
     /**
      * Return the tab label
      */
@@ -52,24 +51,6 @@ class SingleView extends ResourceTemplate
             Header::make()
                 ->title($this->label())
                 ->actions($this->getActions($trip)),
-        ];
-    }
-
-    protected function getActions(Trip $trip): array
-    {
-        return [
-            Btn::make()
-                ->flow($trip->resource(), 'edit')
-                ->setComponentId($trip->resource()->key().'-edit-btn')
-                ->label('Edit')
-                ->icon('edit')
-                ->modifiers('primary'),
-            Btn::make()
-                ->flow($trip->resource(), 'remove')
-                ->setComponentId($trip->resource()->key().'-delete-btn')
-                ->label('Delete')
-                ->icon('trash')
-                ->modifiers('secondary'),
         ];
     }
 
