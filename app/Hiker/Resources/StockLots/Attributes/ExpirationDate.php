@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Hiker\Resources\StockLots\Attributes;
+
+use Hiker\Components\Text\Text;
+use Hiker\Structures\Archive\Attribute;
+use Hiker\Views\Component;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\Relation;
+
+class ExpirationDate extends Attribute
+{
+    public $key = 'expiration_date';
+
+    public function title(): string
+    {
+        return 'Expiration Date';
+    }
+
+    public function component($resource): Component
+    {
+        return Text::make($resource->expiration_date ?? null);
+    }
+
+    public function orderQuery(Builder|Relation $query, string $direction): Builder|Relation
+    {
+        return $query->orderBy('expiration_date', $direction);
+    }
+}

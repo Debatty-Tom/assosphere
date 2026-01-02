@@ -14,7 +14,7 @@ class StockLot extends Resource
      */
     public static function singularLabel(): string
     {
-        //
+        return 'Stock Lot';
     }
 
     /**
@@ -22,7 +22,7 @@ class StockLot extends Resource
      */
     public static function pluralLabel(): string
     {
-        //
+        return 'Stock Lots';
     }
 
     /**
@@ -39,9 +39,10 @@ class StockLot extends Resource
     public static function getAvailableColumns(): array
     {
         return [
-            Attribute::make('id', 'ID', function ($resource) {
-                return Text::make($resource->id);
-            }),
+            Attributes\Quantity::class,
+            Attributes\ExpirationDate::class,
+            Attributes\LotLocation::class,
+            Attributes\Alerts::class,
         ];
     }
 
@@ -50,7 +51,7 @@ class StockLot extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['id'];
+        return ['quantity', 'location', 'expiration_date', 'alerts'];
     }
 
     /**
@@ -58,6 +59,6 @@ class StockLot extends Resource
      */
     public static function getDefaultOrderColumn(): string
     {
-        return 'id';
+        return 'expiration_date';
     }
 }
