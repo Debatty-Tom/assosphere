@@ -2,19 +2,34 @@
 
 namespace App\Hiker\Resources\StockItems\Views;
 
+use App\HasActions;
+use App\HasAlert;
+use App\HasResourceTable;
+use App\Hiker\Resources\StockLots\StockLot;
+use App\Models\StockAlert;
+use Hiker\Components\Badge\Badge;
+use Hiker\Components\Btn\Btn;
+use Hiker\Components\Grid\Area;
 use Hiker\Components\Header\Header;
+use Hiker\Components\HStack\HStack;
 use Hiker\Components\Layouts\Layout;
+use Hiker\Components\Section\Section;
+use Hiker\Components\Tableview\ResourceTable;
+use Hiker\Components\Text\Text;
+use Hiker\Components\VStack\VStack;
 use Hiker\Nodes\ResourceTemplate;
 use Hiker\Tracks\Trips\Trip;
 
 class singleView extends ResourceTemplate
 {
+    use HasActions, HasResourceTable, HasAlert;
+
     /**
      * Return the tab label
      */
     public function label(): string
     {
-        return 'Stock Item';
+        return $this->resource->model()->name;
     }
 
     /**
@@ -22,14 +37,109 @@ class singleView extends ResourceTemplate
      */
     public function components(Trip $trip): array
     {
-        $item = $trip->resource()->model()->load('stockCategory');
         return [
             Layout::make()
+                ->fullWidth()
                 ->sidebar()
-                ->header([
-                    Header::make()
-                        ->title($item->name)
+                ->header($this->getHeader($trip))
+                ->main($this->getMain($trip))
+                ->side($this->getSide($trip))
+        ];
+    }
+
+    protected function getHeader(Trip $trip): array
+    {
+        return [
+            Header::make()
+                ->title($this->label())
+                ->actions($this->getActions($trip, true))
+        ];
+    }
+
+    protected function getMain(Trip $trip): array
+    {
+        return [
+            Section::make('Stock lots')
+                ->button(Btn::make()->label('Add lot')->draft(new StockLot)->data(['item_id' => $trip->resource()->id()]))
+                ->components([
+                    ResourceTable::make(new StockLot, $trip->resource(), 'stockLots')
+                        ->setComponentId('index')
+                        ->keyBy($trip->resource()::newModel()->getKeyName())
+                        ->cta($trip->resource()::hasRoadmap('draft'))
+                        ->addUrl($this->getDraftUrl(new StockLot, ['item_id' => $trip->resource()->id()]))
+                        ->onAction('deleted_filter', [$this, 'setQuery'])
+                        ->query('deleted_filter', [$this, 'deleted_filter'])
+                        ->setQuery([
+                            'deleted_filter' => request()->input('index-deleted_filter'),
+                        ])
                 ])
+        ];
+    }
+
+    protected function getSide(Trip $trip): array
+    {
+        return [
+            $this->getItemDataSection($trip),
+            $this->getAlertsSection($trip),
+        ];
+    }
+
+    protected function getItemCount(Trip $trip): int
+    {
+        $count = 0;
+
+        foreach ($trip->resource()->model()->stockLots as $stockLot) {
+            $count += $stockLot->quantity;
+        }
+
+        return $count;
+    }
+
+    protected function getItemDataSection(Trip $trip): Section
+    {
+        return Section::make('Stock item')
+            ->components([
+                HStack::make([
+                    Text::make('Category:'),
+                    Badge::make()
+                        ->label($trip->resource()->model()->stockCategory->name ?? null)
+                        ->modifiers([$trip->resource()->model()->stockCategory->color, 'pill'])
+                ])->align('center'),
+                HStack::make([
+                    Text::make('Item name:'),
+                    Text::make($trip->resource()->model()->name),
+                ])->align('center'),
+                HStack::make([
+                    Text::make('Total item count:'),
+                    Text::make($this->getItemCount($trip)),
+                ])
+            ]);
+    }
+
+    protected function getAlertsSection(Trip $trip): Section
+    {
+        return Section::make('Alerts')
+            ->components($this->getAlerts($trip));
+    }
+
+    protected function getAlerts(Trip $trip): array
+    {
+        $cards = [];
+
+        $itemsAlerts = $trip->resource()->model()->stockAlerts;
+
+        $lotsAlerts = $trip->resource()->model()->stockLots
+            ->flatMap(fn ($lot) => $lot->stockAlerts);
+
+        $stockAlerts = $itemsAlerts->merge($lotsAlerts);
+
+
+        foreach ($stockAlerts as $alert) {
+            $cards[] = $this->alertCard($alert, true);
+        }
+
+        return [
+            VStack::make($cards)->css(['gap' => '20px'])
         ];
     }
 }
