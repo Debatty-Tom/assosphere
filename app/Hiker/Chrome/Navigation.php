@@ -43,8 +43,6 @@ class Navigation extends NavigationConstructor
                 ]),
             Group::make()
                 ->links([
-                    Link::resource(Speaker::class),
-//                    Link::resource(Organization::class),
                     Link::resource(Note::class),
                     Link::resource(Project::class),
                     Link::resource(Stock::class),
