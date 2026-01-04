@@ -2,25 +2,17 @@
 
 namespace App\Hiker\Resources\Files\Views;
 
-use App\HasOrganization;
-use App\HasResourceTable;
 use App\Hiker\Resources\FileCategories\FileCategory;
 use App\Hiker\Resources\Files\File;
+use App\Support\HasOrganization;
+use App\Support\HasResourceTable;
 use Hiker\Components\Actions\Action;
 use Hiker\Components\Btn\Btn;
-use Hiker\Components\Card\Card;
-use Hiker\Components\Card\Modifiers\CardPadding;
-use Hiker\Components\DisplayFields\DisplayIconfield\DisplayIconfield;
-use Hiker\Components\FileCard\FileCard;
 use Hiker\Components\Header\Header;
-use Hiker\Components\HStack\HStack;
 use Hiker\Components\Layouts\Layout;
-use Hiker\Components\ResourceList\ResourceList;
 use Hiker\Components\Section\Section;
 use Hiker\Components\Tableview\ResourceTable;
-use Hiker\Components\Text\Text;
 use Hiker\Nodes\Views\Index as ResourceIndex;
-use Hiker\Support\Filesize;
 use Hiker\Tracks\Trips\Trip;
 
 class IndexView extends ResourceIndex

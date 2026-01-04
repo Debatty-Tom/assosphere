@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use App\Hiker\Resources\Projects\Views\Tabs\ProjectEditionTaskIndexTab;
 use App\Hiker\Resources\Tasks\Task;
@@ -11,7 +11,6 @@ use Hiker\Components\Card\Modifiers\CardPadding;
 use Hiker\Components\HStack\HStack;
 use Hiker\Components\Text\Text;
 use Illuminate\Database\Eloquent\Model;
-use phpDocumentor\Reflection\Types\True_;
 
 trait HasTask
 {

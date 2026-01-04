@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\Notes\Forms;
 
-use App\HasOrganization;
+use App\Support\HasOrganization;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\Fields\Text\Text;

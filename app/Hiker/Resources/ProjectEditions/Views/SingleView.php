@@ -2,8 +2,8 @@
 
 namespace App\Hiker\Resources\ProjectEditions\Views;
 
-use App\HasHumanDate;
-use App\HasProjectEdition;
+use App\Support\HasHumanDate;
+use App\Support\HasProjectEdition;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;
 use Hiker\Components\Layouts\Layout;

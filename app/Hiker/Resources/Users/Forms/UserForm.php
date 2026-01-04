@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\Users\Forms;
 
-use App\HasUserForm;
+use App\Support\HasUserForm;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Text\Text;
 use Hiker\Nodes\Form;

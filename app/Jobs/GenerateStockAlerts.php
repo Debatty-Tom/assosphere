@@ -2,13 +2,13 @@
 
 namespace App\Jobs;
 
-use App\AlertType;
 use App\Models\StockAlert;
 use App\Models\StockItem;
 use App\Models\StockLot;
+use App\Support\AlertType;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Collection;
 
 class GenerateStockAlerts implements ShouldQueue

@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\AlertType;
 use App\Models\Assignment;
 use App\Models\Note;
 use App\Models\Project;
@@ -11,7 +10,8 @@ use App\Models\StockAlert;
 use App\Models\StockLot;
 use App\Models\Task;
 use App\Models\User;
-use App\TaskSatus;
+use App\Support\AlertType;
+use App\Support\TaskSatus;
 use Illuminate\Database\Seeder;
 
 class ProjectEditionSeeder extends Seeder

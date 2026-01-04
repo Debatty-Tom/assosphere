@@ -2,9 +2,9 @@
 
 namespace App\Hiker\Resources\Tasks\Nodes;
 
-use App\HasOrganization;
 use App\Models\Assignment;
-use App\TaskSatus;
+use App\Support\HasOrganization;
+use App\Support\TaskSatus;
 use Hiker\Tracks\Baggage;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Saveable;

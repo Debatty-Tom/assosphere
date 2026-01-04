@@ -2,9 +2,9 @@
 
 namespace App\Hiker\Resources\StockCategories\Views;
 
-use App\HasActions;
-use App\HasResourceTable;
 use App\Hiker\Resources\StockItems\StockItem;
+use App\Support\HasActions;
+use App\Support\HasResourceTable;
 use Hiker\Components\Badge\Badge;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;

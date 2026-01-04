@@ -2,11 +2,10 @@
 
 namespace App\Hiker\Resources\Roles\Attributes;
 
-use App\HasOrganization;
 use Hiker\Components\Text\Text;
-use Illuminate\Database\Eloquent\Builder;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
+use Illuminate\Database\Eloquent\Builder;
 
 class Name extends Attribute
 {

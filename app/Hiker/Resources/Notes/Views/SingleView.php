@@ -2,11 +2,11 @@
 
 namespace App\Hiker\Resources\Notes\Views;
 
-use App\HasActions;
-use App\HasProjectEdition;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\Projects\Project;
 use App\Models\Note;
+use App\Support\HasActions;
+use App\Support\HasProjectEdition;
 use Hiker\Components\Card\Card;
 use Hiker\Components\Card\Modifiers\CardPadding;
 use Hiker\Components\Header\Header;

@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\StockItems;
 
-use App\HasOrganization;
+use App\Support\HasOrganization;
 use Hiker\Components\Icon\Icon;
 use Hiker\Resource;
 use Illuminate\Database\Eloquent\Builder;

@@ -2,12 +2,11 @@
 
 namespace App\Hiker\Resources\StockItems\Attributes;
 
-use App\HasOrganization;
+use App\Support\HasOrganization;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\Relation;
 
 class Name extends Attribute
 {

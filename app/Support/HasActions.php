@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use Hiker\Components\Btn\Btn;
 use Hiker\Tracks\Trips\Trip;

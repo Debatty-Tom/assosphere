@@ -2,12 +2,11 @@
 
 namespace App\Hiker\Resources\StockCategories\Forms;
 
-use App\HasOrganization;
 use App\Models\StockCategory;
+use App\Support\HasOrganization;
 use Hiker\Components\Alert\Alert;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Select\Select;
-use Hiker\Components\Fields\Text\Text;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
 

@@ -2,8 +2,8 @@
 
 namespace App\Hiker\Resources\StockCategories\Nodes;
 
-use App\HasOrganization;
 use App\Hiker\Resources\StockCategories\StockCategory;
+use App\Support\HasOrganization;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Saveable;
 use Hiker\Tracks\Trips\Trip;

@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\ProjectEditions\Attributes;
 
-use App\HasHumanDate;
+use App\Support\HasHumanDate;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;

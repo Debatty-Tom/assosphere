@@ -2,11 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\ColorsEnum;
 use App\Models\FileCategory;
 use App\Models\Organization;
-use App\Models\StockLot;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Support\ColorsEnum;
 use Illuminate\Database\Seeder;
 
 class FileCategoriesSeeder extends Seeder

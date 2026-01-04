@@ -2,10 +2,7 @@
 
 namespace App\Hiker\Resources\Projects\Views;
 
-use App\HasActions;
-use App\HasNote;
-use App\HasTask;
-use Hiker\Components\Btn\Btn;
+use App\Support\HasActions;
 use Hiker\Components\Header\Header;
 use Hiker\Components\Layouts\Layout;
 use Hiker\Components\Layouts\TabbedLayout;

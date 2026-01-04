@@ -2,14 +2,12 @@
 
 namespace App\Hiker\Resources\StockItems\Views;
 
-use App\HasActions;
-use App\HasAlert;
-use App\HasResourceTable;
 use App\Hiker\Resources\StockLots\StockLot;
-use App\Models\StockAlert;
+use App\Support\HasActions;
+use App\Support\HasAlert;
+use App\Support\HasResourceTable;
 use Hiker\Components\Badge\Badge;
 use Hiker\Components\Btn\Btn;
-use Hiker\Components\Grid\Area;
 use Hiker\Components\Header\Header;
 use Hiker\Components\HStack\HStack;
 use Hiker\Components\Layouts\Layout;

@@ -2,15 +2,14 @@
 
 namespace App\Hiker\Resources\ProjectEditions\Views\Tabs;
 
-use App\HasNote;
-use App\HasOrganization;
-use App\HasProjectEdition;
-use App\HasTask;
 use App\Hiker\Resources\Notes\Note;
-use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\Tasks\Task;
 use App\Models\StockAssignment;
-use App\TaskType;
+use App\Support\HasNote;
+use App\Support\HasOrganization;
+use App\Support\HasProjectEdition;
+use App\Support\HasTask;
+use App\Support\TaskType;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Card\Card;
 use Hiker\Components\Grid\Area;
@@ -18,10 +17,8 @@ use Hiker\Components\Grid\Grid;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Layouts\Layout;
 use Hiker\Components\Section\Section;
-use Hiker\Components\Tableview\ResourceTable;
 use Hiker\Components\Text\Text;
 use Hiker\Components\VStack\VStack;
-use Hiker\Resource;
 use Hiker\Tracks\Trips\Trip;
 use Illuminate\Database\Eloquent\Model;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use App\Hiker\Resources\Roles\Role;
 use Hiker\Components\Btn\Btn;

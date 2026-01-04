@@ -2,9 +2,8 @@
 
 namespace App\Hiker\Resources\Tasks\Attributes;
 
-use App\TaskSatus;
+use App\Support\TaskSatus;
 use Hiker\Components\Badge\Badge;
-use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;

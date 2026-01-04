@@ -2,7 +2,6 @@
 
 namespace App\Hiker\Resources\Projects\Nodes;
 
-use App\HasCheckBox;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Runnable;
 use Hiker\Tracks\Trips\Trip;

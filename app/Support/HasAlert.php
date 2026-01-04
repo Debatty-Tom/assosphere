@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use App\Models\StockAlert;
 use App\Models\StockLot;

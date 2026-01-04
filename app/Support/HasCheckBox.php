@@ -1,6 +1,8 @@
 <?php
 
-namespace App;
+namespace App\Support;
+
+use function App\str_replace;
 
 trait HasCheckBox
 {

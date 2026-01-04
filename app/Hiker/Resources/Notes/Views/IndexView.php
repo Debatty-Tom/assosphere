@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\Notes\Views;
 
-use App\HasOrganization;
+use App\Support\HasOrganization;
 use Hiker\Components\Tableview\ResourceTable;
 use Hiker\Nodes\Views\Index as ResourceIndex;
 use Hiker\Tracks\Trips\Trip;

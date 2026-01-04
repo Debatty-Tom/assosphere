@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use App\Models\Organization;
 use Illuminate\Database\Eloquent\Collection;

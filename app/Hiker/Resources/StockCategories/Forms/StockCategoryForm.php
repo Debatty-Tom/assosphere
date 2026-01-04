@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\StockCategories\Forms;
 
-use App\ColorsEnum;
+use App\Support\ColorsEnum;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\Fields\Switchfield\Switchfield;

@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\Projects\Nodes;
 
-use App\HasOrganization;
+use App\Support\HasOrganization;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Saveable;
 use Hiker\Tracks\Trips\Trip;

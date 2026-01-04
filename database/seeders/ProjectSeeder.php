@@ -8,7 +8,7 @@ use App\Models\Organization;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
-use App\TaskSatus;
+use App\Support\TaskSatus;
 use Illuminate\Database\Seeder;
 
 class ProjectSeeder extends Seeder

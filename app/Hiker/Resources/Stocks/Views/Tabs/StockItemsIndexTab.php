@@ -2,17 +2,15 @@
 
 namespace App\Hiker\Resources\Stocks\Views\Tabs;
 
-use App\HasOrganization;
-use App\HasResourceTable;
 use App\Hiker\Resources\StockItems\StockItem;
 use App\Hiker\Resources\Stocks\Stock;
+use App\Support\HasOrganization;
+use App\Support\HasResourceTable;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Btn\Modifiers\BtnSize;
-use Hiker\Components\HStack\HStack;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Section\Section;
 use Hiker\Components\Tableview\ResourceTable;
-use Hiker\Components\Text\Text;
 use Hiker\Tracks\Trips\Trip;
 
 class StockItemsIndexTab extends InnerTab

@@ -2,13 +2,12 @@
 
 namespace App\Hiker\Resources\Tasks\Views;
 
-use App\HasActions;
-use App\HasProjectEdition;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\Projects\Project;
-use App\Models\Note;
 use App\Models\Task;
-use App\TaskSatus;
+use App\Support\HasActions;
+use App\Support\HasProjectEdition;
+use App\Support\TaskSatus;
 use Hiker\Components\Badge\Badge;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Card\Card;

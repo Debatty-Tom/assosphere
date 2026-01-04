@@ -2,18 +2,15 @@
 
 namespace App\Hiker\Resources\Users\Views;
 
-use App\HasOrganization;
+use App\Support\HasOrganization;
+use Hiker\Components\Badge\Badge;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;
 use Hiker\Components\Layouts\Layout;
+use Hiker\Components\Text\Text;
 use Hiker\Nodes\ResourceTemplate;
 use Hiker\Tracks\Trips\Trip;
-use Hiker\Components\Text\Text;
 use Illuminate\Support\Facades\Storage;
-use Hiker\Components\Navigation\Link;
-use Hiker\Components\Dropdown\Section;
-use Hiker\Components\Badge\Badge;
-use App\Models\User;
 
 class SingleView extends ResourceTemplate
 {

@@ -2,8 +2,8 @@
 
 namespace App\Hiker\Resources\Files\Forms;
 
-use App\HasOrganization;
 use App\Hiker\Resources\FileCategories\FileCategory;
+use App\Support\HasOrganization;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Field;

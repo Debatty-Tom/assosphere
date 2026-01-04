@@ -2,13 +2,10 @@
 
 namespace App\Hiker\Resources\Stocks\Views\Tabs;
 
-use App\HasOrganization;
-use App\HasResourceTable;
-use App\Hiker\Resources\Notes\Note;
-use App\Hiker\Resources\StockCategories\StockCategory;
-use App\Hiker\Resources\StockItems\StockItem;
 use App\Hiker\Resources\StockLocations\StockLocation;
 use App\Hiker\Resources\Stocks\Stock;
+use App\Support\HasOrganization;
+use App\Support\HasResourceTable;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Btn\Modifiers\BtnSize;
 use Hiker\Components\InnerTabs\InnerTab;

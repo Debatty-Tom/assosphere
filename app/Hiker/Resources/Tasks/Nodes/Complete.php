@@ -2,9 +2,8 @@
 
 namespace App\Hiker\Resources\Tasks\Nodes;
 
-use App\TaskSatus;
+use App\Support\TaskSatus;
 use Hiker\Tracks\Node;
-use Hiker\Tracks\Nodes\Runnable;
 use Hiker\Tracks\Nodes\Saveable;
 use Hiker\Tracks\Trips\Trip;
 

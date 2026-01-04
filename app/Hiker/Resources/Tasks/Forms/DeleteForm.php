@@ -3,11 +3,9 @@
 namespace App\Hiker\Resources\Tasks\Forms;
 
 use App\Models\Task;
-use App\TaskSatus;
+use App\Support\TaskSatus;
 use Hiker\Components\Alert\Alert;
 use Hiker\Components\Editor\Step;
-use Hiker\Components\Fields\Select\Select;
-use Hiker\Components\Fields\Text\Text;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
 

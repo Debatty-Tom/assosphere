@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use App\Hiker\Resources\Notes\Note;
 use Hiker\Components\Btn\Btn;

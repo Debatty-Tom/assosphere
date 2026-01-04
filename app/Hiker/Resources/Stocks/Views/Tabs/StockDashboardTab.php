@@ -2,25 +2,17 @@
 
 namespace App\Hiker\Resources\Stocks\Views\Tabs;
 
-use App\AlertType;
-use App\HasAlert;
-use App\HasNote;
-use App\HasOrganization;
-use App\HasTask;
-use App\Hiker\Resources\Notes\Note;
-use App\Hiker\Resources\ProjectEditions\ProjectEdition;
-use App\Hiker\Resources\Tasks\Task;
 use App\Models\StockAlert;
-use App\Models\StockAssignment;
 use App\Models\StockCategory;
-use App\Models\StockItem;
 use App\Models\StockLocation;
 use App\Models\StockLot;
-use Carbon\Carbon;
+use App\Support\HasAlert;
+use App\Support\HasNote;
+use App\Support\HasOrganization;
+use App\Support\HasTask;
 use Hiker\Components\Card\Card;
 use Hiker\Components\Header\Header;
 use Hiker\Components\HStack\HStack;
-use Hiker\Components\Icon\Icon;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Layouts\Layout;
 use Hiker\Components\Text\Text;

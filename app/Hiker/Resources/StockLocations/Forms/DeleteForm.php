@@ -2,9 +2,9 @@
 
 namespace App\Hiker\Resources\StockLocations\Forms;
 
-use App\HasOrganization;
 use App\Models\StockLocation;
 use App\Models\StockLot;
+use App\Support\HasOrganization;
 use Hiker\Components\Alert\Alert;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Select\Select;

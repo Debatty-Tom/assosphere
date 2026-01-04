@@ -2,8 +2,8 @@
 
 namespace App\Hiker\Resources\Users\Views;
 
-use App\HasOrganization;
 use App\Hiker\Resources\Users\User;
+use App\Support\HasOrganization;
 use Hiker\Components\Tableview\ResourceTable;
 use Hiker\Nodes\Views\Index as ResourceIndex;
 use Hiker\Tracks\Trips\Trip;

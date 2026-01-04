@@ -2,14 +2,12 @@
 
 namespace App\Hiker\Resources\StockLots\Forms;
 
-use App\HasOrganization;
 use App\Models\StockItem;
+use App\Support\HasOrganization;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Datepicker\Datepicker;
-use Hiker\Components\Fields\Field;
 use Hiker\Components\Fields\Number\Number;
 use Hiker\Components\Fields\Select\Select;
-use Hiker\Components\Fields\Text\Text;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
 

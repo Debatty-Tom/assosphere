@@ -2,11 +2,10 @@
 
 namespace App\Hiker\Resources\Users\Nodes;
 
-use App\HasOrganization;
 use App\Models\OrganizationUser;
 use App\Models\User;
+use App\Support\HasOrganization;
 use Hiker\Tracks\Node;
-use Hiker\Tracks\Nodes\Runnable;
 use Hiker\Tracks\Nodes\Saveable;
 use Hiker\Tracks\Trips\Trip;
 use Illuminate\Support\Facades\Hash;

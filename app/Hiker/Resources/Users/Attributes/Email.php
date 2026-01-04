@@ -2,11 +2,11 @@
 
 namespace App\Hiker\Resources\Users\Attributes;
 
-use App\HasOrganization;
+use App\Support\HasOrganization;
 use Hiker\Components\Text\Text;
-use Illuminate\Database\Eloquent\Builder;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\Relation;
 
 class Email extends Attribute

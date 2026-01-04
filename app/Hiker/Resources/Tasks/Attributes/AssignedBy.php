@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\Tasks\Attributes;
 
-use App\HasOrganization;
+use App\Support\HasOrganization;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;

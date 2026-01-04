@@ -2,7 +2,6 @@
 
 namespace App\Hiker\Chrome;
 
-use App\HasOrganization;
 use App\Hiker\Resources\Files\File;
 use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\Organizations\Organization;
@@ -12,6 +11,7 @@ use App\Hiker\Resources\Speakers\Speaker;
 use App\Hiker\Resources\Stocks\Stock;
 use App\Hiker\Resources\Tasks\Task;
 use App\Hiker\Resources\Users\User;
+use App\Support\HasOrganization;
 use Hiker\Components\Navigation\Group;
 use Hiker\Components\Navigation\Link;
 use Hiker\Components\Navigation\NavigationConstructor;

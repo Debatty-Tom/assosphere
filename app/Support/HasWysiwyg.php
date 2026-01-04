@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use Hiker\Components\Fields\Wysiwyg\Tools\Blockquote;
 use Hiker\Components\Fields\Wysiwyg\Tools\Bold;

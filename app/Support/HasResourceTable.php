@@ -1,8 +1,9 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use Hiker\Resource;
+use function App\call_user_func;
 
 trait HasResourceTable
 {

@@ -2,19 +2,18 @@
 
 namespace App\Hiker\Resources\Projects\Views\Tabs;
 
-use App\HasNote;
-use App\HasOrganization;
-use App\HasResourceTable;
-use App\HasTask;
 use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\Tasks\Task;
+use App\Support\HasNote;
+use App\Support\HasOrganization;
+use App\Support\HasResourceTable;
+use App\Support\HasTask;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Layouts\Layout;
 use Hiker\Components\Section\Section;
 use Hiker\Components\Tableview\ResourceTable;
-use Hiker\Resource;
 use Hiker\Tracks\Trips\Trip;
 use Illuminate\Database\Eloquent\Model;
 

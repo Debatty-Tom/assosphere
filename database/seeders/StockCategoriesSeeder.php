@@ -2,12 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\AlertType;
 use App\Models\Organization;
 use App\Models\StockAlert;
 use App\Models\StockCategory;
 use App\Models\StockItem;
-use App\Models\StockLot;
+use App\Support\AlertType;
 use Illuminate\Database\Seeder;
 
 class StockCategoriesSeeder extends Seeder
