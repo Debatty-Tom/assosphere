@@ -18,22 +18,18 @@ class StockAssignmentsSeeder extends Seeder
         $organizations = Organization::all();
 
         foreach ($organizations as $organization) {
+
+            $availableLots = $organization->stockLots()->get()->shuffle();
+
             for ($i = 0; $i < 5; $i++) {
-                $project = $organization->projects()
-                    ->inRandomOrder()
-                    ->first();
+                $project = $organization->projects()->inRandomOrder()->first();
+                if (!$project) continue;
 
-                if (! $project) {
-                    continue;
-                }
+                $edition = $project->projectEditions()->inRandomOrder()->first();
+                if (!$edition) continue;
 
-                $lot = $organization->stockLots()
-                    ->inRandomOrder()
-                    ->first();
-
-                $edition = $project->projectEditions()
-                    ->inRandomOrder()
-                    ->first();
+                $lot = $availableLots->shift();
+                if (!$lot) break;
 
                 $stockAssignment = StockAssignment::create([
                     'project_edition_id' => $edition->id,
@@ -50,6 +46,5 @@ class StockAssignmentsSeeder extends Seeder
                 }
             }
         }
-
     }
 }
