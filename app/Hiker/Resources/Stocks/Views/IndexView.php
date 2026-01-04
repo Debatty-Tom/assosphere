@@ -2,8 +2,14 @@
 
 namespace App\Hiker\Resources\Stocks\Views;
 
+use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;
+use Hiker\Components\Layouts\Layout;
+use Hiker\Components\Layouts\TabbedLayout;
+use Hiker\Components\Text\Text;
 use Hiker\Nodes\Views\TabbedResourceView;
+use Hiker\Resource;
+use Hiker\Tracks\Trips\Trip;
 
 class IndexView extends TabbedResourceView
 {
@@ -15,10 +21,23 @@ class IndexView extends TabbedResourceView
         return 'Stock';
     }
 
+    public function components(Trip $trip)
+    {
+        return [
+            Layout::make()
+                ->fullwidth()
+                ->main([
+                    TabbedLayout::make()
+                        ->header($this->header())
+                        ->tabs($this->getLayoutTabs())
+                ])
+        ];
+    }
+
     public function header(): array
     {
         return [
-            Header::make()->title($this->label()),
+            Header::make()->title($this->label())
         ];
     }
 
