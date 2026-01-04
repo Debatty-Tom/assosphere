@@ -2,9 +2,9 @@
 
 namespace App;
 
-enum AlertType
+enum AlertType: string
 {
-    case ProjectEdition;
-    case Expiration;
-    case Item;
+    case ProjectEdition = 'Project edition';
+    case Expiration = 'Expiration';
+    case Item = 'Item';
 }

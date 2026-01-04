@@ -10,6 +10,14 @@ class StockAlert extends Model
 {
     use SoftDeletes;
 
+    protected $fillable = [
+        'type',
+        'stock_item_id',
+        'organization_id',
+        'stock_lot_id',
+        'project_edition_id',
+    ];
+
     public function projectEdition(): BelongsTo
     {
         return $this->belongsTo(ProjectEdition::class);

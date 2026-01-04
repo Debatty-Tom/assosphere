@@ -11,6 +11,10 @@ class StockLot extends Model
 {
     use SoftDeletes;
 
+    protected $casts = [
+        'expiration_date' => 'datetime',
+    ];
+
     protected $fillable = [
         'name',
         'quantity',
