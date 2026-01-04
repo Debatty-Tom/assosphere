@@ -3,6 +3,7 @@
 namespace App\Hiker\Resources\Files\Views;
 
 use App\HasOrganization;
+use App\HasResourceTable;
 use App\Hiker\Resources\FileCategories\FileCategory;
 use App\Hiker\Resources\Files\File;
 use Hiker\Components\Actions\Action;
@@ -24,7 +25,7 @@ use Hiker\Tracks\Trips\Trip;
 
 class IndexView extends ResourceIndex
 {
-    use HasOrganization;
+    use HasOrganization, HasResourceTable;
 
     public function components(Trip $trip)
     {
@@ -48,7 +49,7 @@ class IndexView extends ResourceIndex
     protected function getTableview(Trip $trip): array
     {
         return [
-            ResourceTable::make(File::class, $this->getCurrentOrganization(), 'files')
+            ResourceTable::make(File::class)
             ->setComponentId('index')
             ->keyBy($trip->resource()::newModel()->getKeyName())
             ->cta($trip->resource()::hasRoadmap('draft'))
@@ -58,26 +59,6 @@ class IndexView extends ResourceIndex
             ->setQuery([
                 'deleted_filter' => request()->input('index-deleted_filter'),
             ]),
-
-//            ResourceList::make(File::class, new(File::class))
-//                ->row(FileCard::class)
-//                ->paginate(20)
-//                ->each(function ($card, $file) {
-//                    $card->path($file->fullpath)
-//                        ->filename($file->label)
-//                        ->actions($this->getFileActions($file))
-//                        ->size(Filesize::bytesToHuman($file->size))
-//                        ->date('Updated ' . $file->updated_at->diffForHumans());
-//                })
-//                ->rowsQuery(function ($table) {
-//                    return \App\Models\File::query()
-//                        ->whereHas('organization', function ($q) {
-//                            $q->where('organization_id', $this->getCurrentOrganization()->id);
-//                        });
-//                })
-//                ->rowsUrl(function ($file) {
-//                    return route('hiker.client.resource.read', $file->parameters());
-//                })
         ];
     }
 
@@ -109,24 +90,18 @@ class IndexView extends ResourceIndex
 
     protected function getCategories(): array
     {
-        $components = [];
-
-        $categories = $this->getCurrentOrganization()
-            ->fileCategories()
-            ->withCount('files')
-            ->get();
-
-        foreach ($categories as $category) {
-            $components[] = Card::make([
-                HStack::make()
-                    ->components([
-                        Text::make($category->name),
-                        Text::make($category->files_count),
-                    ])
-            ])->padding(CardPadding::Tight);
-        }
-
-        return $components ?? [];
+        return [
+            ResourceTable::make(FileCategory::class)
+                ->setComponentId('file-category-index')
+                ->keyBy(FileCategory::class::newModel()->getKeyName())
+                ->cta(FileCategory::class::hasRoadmap('draft'))
+                ->addUrl($this->getDraftUrlFromResource(new FileCategory))
+                ->onAction('deleted_filter', [$this, 'setQuery'])
+                ->query('deleted_filter', [$this, 'deleted_filter'])
+                ->setQuery([
+                    'deleted_filter' => request()->input('index-deleted_filter'),
+                ])
+        ];
     }
 }
 

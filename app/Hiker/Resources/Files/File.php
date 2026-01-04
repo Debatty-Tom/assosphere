@@ -6,6 +6,7 @@ use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
 use Hiker\Resource;
 use Hiker\Structures\Archive\Attribute;
+use Illuminate\Database\Eloquent\Builder;
 
 class File extends Resource
 {
@@ -40,6 +41,7 @@ class File extends Resource
     {
         return [
             Attributes\Label::class,
+            Attributes\Category::class,
         ];
     }
 
@@ -48,7 +50,7 @@ class File extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['label'];
+        return ['label', 'category'];
     }
 
     /**
@@ -57,5 +59,10 @@ class File extends Resource
     public static function getDefaultOrderColumn(): string
     {
         return 'label';
+    }
+
+    public static function indexQuery($query): Builder
+    {
+        return $query->where('files.organization_id', auth()->user()?->currentOrganization?->id);
     }
 }

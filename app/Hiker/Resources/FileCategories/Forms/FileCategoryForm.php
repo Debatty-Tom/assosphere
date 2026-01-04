@@ -2,7 +2,9 @@
 
 namespace App\Hiker\Resources\FileCategories\Forms;
 
+use App\ColorsEnum;
 use Hiker\Components\Editor\Step;
+use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\Fields\Text\Text;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
@@ -25,7 +27,10 @@ class FileCategoryForm extends Form
         return [
             Step::make('First step', 'step_one')
                 ->fields([
-                    Text::make('Label', 'name')
+                    Text::make('Label', 'name'),
+                    Select::make('Category', 'category')
+                        ->placeholder('Select a category')
+                        ->options(ColorsEnum::cases())
                 ])
         ];
     }
