@@ -6,6 +6,7 @@ use App\Models\Organization;
 use App\Models\StockItem;
 use App\Models\StockLocation;
 use App\Models\StockLot;
+use App\Support\LotStatus;
 use Illuminate\Database\Seeder;
 
 class StockLotsSeeder extends Seeder
@@ -36,6 +37,7 @@ class StockLotsSeeder extends Seeder
                     'stock_location_id' => $stockLocation->id,
                     'quantity' => $quantity,
                     'expiration_date' => $expirationDate,
+                    'status' => LotStatus::InStock->value,
                     'organization_id' => $organizationId,
                 ]);
             }

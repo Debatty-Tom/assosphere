@@ -6,6 +6,7 @@ use App\Models\StockAlert;
 use App\Models\StockItem;
 use App\Models\StockLot;
 use App\Support\AlertType;
+use App\Support\LotStatus;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Foundation\Queue\Queueable;
@@ -52,7 +53,7 @@ class GenerateStockAlerts implements ShouldQueue
     {
         $projectKey = AlertType::ProjectEdition->value . '_' . $lot->id;
 
-        if ($lot->status === 'to_buy' && !isset($existingAlerts[$projectKey])) {
+        if ($lot->status === LotStatus::ToBuy->value && !isset($existingAlerts[$projectKey])) {
             StockAlert::create([
                 'type' => AlertType::ProjectEdition->value,
                 'stock_lot_id' => $lot->id,

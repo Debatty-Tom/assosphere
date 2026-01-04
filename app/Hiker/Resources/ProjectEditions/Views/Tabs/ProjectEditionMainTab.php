@@ -3,12 +3,14 @@
 namespace App\Hiker\Resources\ProjectEditions\Views\Tabs;
 
 use App\Hiker\Resources\Notes\Note;
+use App\Hiker\Resources\StockLots\StockLot;
 use App\Hiker\Resources\Tasks\Task;
 use App\Models\StockAssignment;
 use App\Support\HasNote;
 use App\Support\HasOrganization;
 use App\Support\HasProjectEdition;
 use App\Support\HasTask;
+use App\Support\LotFormType;
 use App\Support\TaskType;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Card\Card;
@@ -54,7 +56,14 @@ class ProjectEditionMainTab extends InnerTab
         return [
             Section::make('')
                 ->title('stock')
-                ->button(Btn::make()->label('Add'))
+                ->button(Btn::make()
+                    ->label('Add')
+                    ->draft(new StockLot)
+                    ->data([
+                        'form_type' => LotFormType::ProjectEdition->value,
+                        'project_edition_id' => $projectEdition->id,
+                    ])
+                )
                 ->components($this->getProjectEditionStock($projectEdition))
         ];
     }
@@ -73,53 +82,5 @@ class ProjectEditionMainTab extends InnerTab
                     Btn::make()->draft(new Task)->data(['project_edition_id' => $projectEdition->id])->label('New')
                 ),
         ];
-    }
-
-    protected function getStockData(StockAssignment $stockAssignment):array
-    {
-        $lot = $stockAssignment->stockLot()->first();
-        $location = $lot->stockLocation()->first();
-        $item = $lot->stockItem()->first();
-        $category = $item->stockCategory()->first();
-        $quantity = $lot->quantity;
-
-        return [
-            Grid::make()
-                ->area('side', function (Area $area) {
-                    $area->columns(1,3)->row(2);
-                    $area->mobile()->columns(1, 12);
-                })
-                ->area('main', function (Area $area) {
-                    $area->columns(4, 10)->row(2);
-                    $area->mobile()->columns(1, 12);
-                })
-
-                ->main([
-                    VStack::make()
-                        ->components([
-                            Text::make($item->name),
-                            Text::make($quantity),
-                            Text::make($location->name),
-                        ])
-                ])
-                ->side([
-                    Text::make($category->name),
-                ])
-        ];
-    }
-
-    protected function getProjectEditionStock(Model $projectEdition):array
-    {
-        $projectEdition = $this->getResourceWithRelations($projectEdition);
-
-        $components = [];
-
-        foreach ($projectEdition->stockAssignments as $stockAssignment) {
-            $components[] = Card::make([''])
-                ->components($this->getStockData($stockAssignment))
-                ->read((app(\App\Hiker\Resources\StockAssignments\StockAssignment::class)->setModel($stockAssignment)));
-        }
-
-        return $components;
     }
 }

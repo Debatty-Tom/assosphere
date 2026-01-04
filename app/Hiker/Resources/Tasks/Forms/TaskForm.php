@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\Tasks\Forms;
 
+use App\HasAssignedUsers;
 use App\Support\HasOrganization;
 use App\Support\HasWysiwyg;
 use Hiker\Components\Editor\Step;
@@ -14,7 +15,7 @@ use Hiker\Tracks\Baggage;
 
 class TaskForm extends Form
 {
-    use HasWysiwyg, HasOrganization;
+    use HasWysiwyg, HasOrganization, HasAssignedUsers;
     /**
      * Get the form's subject line
      */
@@ -37,14 +38,6 @@ class TaskForm extends Form
                 ], $this->getSelects($bag))),
             Step::make('A', 'step_two')
                 ->fields($this->getUserFields($bag))
-        ];
-    }
-
-    protected function getUserFields(Baggage $bag): array
-    {
-        return [
-            Checklist::make('Select the users you want to assign the task to:', 'assigned_to')
-                ->options($this->getOrganizationUsers())
         ];
     }
 

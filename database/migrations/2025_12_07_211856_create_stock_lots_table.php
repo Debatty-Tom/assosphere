@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('stock_lots', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('stock_item_id');
-            $table->unsignedBigInteger('stock_location_id');
+            $table->unsignedBigInteger('stock_location_id')->nullable();
             $table->integer('quantity');
             $table->timestamp('expiration_date')->nullable();
+            $table->string('status');
             $table->unsignedBigInteger('organization_id');
             $table->timestamps();
             $table->softDeletes();

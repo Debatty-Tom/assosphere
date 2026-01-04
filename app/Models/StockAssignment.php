@@ -12,6 +12,12 @@ class StockAssignment extends Model
 {
     use HasFactory, HasResource, SoftDeletes;
 
+    protected $fillable = [
+        'stock_lot_id',
+        'project_edition_id',
+        'organization_id',
+    ];
+
     public function stockLot() : BelongsTo
     {
         return $this->BelongsTo(StockLot::class);
