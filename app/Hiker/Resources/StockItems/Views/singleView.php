@@ -66,7 +66,7 @@ class singleView extends ResourceTemplate
                         ->setComponentId('index')
                         ->keyBy($trip->resource()::newModel()->getKeyName())
                         ->cta($trip->resource()::hasRoadmap('draft'))
-                        ->addUrl($this->getDraftUrl(new StockLot, ['item_id' => $trip->resource()->id()]))
+                        ->addUrl($this->getDraftUrlFromResource(new StockLot, ['item_id' => $trip->resource()->id()]))
                         ->onAction('deleted_filter', [$this, 'setQuery'])
                         ->query('deleted_filter', [$this, 'deleted_filter'])
                         ->setQuery([

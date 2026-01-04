@@ -45,7 +45,7 @@ class StockItemsIndexTab extends InnerTab
                     ResourceTable::make(new StockItem)
                         ->setComponentId('index')
                         ->cta(StockItem::class::hasRoadmap('draft'))
-                        ->addUrl($this->getDraftUrl(new StockItem))
+                        ->addUrl($this->getDraftUrlFromResource(new StockItem))
                         ->paginate(10),
                 ])
         ];

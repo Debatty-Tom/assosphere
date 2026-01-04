@@ -62,7 +62,7 @@ class SingleView extends ResourceTemplate
                                 ->where('stock_category_id', $resource->id);
                         })
                         ->cta($trip->resource()::hasRoadmap('draft'))
-                        ->addUrl($this->getDraftUrl(new StockItem))
+                        ->addUrl($this->getDraftUrlFromResource(new StockItem))
                         ->onAction('deleted_filter', [$this, 'setQuery'])
                         ->query('deleted_filter', [$this, 'deleted_filter'])
                         ->setQuery([

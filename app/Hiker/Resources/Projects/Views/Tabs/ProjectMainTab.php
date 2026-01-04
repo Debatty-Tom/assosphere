@@ -59,7 +59,7 @@ class ProjectMainTab extends InnerTab
                     ResourceTable::make(ProjectEdition::class, $project, 'projectEditions')
                         ->setComponentId('index')
                         ->cta(ProjectEdition::class::hasRoadmap('draft'))
-                        ->addUrl($this->getDraftUrl(new ProjectEdition, ['project_id' => $project->id]))
+                        ->addUrl($this->getDraftUrlFromResource(new ProjectEdition, ['project_id' => $project->id]))
                 ])
         ];
     }
