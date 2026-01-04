@@ -37,7 +37,7 @@ trait HasAlert
         $stockLot = $alert->stockLot;
         $stockItem = $alert->stockItem;
 
-        if ($type === AlertType::Item->name) {
+        if ($type === AlertType::Item->value) {
             foreach (StockLot::where('stock_item_id', $stockItem->id)->get() as $lot) {
                 $itemCount += $lot->quantity;
             }
@@ -47,13 +47,13 @@ trait HasAlert
             $data['icon'] = Icon::make('box');
             $data['color'] = '#1447E6';
             $data['bg-color'] = '#BEDBFF';
-        } elseif ($type === AlertType::Expiration->name) {
+        } elseif ($type === AlertType::Expiration->value) {
             $data['title'] = 'Nearly expired items';
             $data['description'] = $stockLot->quantity . ' of ' . $stockLot->stockItem->stockCategory->name . ' expire in ' . Carbon::parse($stockLot->expiration_date)->diffForHumans();
             $data['icon'] = Icon::make("alert-circle");
             $data['color'] = '#C10007';
             $data['bg-color'] = '#FFC9C9';
-        } elseif ($type === AlertType::ProjectEdition->name) {
+        } elseif ($type === AlertType::ProjectEdition->value) {
             $data['title'] = 'Missing items';
             $data['description'] = 'There is still ' . $stockLot->quantity . ' ' . $stockLot->stockItem->name . ' to buy';
             $data['icon'] = Icon::make('alert-circle');
