@@ -23,7 +23,7 @@ class StockLot extends Model
 
     public function stockItem() : BelongsTo
     {
-        return $this->belongsTo(StockItem::class);
+        return $this->belongsTo(StockItem::class)->withTrashed();
     }
 
     public function stockAssignment() : BelongsTo

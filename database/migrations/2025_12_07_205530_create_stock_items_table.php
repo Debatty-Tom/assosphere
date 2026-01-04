@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->unsignedBigInteger('stock_category_id');
             $table->unsignedBigInteger('organization_id');
+            $table->boolean('archived')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

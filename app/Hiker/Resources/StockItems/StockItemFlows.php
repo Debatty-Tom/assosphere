@@ -47,14 +47,29 @@ class StockItemFlows extends FlowsRepository
     public function remove(): Roadmap
     {
         return roadmap()
-            //
-            ->chain('delete');
+            ->setTransitory()
+            ->branch(Nodes\CheckIfHasLots::class, function ($outcome) {
+                $outcome->is('archive')
+                    ->show(Forms\ArchiveForm::class)
+                    ->chain('archive');
+
+                $outcome->is('delete')
+                    ->show(Forms\DeleteForm::class)
+                    ->chain('delete');
+            });
     }
 
     public function delete(): Roadmap
     {
         return roadmap()
-            //
+            ->run(Nodes\Delete::class)
+            ->chain('index');
+    }
+
+    public function archive(): Roadmap
+    {
+        return roadmap()
+            ->run(Nodes\Archive::class)
             ->chain('index');
     }
 }

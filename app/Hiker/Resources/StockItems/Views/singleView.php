@@ -52,8 +52,13 @@ class singleView extends ResourceTemplate
         return [
             Header::make()
                 ->title($this->label())
-                ->actions($this->getActions($trip, true))
+                ->actions($this->getActions($trip, $this->hasLots($trip)))
         ];
+    }
+
+    protected function hasLots(Trip $trip): bool
+    {
+        return count($trip->resource()->stockLots) > 0;
     }
 
     protected function getMain(Trip $trip): array
