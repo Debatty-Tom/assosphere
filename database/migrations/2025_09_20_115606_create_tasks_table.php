@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->longText('description');
             $table->timestamp('date');
+            $table->string('status');
             $table->unsignedBigInteger('organization_id');
             $table->timestamps();
             $table->softDeletes();

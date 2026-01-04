@@ -11,6 +11,7 @@ use App\Models\StockAlert;
 use App\Models\StockLot;
 use App\Models\Task;
 use App\Models\User;
+use App\TaskSatus;
 use Illuminate\Database\Seeder;
 
 class ProjectEditionSeeder extends Seeder
@@ -178,6 +179,7 @@ class ProjectEditionSeeder extends Seeder
                         'title' => $taskData['title'],
                         'description' => $taskData['description'],
                         'date' => fake()->dateTimeBetween(now(), '+1 year'),
+                        'status' => TaskSatus::Completed->value,
                         'organization_id' => $organization->id,
                     ]);
 

@@ -16,47 +16,59 @@ class TaskFlows extends FlowsRepository
     public function draft(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\TaskForm::class)
             ->chain('create');
     }
 
     public function create(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Save::class)
             ->chain('read');
     }
 
     public function edit(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\TaskForm::class)
             ->chain('update');
     }
 
     public function update(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Update::class)
             ->chain('read');
     }
 
     public function read(): Roadmap
     {
-        return roadmap();
+        return roadmap()
+            ->show(Views\SingleView::class);
     }
 
     public function remove(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\DeleteForm::class)
             ->chain('delete');
     }
 
     public function delete(): Roadmap
     {
         return roadmap()
-            //
+            ->run(Nodes\Delete::class)
             ->chain('index');
+    }
+
+    public function complete(): Roadmap
+    {
+        return roadmap()
+            ->setTransitory()
+            ->save(Nodes\Complete::class)
+            ->chain('read');
     }
 }

@@ -43,6 +43,7 @@ class Task extends Resource
             Attributes\Date::class,
             Attributes\AssignedBy::class,
             Attributes\AssignedTo::class,
+            Attributes\Status::class,
         ];
     }
 
@@ -51,7 +52,7 @@ class Task extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['title', 'description', 'date', 'assigned_by', 'assigned_to'];
+        return ['title', 'description', 'date', 'assigned_by', 'assigned_to', 'status'];
     }
 
     /**

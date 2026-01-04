@@ -11,6 +11,14 @@ class Assignment extends Model
 {
     use HasResource, SoftDeletes;
 
+    protected $fillable = [
+        'user_id',
+        'task_id',
+        'assigned_by',
+        'project_edition_id',
+        'project_id',
+    ];
+
     protected $table = 'assignments';
 
     public function user(): BelongsTo

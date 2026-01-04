@@ -47,7 +47,7 @@ trait HasTask
                 Text::make($assignment->task->title),
             ])
                 ->padding(CardPadding::Tight)
-                ->read(app(Task::class)->setModel($assignment));
+                ->read(app(Task::class)->setModel($assignment->task));
         }
 
         if ($shouldDisplaySeeMore) {

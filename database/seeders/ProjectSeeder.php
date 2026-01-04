@@ -8,6 +8,7 @@ use App\Models\Organization;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
+use App\TaskSatus;
 use Illuminate\Database\Seeder;
 
 class ProjectSeeder extends Seeder
@@ -246,6 +247,7 @@ class ProjectSeeder extends Seeder
                     'title' => $taskData['title'],
                     'description' => $taskData['description'],
                     'date' => fake()->dateTimeBetween(now(), '+1 year'),
+                    'status' => TaskSatus::Pending->value,
                     'organization_id' => $organizationID,
                 ]);
 

@@ -7,6 +7,7 @@ use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 class Description extends Attribute
 {
@@ -21,7 +22,7 @@ class Description extends Attribute
 
     public function component($resource): Component
     {
-        return Text::make($resource->description ?? null);
+        return Text::make(Str::limit(str($resource->description ?? null)->typography(), 30, '...'));
     }
 
     public function orderQuery(Builder $query, string $direction): Builder

@@ -41,4 +41,15 @@ trait HasOrganization
 
         return $projectEditions;
     }
+
+    protected function getOrganizationUsers(): array
+    {
+        $users = [];
+
+        foreach ($this->getCurrentOrganization()->users as $user) {
+            $users[$user->id] = $user->name;
+        }
+
+        return $users;
+    }
 }
