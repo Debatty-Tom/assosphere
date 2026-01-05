@@ -3,6 +3,7 @@
 namespace App\Hiker\Chrome;
 
 use App\Models\Role;
+use App\Support\HasOrganization;
 use Hiker\Components\Navigation\Link;
 use Hiker\Components\Dropdown\Section;
 use Hiker\Components\Dropdown\Dropdown;
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Account extends AccountConstructor
 {
+    use HasOrganization;
     /**
      * Return the account's image
      */
@@ -38,36 +40,6 @@ class Account extends AccountConstructor
             Section::make()
                 ->title('My account')
                 ->components([
-                    Link::make('Change role')
-                        ->dropdown($this->getRoles()),
-                    Link::make('Dropdown link')
-                        ->dropdown([
-                            Section::make()
-                                ->components([
-                                    Link::make('My account & profile'),
-                                    Link::make('Settings'),
-                                    Link::make('Help & Feedback'),
-                                    Link::make('Dropdown link')
-                                        ->dropdown([
-                                            Section::make()
-                                                ->components([
-                                                    Link::make('My account & profile'),
-                                                    Link::make('Settings'),
-                                                    Link::make('Help & Feedback'),
-                                                    Link::make('Dropdown link')
-                                                        ->icon('document-add-alt')
-                                                        ->dropdown([
-                                                            Section::make()
-                                                                ->components([
-                                                                    Link::make('My account & profile'),
-                                                                    Link::make('Settings'),
-                                                                    Link::make('Help & Feedback'),
-                                                                ]),
-                                                        ]),
-                                                ]),
-                                        ]),
-                                ]),
-                        ]),
                     Link::make('My account & profile'),
                     Link::make('Settings'),
                     Link::make('Help & Feedback'),
@@ -81,15 +53,4 @@ class Account extends AccountConstructor
                 ]),
         ]);
     }
-
-    protected function getRoles(): array
-    {
-        return Role::all()->map(function (Role $role) {
-            return Link::make($role->name)
-                ->when(auth()->user()->role_id === $role->id, function (Link $link) {
-                    $link->icon('checkmark')->modifiers('active');
-                });
-        })->toArray();
-    }
-
 }

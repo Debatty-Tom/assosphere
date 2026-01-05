@@ -37,6 +37,7 @@ class UserFlows extends FlowsRepository
     {
         return roadmap()
             ->save(Nodes\Save::class)
+            ->run(Nodes\SendEmail::class)
             ->chain('index');
     }
 

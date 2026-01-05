@@ -27,9 +27,12 @@ class Save extends Node implements Saveable
     {
         $bag = $trip->baggage();
         $user = User::where('email', $bag->email)->first();
+        $organization_id = $this->getCurrentOrganization()->id;
 
         if ($user) {
-            $this->newOrganizationUser($user->id, $bag->role);
+            $this->newOrganizationUser($user->id, $bag->role, $organization_id);
+
+            $bag->setAttribute('user_id', $user->id);
 
             return;
         }
@@ -39,12 +42,16 @@ class Save extends Node implements Saveable
         $this->model->name = $bag->name;
         $this->model->email = $bag->email;
         $this->model->email_verified_at = null;
+        $this->model->current_organization_id = $organization_id;
+        $this->model->default_organization_id = $organization_id;
         $this->model->password = Hash::make(Str::password());
         $this->model->remember_token = Str::random(10);
 
         $this->model->save();
 
-        $this->newOrganizationUser($this->model->id, $bag->role);
+        $bag->setAttribute('new_user_id', $this->model->id);
+
+        $this->newOrganizationUser($this->model->id, $bag->role, $organization_id);
     }
 
     public function model()
@@ -52,11 +59,11 @@ class Save extends Node implements Saveable
         return $this->model;
     }
 
-    protected function newOrganizationUser(int $userId, int $roleId): void
+    protected function newOrganizationUser(int $userId, int $roleId, int $organization_id): void
     {
         OrganizationUser::create([
             'user_id' => $userId,
-            'organization_id' => $this->getCurrentOrganization()->id,
+            'organization_id' => $organization_id,
             'role_id' => $roleId,
         ]);
     }
