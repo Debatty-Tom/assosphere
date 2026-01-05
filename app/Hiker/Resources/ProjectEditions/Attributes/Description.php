@@ -13,7 +13,7 @@ class Description extends Attribute
 
     public function title(): string
     {
-        return 'Description';
+        return __('attributes.project_editions.description');
     }
 
     public function component($resource): Component
@@ -21,7 +21,7 @@ class Description extends Attribute
         return Text::make($resource->description ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder $query, string $direction): Builder
     {
         return $query->orderBy('description', $direction);
     }

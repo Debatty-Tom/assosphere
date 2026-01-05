@@ -17,7 +17,7 @@ class AssignedBy extends Attribute
 
     public function title(): string
     {
-        return 'AssignedBy';
+        return __('attributes.tasks.assigned_by');
     }
 
     public function component($resource): Component

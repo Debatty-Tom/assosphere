@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Hiker\Resources\projectEditions\Attributes;
+namespace App\Hiker\Resources\ProjectEditions\Attributes;
 
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
@@ -9,11 +9,11 @@ use Illuminate\Database\Eloquent\Builder;
 
 class CreatedAt extends Attribute
 {
-    public $key = 'createdat';
+    public $key = 'created_at';
 
     public function title(): string
     {
-        return 'CreatedAt';
+        return __('attributes.project_editions.created_at');
     }
 
     public function component($resource): Component
@@ -21,8 +21,8 @@ class CreatedAt extends Attribute
         return Text::make($resource->createdat ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query->orderBy('createdat', $direction);
+        return $query->orderBy('created_at', $direction);
     }
 }

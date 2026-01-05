@@ -16,7 +16,7 @@ class Title extends Attribute
 
     public function title(): string
     {
-        return 'Title';
+        return __('attributes.tasks.title');
     }
 
     public function component($resource): Component
@@ -26,7 +26,6 @@ class Title extends Attribute
 
     public function orderQuery(Builder $query, string $direction): Builder
     {
-        return $query
-            ->orderBy('title', $direction);
+        return $query->orderBy('title', $direction);
     }
 }

@@ -14,7 +14,7 @@ class Author extends Attribute
 
     public function title(): string
     {
-        return 'Author';
+        return __('attributes.notes.author');
     }
 
     public function component($resource): Component

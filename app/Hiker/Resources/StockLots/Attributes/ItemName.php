@@ -13,7 +13,7 @@ class ItemName extends Attribute
 
     public function title(): string
     {
-        return 'Item Name';
+        return __('attributes.stock_lots.item_name');
     }
 
     public function component($resource): Component

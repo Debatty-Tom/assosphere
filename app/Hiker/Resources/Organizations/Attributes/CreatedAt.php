@@ -13,7 +13,7 @@ class CreatedAt extends Attribute
 
     public function title(): string
     {
-        return 'Created At';
+        return __('attributes.organizations.created_at');
     }
 
     public function component($resource): Component

@@ -14,7 +14,7 @@ class Label extends Attribute
 
     public function title(): string
     {
-        return 'Label';
+        return __('attributes.file.label');
     }
 
     public function component($resource): Component

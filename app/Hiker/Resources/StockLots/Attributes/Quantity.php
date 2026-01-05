@@ -13,7 +13,7 @@ class Quantity extends Attribute
 
     public function title(): string
     {
-        return 'Quantity';
+        return __('attributes.stock_lots.quantity');
     }
 
     public function component($resource): Component
@@ -21,7 +21,7 @@ class Quantity extends Attribute
         return Text::make($resource->quantity ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder $query, string $direction): Builder
     {
         return $query->orderBy('quantity', $direction);
     }

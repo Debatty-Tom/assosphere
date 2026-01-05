@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Hiker\Resources\projectEditions\Attributes;
+namespace App\Hiker\Resources\ProjectEditions\Attributes;
 
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
@@ -13,7 +13,7 @@ class UpdatedAt extends Attribute
 
     public function title(): string
     {
-        return 'UpdatedAt';
+        return __('attributes.project_editions.updated_at');
     }
 
     public function component($resource): Component
@@ -21,7 +21,7 @@ class UpdatedAt extends Attribute
         return Text::make($resource->updatedat ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder $query, string $direction): Builder
     {
         return $query->orderBy('updatedat', $direction);
     }

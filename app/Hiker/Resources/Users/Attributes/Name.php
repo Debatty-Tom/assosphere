@@ -18,7 +18,7 @@ class Name extends Attribute
 
     public function title(): string
     {
-        return 'Name';
+        return __('attributes.users.name');
     }
 
     public function component($resource): Component

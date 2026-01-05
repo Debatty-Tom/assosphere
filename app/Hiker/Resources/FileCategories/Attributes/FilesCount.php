@@ -18,7 +18,7 @@ class FilesCount extends Attribute
 
     public function title(): string
     {
-        return 'Files Count';
+        return __('attributes.file_category.count');
     }
 
     public function eagerLoad(Builder $query): void

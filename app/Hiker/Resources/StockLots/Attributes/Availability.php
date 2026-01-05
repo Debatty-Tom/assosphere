@@ -13,7 +13,7 @@ class Availability extends Attribute
 
     public function title(): string
     {
-        return 'Item availability';
+        return __('attributes.stock_lots.availability');
     }
 
     public function component($resource): Component

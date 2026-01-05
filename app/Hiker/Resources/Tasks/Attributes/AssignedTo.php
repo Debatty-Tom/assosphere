@@ -14,7 +14,7 @@ class AssignedTo extends Attribute
 
     public function title(): string
     {
-        return 'Assigned To';
+        return __('attributes.tasks.assigned_to');
     }
 
     public function component($resource): Component

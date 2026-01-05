@@ -18,7 +18,7 @@ class Items extends Attribute
 
     public function title(): string
     {
-        return 'Items';
+        return __('attributes.stock_categories.items');
     }
 
     public function eagerLoad(Builder $query): void

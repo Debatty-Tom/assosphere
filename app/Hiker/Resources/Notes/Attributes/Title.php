@@ -13,7 +13,7 @@ class Title extends Attribute
 
     public function title(): string
     {
-        return 'Title';
+        return __('attributes.notes.title');
     }
 
     public function component($resource): Component
@@ -21,7 +21,7 @@ class Title extends Attribute
         return Text::make($resource->title ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder $query, string $direction): Builder
     {
         return $query->orderBy('title', $direction);
     }

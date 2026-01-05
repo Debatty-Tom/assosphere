@@ -13,7 +13,7 @@ class LotLocation extends Attribute
 
     public function title(): string
     {
-        return 'Location';
+        return __('attributes.stock_lots.location');
     }
 
     public function component($resource): Component

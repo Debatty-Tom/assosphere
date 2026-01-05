@@ -13,7 +13,7 @@ class Address extends Attribute
 
     public function title(): string
     {
-        return 'Address';
+        return __('attributes.stock_locations.address');
     }
 
     public function component($resource): Component
@@ -21,7 +21,7 @@ class Address extends Attribute
         return Text::make($resource->address ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder $query, string $direction): Builder
     {
         return $query->orderBy('address', $direction);
     }

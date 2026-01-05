@@ -16,7 +16,7 @@ class Alerts extends Attribute
 
     public function title(): string
     {
-        return 'Alerts';
+        return __('attributes.stock_lots.alerts');
     }
 
     public function component($resource): Component

@@ -16,7 +16,7 @@ class ItemCount extends Attribute
 
     public function title(): string
     {
-        return 'Item Count';
+        return __('attributes.stock_items.item_count');
     }
 
     public function component($resource): Component

@@ -13,7 +13,7 @@ class Color extends Attribute
 
     public function title(): string
     {
-        return 'Color';
+        return __('attributes.stock_categories.color');
     }
 
     public function component($resource): Component

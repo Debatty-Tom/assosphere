@@ -14,7 +14,7 @@ class Status extends Attribute
 
     public function title(): string
     {
-        return 'Status';
+        return __('attributes.tasks.status');
     }
 
     public function component($resource): Component

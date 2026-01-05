@@ -17,7 +17,7 @@ class Email extends Attribute
 
     public function title(): string
     {
-        return 'Email';
+        return __('attributes.users.email');
     }
 
     public function component($resource): Component

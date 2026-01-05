@@ -14,7 +14,7 @@ class Note extends Attribute
 
     public function title(): string
     {
-        return 'Note';
+        return __('attributes.notes.note');
     }
 
     public function component($resource): Component

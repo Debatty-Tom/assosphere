@@ -13,7 +13,7 @@ class ExpirationDate extends Attribute
 
     public function title(): string
     {
-        return 'Expiration Date';
+        return __('attributes.stock_categories.expiration_date');
     }
 
     public function component($resource): Component

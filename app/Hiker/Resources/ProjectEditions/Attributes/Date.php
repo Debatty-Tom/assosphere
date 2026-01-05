@@ -16,7 +16,7 @@ class Date extends Attribute
 
     public function title(): string
     {
-        return 'Date';
+        return __('attributes.project_editions.date');
     }
 
     public function component($resource): Component

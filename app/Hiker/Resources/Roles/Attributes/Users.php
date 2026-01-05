@@ -19,7 +19,7 @@ class Users extends Attribute
 
     public function title(): string
     {
-        return 'Users';
+        return __('attributes.roles.users');
     }
 
     public function eagerLoad(Builder|Relation $query): void

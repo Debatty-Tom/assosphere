@@ -16,7 +16,7 @@ class Role extends Attribute
 
     public function title(): string
     {
-        return 'Role';
+        return __('attributes.users.role');
     }
 
     public function component($resource): Component

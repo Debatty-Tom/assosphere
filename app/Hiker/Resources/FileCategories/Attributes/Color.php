@@ -13,7 +13,7 @@ class Color extends Attribute
 
     public function title(): string
     {
-        return 'Color';
+        return __('attributes.file_category.color');
     }
 
     public function component($resource): Component
@@ -21,7 +21,7 @@ class Color extends Attribute
         return Text::make($resource->color ?? null);
     }
 
-    public function orderQuery(Builder $query, string $direction): Builder 
+    public function orderQuery(Builder $query, string $direction): Builder
     {
         return $query->orderBy('color', $direction);
     }
