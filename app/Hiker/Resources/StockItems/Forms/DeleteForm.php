@@ -16,7 +16,7 @@ class DeleteForm extends Form
      */
     public function subject(): string
     {
-        return 'Delete item';
+        return __('forms.stock_items.delete_form.step');
     }
 
     /**
@@ -30,9 +30,9 @@ class DeleteForm extends Form
                     Alert::make()
                         ->icon('warning-filled')
                         ->title($this->subject())
-                        ->description('Do you really want to delete this item ? **Cette action est irréversible !**'),
+                        ->description(__('forms.stock_items.delete_form.warning')),
                 ])
-                ->save('Supprimer', 'danger', 'trash'),
+                ->save(__('utils.button.delete'), 'danger', 'trash'),
         ];
     }
 }

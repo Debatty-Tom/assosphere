@@ -16,7 +16,7 @@ class DeleteForm extends Form
      */
     public function subject(): string
     {
-        return 'Delete task';
+        return __('forms.tasks.delete_form.step');
     }
 
     /**
@@ -25,9 +25,9 @@ class DeleteForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields($this->getFields($bag))
-                ->save('Delete', 'danger', 'bag')
+                ->save(__('utils.buttons.delete'), 'danger', 'bag')
         ];
     }
 
@@ -40,14 +40,14 @@ class DeleteForm extends Form
             $fields[] = Alert::make()
                 ->icon('warning-filled')
                 ->title($this->subject())
-                ->description('This task has been completed, you can delete it if you don‘t want to keep it.');
+                ->description(__('forms.tasks.delete_form.warning.completed'));
         }
 
         if ($task->status === TaskSatus::Pending->value) {
             $fields[] = Alert::make()
                 ->icon('warning-filled')
                 ->title($this->subject())
-                ->description('Deleting this task is permanent. Because nobody completed it yet, make sure you don‘t need it anymore before deleting it.');
+                ->description(__('forms.tasks.delete_form.waring.pending'));
         }
 
         return $fields;

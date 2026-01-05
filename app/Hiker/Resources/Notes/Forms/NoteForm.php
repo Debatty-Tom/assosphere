@@ -18,7 +18,7 @@ class NoteForm extends Form
      */
     public function subject(): string
     {
-        return 'Note';
+        return __('forms.notes.note_form.step');
     }
 
     /**
@@ -27,10 +27,10 @@ class NoteForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('ProjectEdition', 'project_edition')
+            Step::make($this->subject(), 'project_edition')
                 ->fields(array_merge([
-                    Text::make('Title', 'title'),
-                    Textarea::make('Note', 'note'),
+                    Text::make(__('forms.notes.note_form.title'), 'title'),
+                    Textarea::make(__('forms.notes.note_form.note'), 'note'),
                 ], $this->getSelects($bag)))
         ];
     }
@@ -42,11 +42,11 @@ class NoteForm extends Form
         }
 
         return [
-            Select::make('Linked project', 'project_id')
-                ->emptyOption('Not link to a project')
+            Select::make(__('forms.notes.note_form.project_select.title'), 'project_id')
+                ->emptyOption(__('forms.notes.note_form.project_select.empty'))
                 ->options($this->getOrganizationProjects()),
-            Select::make('Linked project edition', 'project_edition_idw')
-                ->emptyOption('Not link to a project edition')
+            Select::make(__('forms.notes.note_form.project_edition_select.title'), 'project_edition_idw')
+                ->emptyOption(__('forms.notes.note_form.project_edition_select.empty'))
                 ->options($this->getOrganizationProjectEditions())
         ];
     }

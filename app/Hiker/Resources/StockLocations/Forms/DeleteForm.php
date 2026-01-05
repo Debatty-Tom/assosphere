@@ -20,7 +20,7 @@ class DeleteForm extends Form
      */
     public function subject(): string
     {
-        return 'Delete a stock location';
+        return __('forms.stock_locations.delete_form.step');
     }
 
     /**
@@ -29,7 +29,7 @@ class DeleteForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields($this->buildFields($bag)),
         ];
     }
@@ -74,7 +74,7 @@ class DeleteForm extends Form
         return Alert::make()
             ->icon('warning-filled')
             ->title($this->subject())
-            ->description('Before deleting this location, you will need to move all the location’s items');
+            ->description(__('forms.stock_locations.delete_form.warning.base'));
     }
 
     protected function buildNoOtherLocationFields(): array
@@ -83,9 +83,9 @@ class DeleteForm extends Form
             $this->baseWarning(),
             Alert::make()
                 ->icon('warning-filled')
-                ->title('Not enough stock locations')
-                ->description('You must create another location before deleting this one.'),
-            Select::make('No Location to choose')
+                ->title(__('forms.stock_locations.delete_form.no_location.title'))
+                ->description(__('forms.stock_locations.delete_form.warning.no_location')),
+            Select::make(__('forms.stock_locations.delete_form.no_location.select'), '')
                 ->rules(['required'])
                 ->options([]),
         ];
@@ -96,8 +96,8 @@ class DeleteForm extends Form
         return [
             Alert::make()
                 ->icon('warning-filled')
-                ->title('This location has no stock lots')
-                ->description('You can safely delete this location.'),
+                ->title(__('forms.stock_locations.delete_form.empty_location.title'))
+                ->description(__('forms.stock_locations.delete_form.empty_location.description')),
         ];
     }
 
@@ -107,8 +107,8 @@ class DeleteForm extends Form
             $this->baseWarning(),
             Alert::make()
                 ->icon('warning-filled')
-                ->title('Only one other location')
-                ->description('All items will be moved automatically.'),
+                ->title(__('forms.stock_locations.delete_form.single_location.title'))
+                ->description(__('forms.stock_locations.delete_form.single_location.description')),
         ];
     }
 
@@ -120,8 +120,8 @@ class DeleteForm extends Form
             $this->baseWarning(),
             Alert::make()
                 ->icon('warning-filled')
-                ->title('Move all items at once')
-                ->description('Select a location to move everything to the same place or define it for each lot.'),
+                ->title(__('forms.stock_locations.delete_form.multiple_locations.title'))
+                ->description(__('forms.stock_locations.delete_form.multiple_locations.description')),
             $this->globalMoveSelect($otherLocations),
         ];
 
@@ -134,8 +134,8 @@ class DeleteForm extends Form
 
     protected function globalMoveSelect($locations): Select
     {
-        return Select::make('Move all items to:', 'all')
-            ->placeholder('Select a new location')
+        return Select::make(__('forms.stock_locations.delete_form.global_select.title'), 'all')
+            ->placeholder(__('forms.stock_locations.delete_form.global_select.placeholder'))
             ->options($this->locationOptions($locations));
     }
 
@@ -145,7 +145,7 @@ class DeleteForm extends Form
             "{$lot->quantity} {$lot->stockItem->name}",
             "lot-{$lot->id}"
         )
-            ->placeholder('Select a new location')
+            ->placeholder(__('forms.stock_locations.delete_form.lot_select'))
             ->options($this->locationOptions($locations));
     }
 

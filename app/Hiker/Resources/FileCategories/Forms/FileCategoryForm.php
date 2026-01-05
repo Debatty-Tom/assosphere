@@ -16,7 +16,7 @@ class FileCategoryForm extends Form
      */
     public function subject(): string
     {
-        return 'File Category';
+        return __('forms.file_categories.step');
     }
 
     /**
@@ -25,11 +25,11 @@ class FileCategoryForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields([
-                    Text::make('Label', 'name'),
-                    Select::make('Category', 'category')
-                        ->placeholder('Select a category')
+                    Text::make(__('forms.file_categories.label'), 'name'),
+                    Select::make(__('forms.file_categories.color.title'), 'category')
+                        ->placeholder(__('forms.file_categories.color.select'))
                         ->options(ColorsEnum::cases())
                 ])
         ];

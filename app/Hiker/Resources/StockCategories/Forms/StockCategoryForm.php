@@ -17,7 +17,7 @@ class StockCategoryForm extends Form
      */
     public function subject(): string
     {
-        return 'Stock Category';
+        return __('forms.stock_categories.category_form.step');
     }
 
     /**
@@ -26,15 +26,15 @@ class StockCategoryForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields([
-                    Text::make('Name', 'name'),
-                    Select::make('Color', 'color')
-                        ->placeholder('Select a color')
+                    Text::make(__('forms.stock_categories.category_form.name'), 'name'),
+                    Select::make(__('forms.stock_categories.category_form.color.title'), 'color')
+                        ->placeholder(__('forms.stock_categories.category_form.color.placeholder'))
                         ->options(
                             $this->getColors()
                         ),
-                    Switchfield::make('ExpirationDate', 'expiration_date'),
+                    Switchfield::make(__('forms.stock_categories.category_form.expiration_date'), 'expiration_date'),
                 ])
         ];
     }

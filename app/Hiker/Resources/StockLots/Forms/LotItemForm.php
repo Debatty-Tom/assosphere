@@ -19,7 +19,7 @@ class LotItemForm extends Form
      */
     public function subject(): string
     {
-        return 'Stock Lot';
+        return __('forms.stock_lots.item_form.step');
     }
 
     /**
@@ -28,7 +28,7 @@ class LotItemForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields([
                     $this->getItemField($bag),
                     $bag->form_type === LotFormType::ProjectEdition->value
@@ -40,7 +40,7 @@ class LotItemForm extends Form
 
     protected function getProjectEditionFields(): Number
     {
-        return Number::make('Quantity', 'quantity')
+        return Number::make(__('forms.stock_lots.item_form.quantity'), 'quantity')
                 ->min(1)
                 ->step(1);
     }

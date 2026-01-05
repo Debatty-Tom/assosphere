@@ -16,7 +16,7 @@ class ProjectEditionForm extends Form
      */
     public function subject(): string
     {
-        return 'Project Edition';
+        return __('forms.project_editions.edition_form.step');
     }
 
     /**
@@ -25,10 +25,10 @@ class ProjectEditionForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('ProjectEdition', 'project_edition')
+            Step::make($this->subject(), 'project_edition')
                 ->fields([
-                    Datepicker::make('Date', 'date'),
-                    Textarea::make('Description', 'description'),
+                    Datepicker::make(__('forms.project_editions.edition_form.date'), 'date'),
+                    Textarea::make(__('forms.project_editions.edition_form.description'), 'description'),
                 ])
         ];
     }

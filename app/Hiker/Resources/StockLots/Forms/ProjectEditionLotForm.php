@@ -4,7 +4,6 @@ namespace App\Hiker\Resources\StockLots\Forms;
 
 use App\HasAssignedUsers;
 use App\Models\StockItem;
-use App\Models\StockLot;
 use App\Support\HasItem;
 use App\Support\HasProjectEdition;
 use Hiker\Components\Alert\Alert;
@@ -23,7 +22,7 @@ class ProjectEditionLotForm extends Form
      */
     public function subject(): string
     {
-        return 'Stock Lot';
+        return __('forms.stock_lots.edition_form.step');
     }
 
     /**
@@ -32,7 +31,7 @@ class ProjectEditionLotForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('Lot informations', 'step_two')
+            Step::make($this->subject(), 'step_two')
                 ->fields($this->getFields($bag))
         ];
     }
@@ -71,12 +70,12 @@ class ProjectEditionLotForm extends Form
             [
                 Alert::make()
                     ->icon('warning-filled')
-                    ->title('Missing items')
-                    ->description("There are {$missingCount} {$item->name} missing. A new lot will be created."),
+                    ->title(__('forms.stock_lots.edition_form.missing.warning.title'))
+                    ->description(__('forms.stock_lots.edition_form.missing.warning.description', ['missingCount' => $missingCount, 'name' => $item->name])),
 
                 $this->getUserFields(
                     isArray: false,
-                    label: 'Select the users you want to get the missing items:'
+                    label: __('forms.stock_lots.edition_form.missing.users'),
                 ),
             ],
             $this->usedLotsFields($item, $availableLots, $bag)
@@ -103,8 +102,8 @@ class ProjectEditionLotForm extends Form
     {
         return Alert::make()
             ->icon('box')
-            ->title('Used lots')
-            ->description('These lots will be used to match your request.');
+            ->title(__('forms.stock_lots.edition_form.used.title'))
+            ->description(__('forms.stock_lots.edition_form.used.description'));
     }
 
     protected function sortLotsByExpirationIfNeeded(

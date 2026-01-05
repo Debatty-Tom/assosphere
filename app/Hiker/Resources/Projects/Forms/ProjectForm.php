@@ -16,7 +16,7 @@ class ProjectForm extends Form
      */
     public function subject(): string
     {
-        return 'Project';
+        return __('forms.projects.project_form.step');
     }
 
     /**
@@ -25,10 +25,10 @@ class ProjectForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('Project', 'project')
+            Step::make($this->subject(), 'project')
                 ->fields([
-                    Text::make('Name', 'name'),
-                    Textarea::make('Description', 'description'),
+                    Text::make(__('forms.projects.project_form.name'), 'name'),
+                    Textarea::make(__('forms.projects.project_form.description'), 'description'),
                 ])
         ];
     }

@@ -21,7 +21,7 @@ class EditForm extends Form
      */
     public function subject()
     {
-        return 'New user';
+        return __('forms.users.user_form.step');
     }
 
     /**
@@ -33,14 +33,14 @@ class EditForm extends Form
     public function steps(Baggage $bag)
     {
         return [
-            Step::make('Step 1', 'user')
+            Step::make($this->subject(), 'user')
                 ->fields([
-                    Text::make('Name', 'name')
-                        ->placeholder('Name'),
-                    Text::make('E-mail address', 'email')
+                    Text::make(__('forms.users.user_form.name.title'), 'name')
+                        ->placeholder(__('forms.users.user_form.name.placeholder')),
+                    Text::make(__('forms.users.user_form.email.title'), 'email')
                         ->icon('mail')
-                        ->placeholder('E-mail'),
-                    Password::make('Password', 'password')
+                        ->placeholder(__('forms.users.user_form.email.placeholder')),
+                    Password::make(__('forms.users.user_form.password'), 'password')
                         ->rules([PasswordRule::sometimes()]),
                     $this->getRolesField(edit: true),
                 ]),

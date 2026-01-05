@@ -20,7 +20,7 @@ class StockLotForm extends Form
      */
     public function subject(): string
     {
-        return 'Stock Lot';
+        return __('forms.stock_lots.lot_form.step');
     }
 
     /**
@@ -29,11 +29,11 @@ class StockLotForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields([
                     $this->getExpirationField($bag),
                     $this->getLoctionField(),
-                    Number::make('Quantity', 'quantity')
+                    Number::make(__('forms.stock_lots.lot_form.quantity'), 'quantity')
                         ->min(1)
                         ->step(1)
                 ])

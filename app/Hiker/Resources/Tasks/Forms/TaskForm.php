@@ -6,7 +6,6 @@ use App\HasAssignedUsers;
 use App\Support\HasOrganization;
 use App\Support\HasWysiwyg;
 use Hiker\Components\Editor\Step;
-use Hiker\Components\Fields\Checklist\Checklist;
 use Hiker\Components\Fields\Datepicker\Datepicker;
 use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\Fields\Text\Text;
@@ -21,7 +20,7 @@ class TaskForm extends Form
      */
     public function subject(): string
     {
-        return 'Task';
+        return __('forms.tasks.task_form.step');
     }
 
     /**
@@ -30,13 +29,13 @@ class TaskForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields(array_merge([
-                    Text::make('Title', 'title'),
+                    Text::make(__('forms.tasks.task_form.title'), 'title'),
                     $this->getFeaturedWysiwig(),
-                    DatePicker::make('Deadline', 'date'),
+                    DatePicker::make(__('forms.tasks.task_form.deadline'), 'date'),
                 ], $this->getSelects($bag))),
-            Step::make('A', 'step_two')
+            Step::make(__('forms.tasks.task_form.step_two'), 'step_two')
                 ->fields($this->getUserFields($bag))
         ];
     }
@@ -48,11 +47,11 @@ class TaskForm extends Form
         }
 
         return [
-            Select::make('Linked project', 'project_id')
-                ->emptyOption('Not link to a project')
+            Select::make(__('forms.tasks.task_form.project_select.title'), 'project_id')
+                ->emptyOption(__('forms.tasks.task_form.project_select.empty'))
                 ->options($this->getOrganizationProjects()),
-            Select::make('Linked project edition', 'project_edition_id')
-                ->emptyOption('Not link to a project edition')
+            Select::make(__('forms.tasks.task_form.edition_select.title'), 'project_edition_id')
+                ->emptyOption(__('forms.tasks.task_form.edition_select.empty'))
                 ->options($this->getOrganizationProjectEditions())
         ];
     }

@@ -15,7 +15,7 @@ class ArchiveForm extends Form
      */
     public function subject(): string
     {
-        return 'Archive item';
+        return __('forms.stock_items.archive_form.step');
     }
 
     /**
@@ -29,9 +29,9 @@ class ArchiveForm extends Form
                     Alert::make()
                         ->icon('warning-filled')
                         ->title($this->subject())
-                        ->description('Because this item has some lots, you can only archive it. If an item is archived, you can no longer create lots from it. You can restore an archived item when you want!'),
+                        ->description(__('forms.stock_items.archive_form.warning')),
                 ])
-                ->save('Archive', 'danger', 'trash'),
+                ->save(__('utils.buttons.archive'), 'danger', 'trash'),
         ];
     }
 }

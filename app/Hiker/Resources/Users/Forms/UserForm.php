@@ -19,7 +19,7 @@ class UserForm extends Form
      */
     public function subject()
     {
-        return 'New user';
+        return __('forms.users.form.step');
     }
 
     /**
@@ -31,14 +31,14 @@ class UserForm extends Form
     public function steps(Baggage $bag)
     {
         return [
-            Step::make('Step 1', 'user')
-                ->description('Create a new user will send an email to invite the new user to change the password')
+            Step::make($this->subject(), 'user')
+                ->description(__('forms.users.form.description'))
                 ->fields([
-                    Text::make('Name', 'name')
-                        ->placeholder('Name'),
-                    Text::make('E-mail address', 'email')
+                    Text::make(__('forms.users.form.name.title'), 'name')
+                        ->placeholder(__('forms.users.form.name.placeholder')),
+                    Text::make(__('forms.users.form.email.title'), 'email')
                         ->icon('mail')
-                        ->placeholder('E-mail'),
+                        ->placeholder(__('forms.users.form.email.placeholder')),
                     $this->getRolesField(['required']),
                 ]),
         ];

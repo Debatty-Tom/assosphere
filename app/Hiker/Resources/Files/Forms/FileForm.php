@@ -22,7 +22,7 @@ class FileForm extends Form
      */
     public function subject(): string
     {
-        return 'file';
+        return __('forms.files.step');
     }
 
     /**
@@ -31,15 +31,15 @@ class FileForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields([
-                    Text::make('Nom', 'name')
-                        ->help('Ne spécifiez pas l\'extension. Laissez vide pour utiliser le nom actuel du fichier.'),
+                    Text::make(__('forms.files.name.title'), 'name')
+                        ->help(__('forms.files.name.help')),
                     $this->categoryField(),
-                    File::make('Fichier', 'src')
+                    File::make(__('forms.files.file'), 'src')
                         ->disk('local')
                         ->path('temp/'),
-                    Textarea::make('Description', 'description'),
+                    Textarea::make(__('forms.files.name.description'), 'description'),
                 ])
         ];
     }
@@ -54,10 +54,11 @@ class FileForm extends Form
         $categories = $this->getCategories();
 
         if (empty($categories)){
-            return Btn::make()->draft(new FileCategory)->label('new category');
+            return Btn::make()->draft(new FileCategory)->label(__('forms.files.category.new'));
         }
 
-        return Select::make('Category', 'category')
+        return Select::make(__('forms.files.category.title'), 'category')
+            ->placeholder(__('forms.files.category.select'))
             ->options($categories);
     }
 }

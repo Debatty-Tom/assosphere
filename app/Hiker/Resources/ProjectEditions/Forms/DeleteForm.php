@@ -21,7 +21,7 @@ class DeleteForm extends Form
      */
     public function subject(): string
     {
-        return 'Delete project edition';
+        return __('forms.project_editions.delete_form.step');
     }
 
     /**
@@ -32,17 +32,17 @@ class DeleteForm extends Form
         $projectEdition = ProjectEdition::find($bag->id);
 
         return [
-            $this->getWarningField('Tasks', $this->getCheckboxComponents($this->getTasks($projectEdition), true)),
-            $this->getWarningField('Notes', $this->getCheckboxComponents($this->getNotes($projectEdition))),
-            $this->getWarningField('Stock', $this->getCardComponents($this->getStockAssignments($projectEdition)), false),
+            $this->getWarningField(__('forms.project_editions.delete_form.titles.tasks'), $this->getCheckboxComponents($this->getTasks($projectEdition), true)),
+            $this->getWarningField(__('forms.project_editions.delete_form.titles.notes'), $this->getCheckboxComponents($this->getNotes($projectEdition))),
+            $this->getWarningField(__('forms.project_editions.delete_form.titles.stock'), $this->getCardComponents($this->getStockAssignments($projectEdition)), false),
             Step::make($this->subject(), 'confirm_delete')
                 ->fields([
                     Alert::make()
                         ->icon('warning-filled')
                         ->title($this->subject())
-                        ->description('Do you really want to delete this project edition ? **Cette action est irréversible !**'),
+                        ->description(__('forms.project_editions.delete_form.warning')),
                 ])
-                ->save('Supprimer', 'danger', 'trash'),
+                ->save(__('utils.buttons.delete'), 'danger', 'trash'),
 
         ];
     }
@@ -50,9 +50,9 @@ class DeleteForm extends Form
     protected function getWarningField(string $title, array $components, bool $checkbox = true): Component
     {
         if ($checkbox) {
-            $subtitle = 'Please select the following resource that must be deleted with the project edition. If you don‘t select them, you will be able to find them in there dedicated index page to reassign them to another resource.';
+            $subtitle = __('forms.project_editions.delete_form.checkbox_subtitle');
         } else {
-            $subtitle = 'These items will return to your storage, you can now reassign them.';
+            $subtitle = __('forms.project_editions.delete_form.subtitle');
         }
 
         return Step::make($title, 'warning-'.$title)

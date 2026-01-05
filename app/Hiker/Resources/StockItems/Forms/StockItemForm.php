@@ -17,7 +17,7 @@ class StockItemForm extends Form
      */
     public function subject(): string
     {
-        return 'stock_items';
+        return __('forms.stock_items.item_form.item');
     }
 
     /**
@@ -26,9 +26,9 @@ class StockItemForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields([
-                    Text::make('Name', 'name'),
+                    Text::make(__('forms.stock_items.item_form.name'), 'name'),
                     $this->getCategoryField($bag),
                 ])
         ];
@@ -45,8 +45,8 @@ class StockItemForm extends Form
             return '';
         }
 
-        return Select::make('Category', 'category')
-            ->placeholder('Setect a category')
+        return Select::make(__('forms.stock_items.item_form.category.title'), 'category')
+            ->placeholder(__('forms.stock_items.item_form.category.placeholder'))
             ->options($this->getCategories());
     }
 }

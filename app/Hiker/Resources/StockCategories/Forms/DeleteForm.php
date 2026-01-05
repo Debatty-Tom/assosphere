@@ -18,7 +18,7 @@ class DeleteForm extends Form
      */
     public function subject(): string
     {
-        return 'Delete stock category';
+        return __('forms.stock_categories.delete_form.step');
     }
 
     /**
@@ -27,18 +27,9 @@ class DeleteForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
-                ->fields([
-                    Alert::make()
-                        ->icon('warning-filled')
-                        ->title($this->subject())
-                        ->description('Before deleting this category, you need to decide wich other category will herit all this category items'),
-                    Select::make('New category', 'stock_category')
-                        ->placeholder('Choose a category')
-                        ->options($this->getOtherCategories($bag))
-                        ->rules(['required'])
-                ])
-                ->save('Delete', 'danger', 'bag'),
+            Step::make($this->subject(), 'step_one')
+                ->fields($this->getFields($bag))
+                ->save(__('utils.buttons.delete'), 'danger', 'bag'),
         ];
     }
 
@@ -52,5 +43,29 @@ class DeleteForm extends Form
         }
 
         return $categories;
+    }
+
+    protected function getFields(Baggage $bag): array
+    {
+        $category = StockCategory::find($bag->id);
+        if (count($category->items) > 0) {
+            return [
+                Alert::make()
+                    ->icon('warning-filled')
+                    ->title($this->subject())
+                    ->description(__('forms.stock_categories.delete_form.warnings.other')),
+                Select::make(__('forms.stock_categories.delete_form.categories.new'), 'stock_category')
+                    ->placeholder(__('forms.stock_categories.delete_form.categories.placeholder'))
+                    ->options($this->getOtherCategories($bag))
+                    ->rules(['required'])
+            ];
+        }
+
+        return [
+            Alert::make()
+                ->icon('warning-filled')
+                ->title($this->subject())
+                ->description(__('forms.stock_categories.delete_form.warning.delete')),
+        ];
     }
 }

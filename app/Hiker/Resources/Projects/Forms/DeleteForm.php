@@ -29,9 +29,9 @@ class DeleteForm extends Form
                     Alert::make()
                         ->icon('warning-filled')
                         ->title($this->subject())
-                        ->description('You are gonna archive this project and all his linked resources. You can restore them when you want.'),
+                        ->description(__('forms.projects.project_form.warning')),
                 ])
-                ->save('Archive', 'danger', 'bag'),
+                ->save(__('utils.buttons.archive'), 'danger', 'bag'),
         ];
     }
 }

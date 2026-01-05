@@ -15,7 +15,7 @@ class StockLocationForm extends Form
      */
     public function subject(): string
     {
-        return 'stock_locations';
+        return __('forms.stock_locations.location_form.step');
     }
 
     /**
@@ -24,10 +24,10 @@ class StockLocationForm extends Form
     public function steps(Baggage $bag): array
     {
         return [
-            Step::make('First step', 'step_one')
+            Step::make($this->subject(), 'step_one')
                 ->fields([
-                    Text::make('Name', 'name'),
-                    Textarea::make('Address', 'address'),
+                    Text::make(__('forms.stock_locations.location_form.name'), 'name'),
+                    Textarea::make(__('forms.stock_locations.location_form.address'), 'address'),
                 ])
         ];
     }
