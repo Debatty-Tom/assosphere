@@ -50,7 +50,7 @@ class StockLocation extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['name'];
+        return ['name', 'address'];
     }
 
     /**
