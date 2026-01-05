@@ -9,6 +9,7 @@ use App\Models\StockItem;
 use App\Models\StockLot;
 use App\Models\Task;
 use App\Support\HasOrganization;
+use App\Support\LotAvailability;
 use App\Support\LotStatus;
 use App\Support\TaskSatus;
 use Hiker\Tracks\Baggage;
@@ -33,19 +34,11 @@ class SaveEditionLot extends Node implements Saveable
     {
         $bag = $trip->baggage();
 
-        $this->model = $trip->resource()->modelOrNew();
-        $this->model->stock_item_id = $bag->item_id;
-        $this->model->stock_location_id = null;
-        $this->model->quantity = $bag->last_lot_count ?? $bag->quantity;
-        $this->model->expiration_date = null;
-        $this->model->status = $bag->enoughItems ? LotStatus::InStock->value : LotStatus::ToBuy->value;
-        $this->model->organization_id = $this->getCurrentOrganization()->id;
-
-        $this->model->save();
-
-        $this->newStockAssignments($bag, $this->model);
-
-        $this->newEditionTask($bag);
+        if ($bag->enoughItems) {
+            $this->handleEnoughStock($bag);
+        } else {
+            $this->handleMissingStock($bag, $trip);
+        }
     }
 
     public function model()
@@ -53,27 +46,56 @@ class SaveEditionLot extends Node implements Saveable
         return $this->model;
     }
 
-    protected function newStockAssignments(Baggage $bag, StockLot $newLot): void
+    protected function handleEnoughStock(Baggage $bag): void
+    {
+        foreach ($bag->lots_ids as $index => $lotId) {
+            $lot = StockLot::find($lotId);
+
+            if ($index + 1 === count($bag->lots_ids)) {
+                $consumedLot = $lot->replicate();
+                $consumedLot->quantity = $bag->last_lot_count;
+                $consumedLot->status = LotStatus::InStock->value;
+                $consumedLot->availability = LotAvailability::Booked->value;
+                $consumedLot->save();
+
+                $lot->quantity -= $bag->last_lot_count;
+                $lot->save();
+
+                $this->assignLot($consumedLot->id, $bag);
+            } else {
+                $this->assignLot($lot->id, $bag);
+            }
+        }
+    }
+
+    protected function handleMissingStock(Baggage $bag, Trip $trip): void
     {
         if ($bag->lots_ids) {
-            foreach ($bag->lots_ids as $index => $lotId) {
-                if ($index + 1 === count($bag->lots_ids)) {
-                    $lot = StockLot::find($lotId);
-
-                    $lot->quantity = $lot->quantity - $bag->last_lot_count;
-                    $lot->save();
-                }
-
-                StockAssignment::create([
-                    'stock_lot_id' => $lotId,
-                    'project_edition_id' => $bag->project_edition_id,
-                    'organization_id' => $this->getCurrentOrganization()->id,
-                ]);
+            foreach ($bag->lots_ids as $lotId) {
+                $this->assignLot($lotId, $bag);
             }
         }
 
+        $this->model = $trip->resource()->modelOrNew();
+        $this->model->stock_item_id = $bag->item_id;
+        $this->model->stock_location_id = null;
+        $this->model->quantity = $bag->last_lot_count ?? $bag->quantity;
+        $this->model->expiration_date = null;
+        $this->model->status = LotStatus::ToBuy->value;
+        $this->model->availability = LotAvailability::Booked->value;
+        $this->model->organization_id = $this->getCurrentOrganization()->id;
+
+        $this->model->save();
+
+        $this->assignLot($this->model->id, $bag);
+
+        $this->newEditionTask($bag);
+    }
+
+    protected function assignLot(int $lotId, Baggage $bag): void
+    {
         StockAssignment::create([
-            'stock_lot_id' => $newLot->id,
+            'stock_lot_id' => $lotId,
             'project_edition_id' => $bag->project_edition_id,
             'organization_id' => $this->getCurrentOrganization()->id,
         ]);

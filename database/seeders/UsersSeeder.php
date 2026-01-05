@@ -31,6 +31,15 @@ class UsersSeeder extends Seeder
             ],
         ];
         $organizations = Organization::all();
+        $adminOrganization = Organization::all()->random();
+        $admin = User::factory()
+            ->create([
+                'name' => 'Test user',
+                'email' => 'test@example.com',
+                'password' => bcrypt('test'),
+                'current_organization_id' => $adminOrganization->id,
+                'default_organization_id' => $adminOrganization->id,
+            ]);
 
         foreach ($organizations as $organization) {
             $newRoles = [];
@@ -55,23 +64,14 @@ class UsersSeeder extends Seeder
                     'role_id' => $newRoles[$userRole]->id,
                 ]);
             }
-        }
 
-        $adminOrganization = Organization::all()->random();
-        $adminRole = $adminOrganization->roles()->get()->random();
-        $admin = User::factory()
-            ->create([
-                'name' => 'Test user',
-                'email' => 'test@example.com',
-                'password' => bcrypt('test'),
-                'current_organization_id' => $adminOrganization->id,
-                'default_organization_id' => $adminOrganization->id,
+            $adminRole = array_rand($newRoles);
+
+            OrganizationUser::create([
+                'user_id' => $admin->id,
+                'organization_id' => $organization->id,
+                'role_id' => $newRoles[$adminRole]->id,
             ]);
-
-        OrganizationUser::create([
-            'user_id' => $admin->id,
-            'organization_id' => $adminOrganization->id,
-            'role_id' => $adminRole->id,
-        ]);
+        }
     }
 }

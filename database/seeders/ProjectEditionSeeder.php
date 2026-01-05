@@ -11,6 +11,7 @@ use App\Models\StockLot;
 use App\Models\Task;
 use App\Models\User;
 use App\Support\AlertType;
+use App\Support\LotAvailability;
 use App\Support\LotStatus;
 use App\Support\TaskSatus;
 use Illuminate\Database\Seeder;
@@ -219,6 +220,7 @@ class ProjectEditionSeeder extends Seeder
                         'quantity' => $quantity,
                         'expiration_date' => $expirationDate,
                         'status' => LotStatus::InStock->value,
+                        'availability' => LotAvailability::Booked->value,
                         'organization_id' => $organization->id,
                     ]);
 

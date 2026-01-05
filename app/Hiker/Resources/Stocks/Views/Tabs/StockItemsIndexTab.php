@@ -8,9 +8,11 @@ use App\Support\HasOrganization;
 use App\Support\HasResourceTable;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Btn\Modifiers\BtnSize;
+use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Section\Section;
 use Hiker\Components\Tableview\ResourceTable;
+use Hiker\Components\ViewActions\ViewActions;
 use Hiker\Tracks\Trips\Trip;
 
 class StockItemsIndexTab extends InnerTab
@@ -41,11 +43,38 @@ class StockItemsIndexTab extends InnerTab
                         ->size(BtnSize::Small))
                 ->components([
                     ResourceTable::make(new StockItem)
-                        ->setComponentId('index')
+                        ->setComponentId('items')
                         ->cta(StockItem::class::hasRoadmap('draft'))
                         ->addUrl($this->getDraftUrlFromResource(new StockItem))
+                        ->onAction('filter', [$this, 'onFilter'])
+                        ->query('filter', [$this, 'filterQuery'])
+                        ->setQuery(['filter' => request()->get('pages-filter')])
                         ->paginate(10),
                 ])
         ];
+    }
+
+    protected function filter(): ViewActions
+    {
+        return ViewActions::make()
+            ->for('items')
+            ->action(
+                'filter',
+                Select::make()
+                    ->options(array_merge(['all' => 'Toutes les catégories', $this->getOrganizationStockCategories()]))->default('all')
+            );
+    }
+
+    public function onFilter($data, $action)
+    {
+        $action->component()->setQuery($data);
+    }
+
+    public function filterQuery($query, $value)
+    {
+        if ($value === 'all') {
+            return;
+        }
+        $query->where('site', $value);
     }
 }

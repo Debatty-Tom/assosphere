@@ -19,7 +19,7 @@ class ExpirationDate extends Attribute
 
     public function component($resource): Component
     {
-        return Text::make($resource->expiration_date ?? null);
+        return Text::make(optional($resource->expiration_date)->format('d-m-Y'));
     }
 
     public function orderQuery(Builder|Relation $query, string $direction): Builder|Relation

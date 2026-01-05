@@ -43,6 +43,7 @@ class StockLot extends Resource
             Attributes\ExpirationDate::class,
             Attributes\LotLocation::class,
             Attributes\Alerts::class,
+            Attributes\Status::class,
         ];
     }
 
@@ -51,7 +52,7 @@ class StockLot extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['quantity', 'item_name', 'location', 'expiration_date', 'alerts'];
+        return ['quantity', 'status', 'availability', 'item_name', 'location', 'expiration_date', 'alerts'];
     }
 
     /**

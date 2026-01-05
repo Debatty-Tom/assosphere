@@ -52,4 +52,13 @@ trait HasOrganization
 
         return $users;
     }
+
+    protected function getOrganizationStockCategories(): array
+    {
+        $categories = [];
+
+        foreach ($this->getCurrentOrganization()->stockCategories as $category) {
+            $categories[$category->id] = $category->name;
+        }
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\StockLocations\Views;
 
+use App\Hiker\Resources\StockLots\Attributes\Availability;
 use App\Hiker\Resources\StockLots\Attributes\ItemName;
 use App\Hiker\Resources\StockLots\StockLot;
 use App\Support\HasActions;
@@ -61,6 +62,7 @@ class SingleView extends ResourceTemplate
                         ->keyBy($trip->resource()::newModel()->getKeyName())
                         ->cta($trip->resource()::hasRoadmap('draft'))
                         ->attribute(ItemName::instanciate())
+                        ->attribute(Availability::instanciate())
                         ->addUrl($this->getDraftUrlFromResource(new StockLot, ['item_id' => $trip->resource()->id()]))
                         ->onAction('deleted_filter', [$this, 'setQuery'])
                         ->query('deleted_filter', [$this, 'deleted_filter'])

@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\StockItems\Attributes;
 
+use App\Support\LotAvailability;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
@@ -15,7 +16,7 @@ class ItemCount extends Attribute
 
     public function title(): string
     {
-        return 'ItemCount';
+        return 'Item Count';
     }
 
     public function component($resource): Component
@@ -23,7 +24,9 @@ class ItemCount extends Attribute
         $count = 0;
 
         foreach ($resource->stockLots as $stockLot) {
-            $count += $stockLot->quantity;
+            if ($stockLot->availability === LotAvailability::Available->value) {
+                $count += $stockLot->quantity;
+            }
         }
 
         return Text::make($count);

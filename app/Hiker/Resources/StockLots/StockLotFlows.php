@@ -12,9 +12,9 @@ class StockLotFlows extends FlowsRepository
     {
         return roadmap()
             ->setTransitory()
-            ->show(Forms\LotItemForm::class)
             ->branch(Nodes\CheckTrip::class, function ($outcome) {
                 $outcome->is(LotFormType::ProjectEdition->value)
+                    ->show(Forms\LotItemForm::class)
                     ->show(Forms\ProjectEditionLotForm::class)
                     ->chain('editionCreate');
 
@@ -41,33 +41,37 @@ class StockLotFlows extends FlowsRepository
     public function edit(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\StockLotForm::class)
             ->chain('update');
     }
 
     public function update(): Roadmap
     {
         return roadmap()
-            //
+            ->save(Nodes\Update::class)
             ->chain('read');
     }
 
     public function read(): Roadmap
     {
-        return roadmap();
+        return roadmap()
+            ->setTransitory()
+            ->show(Views\SingleView::class);
     }
 
     public function remove(): Roadmap
     {
         return roadmap()
-            //
+            ->setTransitory()
+            ->show(Forms\DeleteForm::class)
             ->chain('delete');
     }
 
     public function delete(): Roadmap
     {
         return roadmap()
-            //
+            ->run(Nodes\Delete::class)
             ->chain('index');
     }
 }

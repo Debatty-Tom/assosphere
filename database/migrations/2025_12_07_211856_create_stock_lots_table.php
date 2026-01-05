@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('quantity');
             $table->timestamp('expiration_date')->nullable();
             $table->string('status');
+            $table->string('availability');
             $table->unsignedBigInteger('organization_id');
             $table->timestamps();
             $table->softDeletes();

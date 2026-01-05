@@ -55,7 +55,7 @@ class ProjectEditionLotForm extends Form
 
     protected function availableLots(StockItem $item): Collection
     {
-        return $item->stockLots->filter(fn ($lot) => !$lot->stockAssignment);
+        return $item->stockLots()->available()->get();
     }
 
 
@@ -79,7 +79,7 @@ class ProjectEditionLotForm extends Form
                     label: 'Select the users you want to get the missing items:'
                 ),
             ],
-            $this->lotCards($availableLots)
+            $this->usedLotsFields($item, $availableLots, $bag)
         );
     }
 
