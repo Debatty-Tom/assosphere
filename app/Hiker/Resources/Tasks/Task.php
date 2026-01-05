@@ -13,7 +13,7 @@ class Task extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'Task';
+        return __('resources.tasks.singular');
     }
 
     /**
@@ -21,7 +21,7 @@ class Task extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'Tasks';
+        return __('resources.tasks.plural');
     }
 
     /**

@@ -15,7 +15,7 @@ class StockLocation extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'Stock Location';
+        return __('resources.stock_locations.singular');
     }
 
     /**
@@ -23,7 +23,7 @@ class StockLocation extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'Stock Locations';
+        return __('resources.stock_locations.plural');
     }
 
     /**

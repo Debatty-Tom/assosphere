@@ -18,7 +18,7 @@ class User extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'User';
+        return __('resources.users.singular');
     }
 
     /**
@@ -26,7 +26,7 @@ class User extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'Users';
+        return __('resources.users.plural');
     }
 
     /**

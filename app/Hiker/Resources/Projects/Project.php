@@ -13,7 +13,7 @@ class Project extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'Project';
+        return __('resources.projects.singular');
     }
 
     /**
@@ -21,7 +21,7 @@ class Project extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'Projects';
+        return __('resources.projects.plural');
     }
 
     /**

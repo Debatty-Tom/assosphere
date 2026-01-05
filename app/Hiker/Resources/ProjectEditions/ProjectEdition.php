@@ -14,7 +14,7 @@ class ProjectEdition extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'Project Edition';
+        return __('resources.project_editions.singular');
     }
 
     /**
@@ -22,7 +22,7 @@ class ProjectEdition extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'Project Editions';
+        return __('resources.project_editions.plural');
     }
 
     /**

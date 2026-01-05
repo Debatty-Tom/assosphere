@@ -15,7 +15,7 @@ class StockCategory extends Resource
      */
     public static function singularLabel(): string
     {
-        return "Stock Category";
+        return __('resources.stock_categories.singular');
     }
 
     /**
@@ -23,7 +23,7 @@ class StockCategory extends Resource
      */
     public static function pluralLabel(): string
     {
-        return "Stock Categories";
+        return __('resources.stock_categories.plural');
     }
 
     /**

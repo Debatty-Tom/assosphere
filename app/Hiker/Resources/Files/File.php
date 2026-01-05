@@ -15,7 +15,7 @@ class File extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'File';
+        return __('resources.files.singular');
     }
 
     /**
@@ -23,7 +23,7 @@ class File extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'Files';
+        return __('resources.files.plural');
     }
 
     /**

@@ -14,7 +14,7 @@ class Organization extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'Organization';
+        return __('resources.organizations.singular');
     }
 
     /**
@@ -22,7 +22,7 @@ class Organization extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'Organizations';
+        return __('resources.organizations.plural');
     }
 
     /**

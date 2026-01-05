@@ -13,7 +13,7 @@ class Role extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'Role';
+        return __('resources.role.singular');
     }
 
     /**
@@ -21,7 +21,7 @@ class Role extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'Roles';
+        return __('resources.roles.singular');
     }
 
     /**

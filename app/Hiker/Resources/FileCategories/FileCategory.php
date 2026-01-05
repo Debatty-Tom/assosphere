@@ -15,7 +15,7 @@ class FileCategory extends Resource
      */
     public static function singularLabel(): string
     {
-        return 'File Category';
+        return __('resources.file_categories.singular');
     }
 
     /**
@@ -23,7 +23,7 @@ class FileCategory extends Resource
      */
     public static function pluralLabel(): string
     {
-        return 'File Categories';
+        return __('resources.file_categories.plural');
     }
 
     /**
