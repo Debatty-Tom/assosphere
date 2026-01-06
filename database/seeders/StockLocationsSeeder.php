@@ -18,12 +18,22 @@ class StockLocationsSeeder extends Seeder
             'Garage municipal',
         ];
 
+        $addresses = [
+            '12 rue de la Liberté, 75001 Paris',
+            '5 avenue Victor Hugo, 69002 Lyon',
+            '23 boulevard Saint-Germain, 75005 Paris',
+            '10 rue des Fleurs, 13001 Marseille',
+            '7 place de la République, 31000 Toulouse',
+        ];
+
         $organizations = Organization::all();
 
         foreach ($organizations as $organization) {
+            $locationKey = array_rand($locations);
+            $addressKey = array_rand($addresses);
             StockLocation::create([
-                'name' => $locations[random_int(0, 4)],
-                'address' => fake()->address,
+                'name' => $locations[$locationKey],
+                'address' => $addresses[$addressKey],
                 'organization_id' => $organization->id,
             ]);
         }
