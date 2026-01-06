@@ -8,6 +8,8 @@ use App\Models\Role;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class UsersSeeder extends Seeder
 {
@@ -16,7 +18,7 @@ class UsersSeeder extends Seeder
      */
     public function run(): void
     {
-        $roles = [
+        $rolesData = [
             [
                 'reference' => 'admin',
                 'name' => 'Administrator'
@@ -30,48 +32,78 @@ class UsersSeeder extends Seeder
                 'name' => 'Sales'
             ],
         ];
+
+        $usersData = [
+            ['name' => 'Admin User', 'email' => 'admin@example.com'],
+            ['name' => 'Alice Martin', 'email' => 'alice@example.com'],
+            ['name' => 'Bob Dupont', 'email' => 'bob@example.com'],
+            ['name' => 'Claire Bernard', 'email' => 'claire@example.com'],
+            ['name' => 'David Leroy', 'email' => 'david@example.com'],
+            ['name' => 'Emma Robert', 'email' => 'emma@example.com'],
+            ['name' => 'Franck Petit', 'email' => 'franck@example.com'],
+            ['name' => 'Julie Moreau', 'email' => 'julie@example.com'],
+            ['name' => 'Lucas Girard', 'email' => 'lucas@example.com'],
+            ['name' => 'Nina Fontaine', 'email' => 'nina@example.com'],
+        ];
+
+        $password = Hash::make('password');
         $organizations = Organization::all();
         $adminOrganization = Organization::all()->random();
-        $admin = User::factory()
-            ->create([
+        $users = collect();
+
+        $admin = User::create([
                 'name' => 'Test user',
                 'email' => 'test@example.com',
                 'password' => bcrypt('test'),
+                'email_verified_at' => now(),
                 'current_organization_id' => $adminOrganization->id,
                 'default_organization_id' => $adminOrganization->id,
+                'remember_token' => Str::random(10),
             ]);
 
-        foreach ($organizations as $organization) {
-            $newRoles = [];
-            foreach ($roles as $role) {
-                $newRoles[] = Role::create([
-                    'reference' => $role['reference'],
-                    'name' => $role['name'],
-                    'organization_id' => $organization->id,
-                ]);
-            }
+        foreach ($usersData as $index => $userData) {
+            $organization = $organizations[$index];
 
-            for ($i = 0; $i < 2; $i++) {
-                $user = User::factory()->create([
+            $users->push(
+                User::create([
+                    'name' => $userData['name'],
+                    'email' => $userData['email'],
+                    'email_verified_at' => now(),
+                    'password' => $password,
                     'current_organization_id' => $organization->id,
                     'default_organization_id' => $organization->id,
-                ]);
-                $userRole = array_rand($newRoles);
+                    'remember_token' => Str::random(10),
+                ])
+            );
+        }
 
-                OrganizationUser::create([
-                    'user_id' => $user->id,
-                    'organization_id' => $organization->id,
-                    'role_id' => $newRoles[$userRole]->id,
-                ]);
+        foreach ($organizations as $organizationIndex => $organization) {
+            $roles = collect();
+            foreach ($rolesData as $roleData) {
+                $roles->push(
+                    Role::create([
+                        'reference' => $roleData['reference'],
+                        'name' => $roleData['name'],
+                        'organization_id' => $organization->id,
+                    ])
+                );
             }
-
-            $adminRole = array_rand($newRoles);
 
             OrganizationUser::create([
                 'user_id' => $admin->id,
                 'organization_id' => $organization->id,
-                'role_id' => $newRoles[$adminRole]->id,
+                'role_id' => $roles->random()->id,
             ]);
+
+            $otherUsers = $users->slice($organizationIndex, 2);
+
+            foreach ($otherUsers as $user) {
+                OrganizationUser::create([
+                    'user_id' => $user->id,
+                    'organization_id' => $organization->id,
+                    'role_id' => $roles->random()->id,
+                ]);
+            }
         }
     }
 }
