@@ -69,7 +69,7 @@ class Navigation extends NavigationConstructor
         return Group::make()
             ->links([
                 Link::make('Organizations')
-                    ->icon('users')
+                    ->icon('menu')
                     ->dropdown($this->getOrganizationsLinks())
             ]);
     }
