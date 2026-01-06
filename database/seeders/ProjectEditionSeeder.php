@@ -31,9 +31,9 @@ class ProjectEditionSeeder extends Seeder
                         ['title' => 'Animations enfants', 'note' => 'Organiser les ateliers créatifs et les horaires du Père Noël.'],
                     ],
                     'tasks' => [
-                        ['title' => 'Réserver chalets', 'description' => 'Contacter le fournisseur et confirmer la réservation.'],
-                        ['title' => 'Installer patinoire', 'description' => 'Préparer le site et sécuriser la patinoire.'],
-                        ['title' => 'Planifier animations', 'description' => 'Définir les horaires et affecter les bénévoles.'],
+                        ['title' => 'Réserver chalets', 'description' => 'Contacter le fournisseur et confirmer la réservation.', 'date' => '2024-11-01'],
+                        ['title' => 'Installer patinoire', 'description' => 'Préparer le site et sécuriser la patinoire.', 'date' => '2024-12-01'],
+                        ['title' => 'Planifier animations', 'description' => 'Définir les horaires et affecter les bénévoles.', 'date' => '2024-11-15'],
                     ],
                 ],
                 [
@@ -45,9 +45,9 @@ class ProjectEditionSeeder extends Seeder
                         ['title' => 'Communication', 'note' => 'Préparer affiches, réseaux sociaux et site communal.'],
                     ],
                     'tasks' => [
-                        ['title' => 'Réserver prestataires', 'description' => 'Contacter traiteurs et fournisseurs.'],
-                        ['title' => 'Planifier sécurité', 'description' => 'Assigner les agents et bénévoles.'],
-                        ['title' => 'Créer supports communication', 'description' => 'Préparer affiches, flyers et posts réseaux sociaux.'],
+                        ['title' => 'Réserver prestataires', 'description' => 'Contacter traiteurs et fournisseurs.', 'date' => '2025-11-01'],
+                        ['title' => 'Planifier sécurité', 'description' => 'Assigner les agents et bénévoles.', 'date' => '2025-12-01'],
+                        ['title' => 'Créer supports communication', 'description' => 'Préparer affiches, flyers et posts réseaux sociaux.', 'date' => '2025-11-15'],
                     ],
                 ],
             ],
@@ -62,9 +62,9 @@ class ProjectEditionSeeder extends Seeder
                         ['title' => 'Concert', 'note' => 'Confirmer le groupe local et le matériel sonore.'],
                     ],
                     'tasks' => [
-                        ['title' => 'Commander matériel', 'description' => 'Tables, bancs et barnums.'],
-                        ['title' => 'Recruter bénévoles', 'description' => 'Mobiliser les habitants pour aider à l’événement.'],
-                        ['title' => 'Créer supports communication', 'description' => 'Flyers et posts réseaux sociaux.'],
+                        ['title' => 'Commander matériel', 'description' => 'Tables, bancs et barnums.', 'date' => '2025-05-10'],
+                        ['title' => 'Recruter bénévoles', 'description' => 'Mobiliser les habitants pour aider à l’événement.', 'date' => '2025-05-20'],
+                        ['title' => 'Créer supports communication', 'description' => 'Flyers et posts réseaux sociaux.', 'date' => '2025-06-01'],
                     ],
                 ],
             ],
@@ -79,9 +79,9 @@ class ProjectEditionSeeder extends Seeder
                         ['title' => 'Accueil public', 'note' => 'Prévoir signalétique, billetterie et bénévoles.'],
                     ],
                     'tasks' => [
-                        ['title' => 'Sélectionner artistes', 'description' => 'Contacter les groupes et confirmer participation.'],
-                        ['title' => 'Préparer logistique scène', 'description' => 'Installer matériel et sécurité.'],
-                        ['title' => 'Coordonner billetterie', 'description' => 'Vente et contrôle des billets.'],
+                        ['title' => 'Sélectionner artistes', 'description' => 'Contacter les groupes et confirmer participation.', 'date' => '2024-07-01'],
+                        ['title' => 'Préparer logistique scène', 'description' => 'Installer matériel et sécurité.', 'date' => '2024-07-15'],
+                        ['title' => 'Coordonner billetterie', 'description' => 'Vente et contrôle des billets.', 'date' => '2024-07-25'],
                     ],
                 ],
                 [
@@ -93,9 +93,9 @@ class ProjectEditionSeeder extends Seeder
                         ['title' => 'Sécurité', 'note' => 'Mettre à jour le plan de sécurité et les accès.'],
                     ],
                     'tasks' => [
-                        ['title' => 'Coordonner scène émergente', 'description' => 'Affecter artistes et matériel.'],
-                        ['title' => 'Former bénévoles', 'description' => 'Préparer brief et planning.'],
-                        ['title' => 'Mettre à jour sécurité', 'description' => 'Vérifier accès et barrières.'],
+                        ['title' => 'Coordonner scène émergente', 'description' => 'Affecter artistes et matériel.', 'date' => '2025-07-01'],
+                        ['title' => 'Former bénévoles', 'description' => 'Préparer brief et planning.', 'date' => '2025-07-10'],
+                        ['title' => 'Mettre à jour sécurité', 'description' => 'Vérifier accès et barrières.', 'date' => '2025-07-20'],
                     ],
                 ],
             ],
@@ -110,9 +110,9 @@ class ProjectEditionSeeder extends Seeder
                         ['title' => 'Circulation', 'note' => 'Prévoir barrières, déviations et stationnement.'],
                     ],
                     'tasks' => [
-                        ['title' => 'Ouvrir inscriptions', 'description' => 'Mettre en ligne le formulaire pour les exposants.'],
-                        ['title' => 'Attribuer emplacements', 'description' => 'Organiser plan et numérotation.'],
-                        ['title' => 'Gérer circulation', 'description' => 'Installer barrières et déviations.'],
+                        ['title' => 'Ouvrir inscriptions', 'description' => 'Mettre en ligne le formulaire pour les exposants.', 'date' => '2025-03-01'],
+                        ['title' => 'Attribuer emplacements', 'description' => 'Organiser plan et numérotation.', 'date' => '2025-04-01'],
+                        ['title' => 'Gérer circulation', 'description' => 'Installer barrières et déviations.', 'date' => '2025-04-20'],
                     ],
                 ],
             ],
@@ -127,9 +127,9 @@ class ProjectEditionSeeder extends Seeder
                         ['title' => 'Dons', 'note' => 'Mettre en place les moyens de paiement pour les dons.'],
                     ],
                     'tasks' => [
-                        ['title' => 'Envoyer invitations', 'description' => 'Inviter sponsors et partenaires.'],
-                        ['title' => 'Organiser animations', 'description' => 'Planifier discours et spectacles.'],
-                        ['title' => 'Préparer moyens paiement', 'description' => 'Assurer collecte des dons.'],
+                        ['title' => 'Envoyer invitations', 'description' => 'Inviter sponsors et partenaires.', 'date' => '2024-10-01'],
+                        ['title' => 'Organiser animations', 'description' => 'Planifier discours et spectacles.', 'date' => '2024-10-15'],
+                        ['title' => 'Préparer moyens paiement', 'description' => 'Assurer collecte des dons.', 'date' => '2024-11-01'],
                     ],
                 ],
                 [
@@ -141,21 +141,29 @@ class ProjectEditionSeeder extends Seeder
                         ['title' => 'Bilan financier', 'note' => 'Établir le bilan des recettes et dépenses.'],
                     ],
                     'tasks' => [
-                        ['title' => 'Préparer dîner', 'description' => 'Réserver traiteur et valider menu.'],
-                        ['title' => 'Organiser enchères', 'description' => 'Préparer les lots et planning.'],
-                        ['title' => 'Clôturer bilan financier', 'description' => 'Centraliser dons et dépenses.'],
+                        ['title' => 'Préparer dîner', 'description' => 'Réserver traiteur et valider menu.', 'date' => '2025-10-01'],
+                        ['title' => 'Organiser enchères', 'description' => 'Préparer les lots et planning.', 'date' => '2025-10-15'],
+                        ['title' => 'Clôturer bilan financier', 'description' => 'Centraliser dons et dépenses.', 'date' => '2025-11-01'],
                     ],
                 ],
             ],
         ];
 
+
         $users = User::all();
+        $expirationDates = [
+            now()->addMonths(3),
+            now()->addMonths(6),
+            now()->addMonths(12),
+            now()->addMonths(18),
+            now()->addMonths(24),
+        ];
 
         foreach ($projectEditions as $projectName => $editions) {
             $project = Project::where('name', $projectName)->with('organization')->first();
             $organization = $project->organization;
 
-            if (! $project) {
+            if (!$project) {
                 continue;
             }
 
@@ -180,7 +188,7 @@ class ProjectEditionSeeder extends Seeder
                     $task = Task::create([
                         'title' => $taskData['title'],
                         'description' => $taskData['description'],
-                        'date' => fake()->dateTimeBetween(now(), '+1 year'),
+                        'date' => $taskData['date'],
                         'status' => TaskSatus::Completed->value,
                         'organization_id' => $organization->id,
                     ]);
@@ -199,7 +207,7 @@ class ProjectEditionSeeder extends Seeder
                     }
                 }
 
-                if ($edition->id === 5){
+                if ($edition->id === 5) {
                     $quantity = random_int(1, 100);
 
                     $stockItem = $organization->stockItems()
@@ -211,7 +219,7 @@ class ProjectEditionSeeder extends Seeder
                         ->first();
 
                     $expirationDate = $stockItem->stockCategory?->expiration_date
-                        ? fake()->dateTimeBetween(now(), '+2 years')
+                        ? $expirationDates[3]
                         : null;
 
                     $stockLot = StockLot::create([

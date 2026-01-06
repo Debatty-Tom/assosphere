@@ -20,12 +20,15 @@ class FileCategoriesSeeder extends Seeder
             'Status',
         ];
         $organizations = Organization::all();
+        $colors = ColorsEnum::cases();
+
 
         foreach ($organizations as $organization) {
             foreach ($categories as $category) {
+                $randomColor = $colors[array_rand($colors)];
                 FileCategory::create([
                     'name' => $category,
-                    'color' => fake()->randomElement(ColorsEnum::cases()),
+                    'color' => $randomColor->value,
                     'organization_id' => $organization->id,
                 ]);
             }

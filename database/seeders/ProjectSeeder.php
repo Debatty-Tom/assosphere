@@ -20,206 +20,84 @@ class ProjectSeeder extends Seeder
                 'name' => 'Marché de Noël',
                 'description' => 'Organisation du marché de Noël annuel avec stands, animations et illuminations.',
                 'notes' => [
-                    [
-                        'title' => 'Stands et exposants',
-                        'note' => 'Confirmer la liste des exposants et attribuer les emplacements.',
-                    ],
-                    [
-                        'title' => 'Animations',
-                        'note' => 'Prévoir une chorale, un stand photo avec le Père Noël et des ateliers enfants.',
-                    ],
-                    [
-                        'title' => 'Sécurité',
-                        'note' => 'Contacter la police locale et prévoir un agent de sécurité.',
-                    ],
+                    ['title' => 'Stands et exposants', 'note' => 'Confirmer la liste des exposants et attribuer les emplacements.'],
+                    ['title' => 'Animations', 'note' => 'Prévoir une chorale, un stand photo avec le Père Noël et des ateliers enfants.'],
+                    ['title' => 'Sécurité', 'note' => 'Contacter la police locale et prévoir un agent de sécurité.'],
                 ],
                 'tasks' => [
-                    [
-                        'title' => 'Réserver les chalets',
-                        'description' => 'Contacter le fournisseur pour la location des chalets.',
-                    ],
-                    [
-                        'title' => 'Valider les exposants',
-                        'description' => 'Finaliser la liste des exposants participants.',
-                    ],
-                    [
-                        'title' => 'Installer les décorations',
-                        'description' => 'Mettre en place les illuminations et décorations de Noël.',
-                    ],
-                    [
-                        'title' => 'Planifier les animations',
-                        'description' => 'Définir les horaires des animations et spectacles.',
-                    ],
-                    [
-                        'title' => 'Organiser la sécurité',
-                        'description' => 'Coordonner les agents de sécurité et la police municipale.',
-                    ],
-                ]
-
+                    ['title' => 'Réserver les chalets', 'description' => 'Contacter le fournisseur pour la location des chalets.', 'date' => '2026-11-01'],
+                    ['title' => 'Valider les exposants', 'description' => 'Finaliser la liste des exposants participants.', 'date' => '2026-11-05'],
+                    ['title' => 'Installer les décorations', 'description' => 'Mettre en place les illuminations et décorations de Noël.', 'date' => '2026-12-01'],
+                    ['title' => 'Planifier les animations', 'description' => 'Définir les horaires des animations et spectacles.', 'date' => '2026-12-05'],
+                    ['title' => 'Organiser la sécurité', 'description' => 'Coordonner les agents de sécurité et la police municipale.', 'date' => '2026-12-10'],
+                ],
             ],
             [
                 'name' => 'Fête de quartier',
                 'description' => 'Événement convivial pour rassembler les habitants autour d’activités et de repas partagés.',
                 'notes' => [
-                    [
-                        'title' => 'Autorisation communale',
-                        'note' => 'Déposer la demande d’autorisation auprès de la mairie.',
-                    ],
-                    [
-                        'title' => 'Restauration',
-                        'note' => 'Organisation d’un barbecue et gestion des boissons.',
-                    ],
-                    [
-                        'title' => 'Communication',
-                        'note' => 'Distribution de flyers et annonce sur les réseaux sociaux.',
-                    ],
+                    ['title' => 'Autorisation communale', 'note' => 'Déposer la demande d’autorisation auprès de la mairie.'],
+                    ['title' => 'Restauration', 'note' => 'Organisation d’un barbecue et gestion des boissons.'],
+                    ['title' => 'Communication', 'note' => 'Distribution de flyers et annonce sur les réseaux sociaux.'],
                 ],
                 'tasks' => [
-                    [
-                        'title' => 'Déposer la demande en mairie',
-                        'description' => 'Remplir et envoyer les documents d’autorisation.',
-                    ],
-                    [
-                        'title' => 'Commander le matériel',
-                        'description' => 'Réserver tables, bancs et barnums.',
-                    ],
-                    [
-                        'title' => 'Organiser la restauration',
-                        'description' => 'Prévoir le barbecue et la gestion des boissons.',
-                    ],
-                    [
-                        'title' => 'Recruter des bénévoles',
-                        'description' => 'Mobiliser les habitants pour aider à l’événement.',
-                    ],
-                    [
-                        'title' => 'Communiquer sur l’événement',
-                        'description' => 'Créer et distribuer les flyers et posts réseaux sociaux.',
-                    ],
-                ]
-
+                    ['title' => 'Déposer la demande en mairie', 'description' => 'Remplir et envoyer les documents d’autorisation.', 'date' => '2026-05-01'],
+                    ['title' => 'Commander le matériel', 'description' => 'Réserver tables, bancs et barnums.', 'date' => '2026-05-05'],
+                    ['title' => 'Organiser la restauration', 'description' => 'Prévoir le barbecue et la gestion des boissons.', 'date' => '2026-05-10'],
+                    ['title' => 'Recruter des bénévoles', 'description' => 'Mobiliser les habitants pour aider à l’événement.', 'date' => '2026-05-12'],
+                    ['title' => 'Communiquer sur l’événement', 'description' => 'Créer et distribuer les flyers et posts réseaux sociaux.', 'date' => '2026-05-15'],
+                ],
             ],
             [
                 'name' => 'Festival de musique en plein air',
                 'description' => 'Festival local mettant en avant des groupes et artistes de la région.',
                 'notes' => [
-                    [
-                        'title' => 'Programmation',
-                        'note' => 'Sélectionner les groupes et établir le planning des concerts.',
-                    ],
-                    [
-                        'title' => 'Son et éclairage',
-                        'note' => 'Réserver le matériel de sonorisation et d’éclairage.',
-                    ],
-                    [
-                        'title' => 'Gestion du public',
-                        'note' => 'Prévoir des bénévoles pour l’accueil et la billetterie.',
-                    ],
+                    ['title' => 'Programmation', 'note' => 'Sélectionner les groupes et établir le planning des concerts.'],
+                    ['title' => 'Son et éclairage', 'note' => 'Réserver le matériel de sonorisation et d’éclairage.'],
+                    ['title' => 'Gestion du public', 'note' => 'Prévoir des bénévoles pour l’accueil et la billetterie.'],
                 ],
                 'tasks' => [
-                    [
-                        'title' => 'Sélectionner les artistes',
-                        'description' => 'Contacter les groupes et confirmer leur participation.',
-                    ],
-                    [
-                        'title' => 'Établir le planning',
-                        'description' => 'Organiser l’ordre et les horaires des concerts.',
-                    ],
-                    [
-                        'title' => 'Réserver la sonorisation',
-                        'description' => 'Louer le matériel de son et d’éclairage.',
-                    ],
-                    [
-                        'title' => 'Gérer la billetterie',
-                        'description' => 'Mettre en place la vente et le contrôle des billets.',
-                    ],
-                    [
-                        'title' => 'Prévoir la sécurité',
-                        'description' => 'Coordonner sécurité et secours.',
-                    ],
-                ]
-
+                    ['title' => 'Sélectionner les artistes', 'description' => 'Contacter les groupes et confirmer leur participation.', 'date' => '2026-07-01'],
+                    ['title' => 'Établir le planning', 'description' => 'Organiser l’ordre et les horaires des concerts.', 'date' => '2026-07-05'],
+                    ['title' => 'Réserver la sonorisation', 'description' => 'Louer le matériel de son et d’éclairage.', 'date' => '2026-07-10'],
+                    ['title' => 'Gérer la billetterie', 'description' => 'Mettre en place la vente et le contrôle des billets.', 'date' => '2026-07-12'],
+                    ['title' => 'Prévoir la sécurité', 'description' => 'Coordonner sécurité et secours.', 'date' => '2026-07-15'],
+                ],
             ],
             [
                 'name' => 'Brocante annuelle',
                 'description' => 'Organisation de la brocante du quartier avec particuliers et professionnels.',
                 'notes' => [
-                    [
-                        'title' => 'Inscriptions',
-                        'note' => 'Ouvrir les inscriptions pour les exposants.',
-                    ],
-                    [
-                        'title' => 'Plan des emplacements',
-                        'note' => 'Définir le plan des stands et numérotation.',
-                    ],
-                    [
-                        'title' => 'Circulation',
-                        'note' => 'Mettre en place des déviations et barrières.',
-                    ],
+                    ['title' => 'Inscriptions', 'note' => 'Ouvrir les inscriptions pour les exposants.'],
+                    ['title' => 'Plan des emplacements', 'note' => 'Définir le plan des stands et numérotation.'],
+                    ['title' => 'Circulation', 'note' => 'Mettre en place des déviations et barrières.'],
                 ],
                 'tasks' => [
-                    [
-                        'title' => 'Ouvrir les inscriptions',
-                        'description' => 'Mettre en ligne le formulaire pour les exposants.',
-                    ],
-                    [
-                        'title' => 'Attribuer les emplacements',
-                        'description' => 'Organiser le plan et numéroter les stands.',
-                    ],
-                    [
-                        'title' => 'Gérer la circulation',
-                        'description' => 'Installer barrières et déviations.',
-                    ],
-                    [
-                        'title' => 'Coordonner les bénévoles',
-                        'description' => 'Affecter les bénévoles aux zones.',
-                    ],
-                    [
-                        'title' => 'Nettoyage après l’événement',
-                        'description' => 'Prévoir le nettoyage du site.',
-                    ],
-                ]
+                    ['title' => 'Ouvrir les inscriptions', 'description' => 'Mettre en ligne le formulaire pour les exposants.', 'date' => '2026-04-01'],
+                    ['title' => 'Attribuer les emplacements', 'description' => 'Organiser le plan et numéroter les stands.', 'date' => '2026-04-05'],
+                    ['title' => 'Gérer la circulation', 'description' => 'Installer barrières et déviations.', 'date' => '2026-04-10'],
+                    ['title' => 'Coordonner les bénévoles', 'description' => 'Affecter les bénévoles aux zones.', 'date' => '2026-04-12'],
+                    ['title' => 'Nettoyage après l’événement', 'description' => 'Prévoir le nettoyage du site.', 'date' => '2026-04-15'],
+                ],
             ],
             [
                 'name' => 'Soirée caritative',
                 'description' => 'Soirée de récolte de fonds au profit d’une association locale.',
                 'notes' => [
-                    [
-                        'title' => 'Partenaires',
-                        'note' => 'Contacter les sponsors et partenaires locaux.',
-                    ],
-                    [
-                        'title' => 'Programme',
-                        'note' => 'Prévoir discours, animations et vente aux enchères.',
-                    ],
-                    [
-                        'title' => 'Suivi financier',
-                        'note' => 'Centraliser les dons et établir un bilan financier.',
-                    ],
+                    ['title' => 'Partenaires', 'note' => 'Contacter les sponsors et partenaires locaux.'],
+                    ['title' => 'Programme', 'note' => 'Prévoir discours, animations et vente aux enchères.'],
+                    ['title' => 'Suivi financier', 'note' => 'Centraliser les dons et établir un bilan financier.'],
                 ],
                 'tasks' => [
-                    [
-                        'title' => 'Contacter les partenaires',
-                        'description' => 'Solliciter sponsors et partenaires locaux.',
-                    ],
-                    [
-                        'title' => 'Organiser le programme',
-                        'description' => 'Préparer discours, animations et enchères.',
-                    ],
-                    [
-                        'title' => 'Gérer la logistique',
-                        'description' => 'Réserver la salle, le matériel et le traiteur.',
-                    ],
-                    [
-                        'title' => 'Coordonner les bénévoles',
-                        'description' => 'Répartir les rôles le soir de l’événement.',
-                    ],
-                    [
-                        'title' => 'Clôturer le bilan financier',
-                        'description' => 'Centraliser les dons et établir le bilan.',
-                    ],
-                ]
+                    ['title' => 'Contacter les partenaires', 'description' => 'Solliciter sponsors et partenaires locaux.', 'date' => '2026-11-01'],
+                    ['title' => 'Organiser le programme', 'description' => 'Préparer discours, animations et enchères.', 'date' => '2026-11-05'],
+                    ['title' => 'Gérer la logistique', 'description' => 'Réserver la salle, le matériel et le traiteur.', 'date' => '2026-11-10'],
+                    ['title' => 'Coordonner les bénévoles', 'description' => 'Répartir les rôles le soir de l’événement.', 'date' => '2026-11-12'],
+                    ['title' => 'Clôturer le bilan financier', 'description' => 'Centraliser les dons et établir le bilan.', 'date' => '2026-11-15'],
+                ],
             ],
         ];
+
 
 
         $users = User::all();
@@ -246,7 +124,7 @@ class ProjectSeeder extends Seeder
                 $task = Task::create([
                     'title' => $taskData['title'],
                     'description' => $taskData['description'],
-                    'date' => fake()->dateTimeBetween(now(), '+1 year'),
+                    'date' => $taskData['date'],
                     'status' => TaskSatus::Pending->value,
                     'organization_id' => $organizationID,
                 ]);

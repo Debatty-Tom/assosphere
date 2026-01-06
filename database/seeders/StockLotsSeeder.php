@@ -16,6 +16,14 @@ class StockLotsSeeder extends Seeder
     {
         $organizations = Organization::all();
 
+        $expirationDates = [
+            now()->addMonths(3),
+            now()->addMonths(6),
+            now()->addMonths(12),
+            now()->addMonths(18),
+            now()->addMonths(24),
+        ];
+
         foreach ($organizations as $organization) {
             for ($i = 0; $i < 5; $i++) {
                 $organizationId = $organization->id;
@@ -30,7 +38,7 @@ class StockLotsSeeder extends Seeder
                     ->first();
 
                 $expirationDate = $stockItem->stockCategory?->expiration_date
-                    ? fake()->dateTimeBetween(now(), '+2 years')
+                    ? $expirationDates[$i % count($expirationDates)]
                     : null;
 
                 StockLot::create([
