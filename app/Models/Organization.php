@@ -3,18 +3,21 @@
 namespace App\Models;
 
 use Hiker\Tracks\Concerns\HasResource;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Organization extends Model
 {
-    use HasFactory, HasResource;
+    use HasResource;
     protected $fillable = [
         'name',
         'description',
         'pages',
+    ];
+
+    protected $casts = [
+        'pages' => 'array',
     ];
 
     public function assignment() : HasMany
