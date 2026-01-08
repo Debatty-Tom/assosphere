@@ -18,7 +18,7 @@ use Hiker\Components\VStack\VStack;
 use Hiker\Nodes\ResourceTemplate;
 use Hiker\Tracks\Trips\Trip;
 
-class singleView extends ResourceTemplate
+class SingleView extends ResourceTemplate
 {
     use HasActions, HasResourceTable, HasAlert;
 
