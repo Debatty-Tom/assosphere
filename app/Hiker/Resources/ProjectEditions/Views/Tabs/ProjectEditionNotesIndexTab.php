@@ -3,12 +3,14 @@
 namespace App\Hiker\Resources\ProjectEditions\Views\Tabs;
 
 use App\Hiker\Resources\Notes\Note;
+use App\Support\HasResourceTable;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Tableview\ResourceTable;
 use Hiker\Tracks\Trips\Trip;
 
 class ProjectEditionNotesIndexTab extends InnerTab
 {
+    use HasResourceTable;
     /**
      * Create a new InnerTab instance.
      *
@@ -33,7 +35,7 @@ class ProjectEditionNotesIndexTab extends InnerTab
                         ->where('project_edition_id', $resource->id);
                 })
                 ->cta(Note::class::hasRoadmap('draft'))
-                ->addUrl(Note::class)
+                ->addUrl($this->getDraftUrlFromResource(new Note))
         ];
     }
 }

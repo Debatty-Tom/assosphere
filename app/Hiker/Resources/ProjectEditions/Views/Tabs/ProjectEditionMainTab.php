@@ -79,7 +79,13 @@ class ProjectEditionMainTab extends InnerTab
                         ->keyBy($trip->resource()::newModel()->getKeyName())
                         ->cta($trip->resource()::hasRoadmap('draft'))
                         ->attribute(ItemName::instanciate())
-                        ->addUrl($this->getDraftUrlFromResource(new StockLot, ['item_id' => $trip->resource()->id()]))
+                        ->addUrl($this->getDraftUrlFromResource(
+                            new StockLot,
+                            [
+                                'form_type' => LotFormType::ProjectEdition->value,
+                                'project_edition_id' => $projectEdition->id
+                            ])
+                        )
                         ->onAction('deleted_filter', [$this, 'setQuery'])
                         ->query('deleted_filter', [$this, 'deleted_filter'])
                         ->setQuery([
