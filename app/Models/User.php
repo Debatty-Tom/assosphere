@@ -24,6 +24,9 @@ class User extends Authenticatable
         'email',
         'password',
         'current_organization_id',
+        'remember_token',
+        'email_verified_at',
+        'default_organization_id',
     ];
 
     /**

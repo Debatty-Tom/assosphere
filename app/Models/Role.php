@@ -10,6 +10,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Role extends Model
 {
     use HasResource;
+
+    protected $fillable = [
+        'reference',
+        'name',
+        'organization_id',
+    ];
+
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);
