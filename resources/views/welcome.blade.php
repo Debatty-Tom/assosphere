@@ -1,8 +1,7 @@
 <x-layout>
     <div
-        class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
-        <main class="flex max-w-[335px] w-full flex-col lg:max-w-4xl gap-12">
-
+        class="flex mt-8 justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
+        <main class="flex w-full flex-col lg:max-w-4xl gap-12">
             <section class="flex flex-col gap-6">
                 <h1 class="text-3xl lg:text-4xl font-semibold text-[#1b1b18]">
                     Le mini-ERP pour les ASBL de l’événementiel
@@ -37,32 +36,32 @@
                 </div>
             </section>
 
-            <section class="grid grid-cols-3 sm:grid-cols-3 gap-4">
-                <div class="border border-[#19140020] rounded-sm p-5 flex flex-col gap-2">
-                    <h3 class="font-medium text-sm">
-                        📅 Gestion des événements
-                    </h3>
-                    <p class="text-sm text-[#4a4a45]">
-                        Planifiez, organisez et suivez vos événements sans outils dispersés.
-                    </p>
-                </div>
+            <section>
+                <h2 class="text-2xl mb-4">Features</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <x-card title="Projets & éditions">
+                        Organisez vos événements sous forme de projets et d’éditions récurrentes.
+                    </x-card>
 
-                <div class="border border-[#19140020] rounded-sm p-5 flex flex-col gap-2">
-                    <h3 class="font-medium text-sm">
-                        👥 Membres & bénévoles
-                    </h3>
-                    <p class="text-sm text-[#4a4a45]">
-                        Centralisez les informations et améliorez la coordination interne.
-                    </p>
-                </div>
+                    <x-card title="Gestion des tâches">
+                        Attribuez et suivez les tâches liées aux projets, éditions et membres.
+                    </x-card>
 
-                <div class="border border-[#19140020] rounded-sm p-5 flex flex-col gap-2">
-                    <h3 class="font-medium text-sm">
-                        📊 Vision globale
-                    </h3>
-                    <p class="text-sm text-[#4a4a45]">
-                        Gardez une vue claire sur l’activité et l’organisation de votre ASBL.
-                    </p>
+                    <x-card title="Membres & rôles">
+                        Gérez les membres, bénévoles et niveaux de responsabilité au sein de l’organisation.
+                    </x-card>
+
+                    <x-card title="Ressources matérielles">
+                        Inventoriez le matériel, organisez-le par catégories et lieux de stockage.
+                    </x-card>
+
+                    <x-card title="Notes & sondages">
+                        Centralisez les informations et facilitez les décisions collectives.
+                    </x-card>
+
+                    <x-card title="Vue d’ensemble">
+                        Consultez l’état global des projets, des ressources et des comptes.
+                    </x-card>
                 </div>
             </section>
         </main>

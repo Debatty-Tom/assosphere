@@ -1,4 +1,4 @@
-<header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
+<header class="w-full lg:max-w-4xl text-sm mb-6 not-has-[nav]:hidden">
     @if (Route::has('login'))
         <nav class="flex items-center justify-between gap-4">
             <a href="{{ route('dashboard') }}"
@@ -8,16 +8,13 @@
                     alt="Assosphere"
                     class="h-6 w-auto"
                 >
-                <span class="hidden sm:inline">
-                    Assosphere
-                </span>
             </a>
 
             <div class="flex items-center gap-4">
                 @auth
                     <a
                         href="{{ route('login') }}"
-                        class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
+                        class="inline-block px-5 py-1.5  text-[#1b1b18] border border-transparent hover:border-[#19140035] rounded-sm text-sm leading-normal">
                         Voir mon organisation
                     </a>
 
@@ -29,7 +26,7 @@
                 @else
                     <a
                         href="{{ route('login') }}"
-                        class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
+                        class="inline-block px-5 py-1.5  text-[#1b1b18] border border-transparent hover:border-[#19140035] rounded-sm text-sm leading-normal">
                         Se connecter
                     </a>
 
