@@ -31,7 +31,7 @@ class Note extends Resource
      */
     public static function icon(): Icon
     {
-        return Icon::make('document-edit');
+        return Icon::make('pencil');
     }
 
     /**

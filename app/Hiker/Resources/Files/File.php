@@ -31,7 +31,7 @@ class File extends Resource
      */
     public static function icon(): Icon
     {
-        return Icon::make('attachment');
+        return Icon::make('document');
     }
 
     /**
