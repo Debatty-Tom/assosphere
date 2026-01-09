@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\Users;
 
 use App\Models\OrganizationUser;
 use App\Models\Role;
+use Hiker\Components\Fields\Select\Item;
 use Hiker\Resource;
 use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
@@ -73,18 +74,23 @@ class User extends Resource
      */
     public static function searchQuery(Builder $query, $terms): Builder
     {
-        return $query->where('name', 'LIKE', '%'.$terms.'%')
-            ->orWhere('email', 'LIKE', '%'.$terms.'%');
+        return $query
+            ->select('users.*')
+            ->join('organization_user', 'organization_user.id', '=', 'organization_user.user_id')
+            ->where('organization_user.organization_id', auth()->user()->currentOrganization->id)
+            ->where(function ($q) use ($terms) {
+                $q->where('users.name', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('users.email', 'LIKE', '%' . $terms . '%');
+            });
     }
 
-    /**
-     * Get the component to use when displaying quick search results
-     */
     public function searchResultComponent(string $search): Component
     {
-        return parent::searchResultComponent($search)
-            ->label($this->model()->name)
-            ->secondary($this->model()->email);
+        return Item::make()
+            ->label(self::singularLabel())
+            ->secondary($this->name)
+            ->icon(static::icon())
+            ->read($this);
     }
 
     public function roleForOrganization(int $organizationId): ?Role

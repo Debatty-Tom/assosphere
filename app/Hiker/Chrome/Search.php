@@ -16,6 +16,7 @@ use App\Hiker\Resources\Tasks\Task;
 use App\Hiker\Resources\Users\User;
 use Hiker\Components\Search\SearchContext;
 use Hiker\Components\Search\SearchConstructor;
+use Hiker\Components\Search\SearchItem;
 
 class Search extends SearchConstructor
 {
@@ -33,7 +34,6 @@ class Search extends SearchConstructor
                     Note::class,
                     ProjectEdition::class,
                     Project::class,
-                    Role::class,
                     StockCategory::class,
                     StockItem::class,
                     StockLot::class,
@@ -43,34 +43,46 @@ class Search extends SearchConstructor
                 ]),
 
             SearchContext::make('files', 'Files')
-                ->resource(File::class),
+                ->resources([File::class]),
 
             SearchContext::make('file_categories', 'File categories')
-                ->resource(FileCategory::class),
+                ->resources([FileCategory::class]),
 
             SearchContext::make('notes', 'Notes')
-                ->resource(Note::class),
+                ->resources([Note::class]),
 
             SearchContext::make('projects', 'Projects')
-                ->resource(Project::class),
-
-            SearchContext::make('roles', 'Roles')
-                ->resource(Role::class),
+                ->resources([Project::class]),
 
             SearchContext::make('project_editions', 'Project editions')
-                ->resource(ProjectEdition::class),
+                ->resources([ProjectEdition::class]),
 
             SearchContext::make('stock_categories', 'Stock categories')
-                ->resource(StockCategory::class),
+                ->resources([StockCategory::class]),
 
             SearchContext::make('stock_items', 'Stock items')
-                ->resource(StockItem::class),
+                ->resources([StockItem::class]),
 
             SearchContext::make('stock_lots', 'Stock lots')
-                ->resource(StockLot::class),
+                ->resources([StockLot::class]),
 
             SearchContext::make('tasks', 'Tasks')
-                ->resource(Task::class),
+                ->resources([Task::class]),
         ];
+    }
+
+    public function recent(): array
+    {
+        $cacheKey = auth()->user()->id.'_search';
+
+        if ($searches = cache($cacheKey)) {
+            $searches = array_reverse(json_decode($searches));
+        } else {
+            $searches = [];
+        }
+
+        return array_map(function ($search) {
+            return SearchItem::make($search->raw, $search->context);
+        }, $searches);
     }
 }

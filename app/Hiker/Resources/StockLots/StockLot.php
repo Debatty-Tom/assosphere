@@ -2,10 +2,10 @@
 
 namespace App\Hiker\Resources\StockLots;
 
+use Hiker\Components\Fields\Select\Item;
 use Hiker\Components\Icon\Icon;
-use Hiker\Components\Text\Text;
 use Hiker\Resource;
-use Hiker\Structures\Archive\Attribute;
+use Illuminate\Database\Eloquent\Builder;
 
 class StockLot extends Resource
 {
@@ -61,5 +61,30 @@ class StockLot extends Resource
     public static function getDefaultOrderColumn(): string
     {
         return 'expiration_date';
+    }
+
+    public static function searchQuery(Builder $query, $terms): Builder
+    {
+        return $query
+            ->select('stock_lots.*')
+            ->join('stock_items', 'stock_items.id', '=', 'stock_lots.stock_item_id')
+            ->join('stock_categories', 'stock_categories.id', '=', 'stock_items.stock_category_id')
+            ->where('stock_items.organization_id', auth()->user()->currentOrganization->id)
+            ->where(function ($q) use ($terms) {
+                $q->where('stock_lots.status', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('stock_lots.quantity', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('stock_lots.availability', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('stock_items.name', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('stock_categories.name', 'LIKE', '%' . $terms . '%');
+            });
+    }
+
+    public function searchResultComponent(string $search): \Hiker\Views\Component
+    {
+        return Item::make()
+            ->label(self::singularLabel())
+            ->secondary("{$this->quantity} - {$this->stockItem->name}")
+            ->icon(static::icon())
+            ->read($this);
     }
 }

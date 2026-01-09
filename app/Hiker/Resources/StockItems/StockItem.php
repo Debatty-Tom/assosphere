@@ -3,8 +3,10 @@
 namespace App\Hiker\Resources\StockItems;
 
 use App\Support\HasOrganization;
+use Hiker\Components\Fields\Select\Item;
 use Hiker\Components\Icon\Icon;
 use Hiker\Resource;
+use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
 
 class StockItem extends Resource
@@ -71,5 +73,26 @@ class StockItem extends Resource
     public static function indexQuery($query): Builder
     {
         return $query->where('stock_items.organization_id', auth()->user()?->currentOrganization?->id);
+    }
+
+    public static function searchQuery(Builder $query, $terms): Builder
+    {
+        return $query
+            ->select('stock_items.*')
+            ->join('stock_categories', 'stock_categories.id', '=', 'stock_items.stock_category_id')
+            ->where('stock_items.organization_id', auth()->user()->currentOrganization->id)
+            ->where(function ($q) use ($terms) {
+                $q->where('stock_items.name', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('stock_categories.name', 'LIKE', '%' . $terms . '%');
+            });
+    }
+
+    public function searchResultComponent(string $search): Component
+    {
+        return Item::make()
+            ->label(self::singularLabel())
+            ->secondary($this->name)
+            ->icon(static::icon())
+            ->read($this);
     }
 }

@@ -2,10 +2,12 @@
 
 namespace App\Hiker\Resources\FileCategories;
 
+use Hiker\Components\Fields\Select\Item;
 use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
 use Hiker\Resource;
 use Hiker\Structures\Archive\Attribute;
+use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
 
 class FileCategory extends Resource
@@ -65,5 +67,24 @@ class FileCategory extends Resource
     public static function indexQuery($query): Builder
     {
         return $query->where('file_categories.organization_id', auth()->user()?->currentOrganization?->id);
+    }
+
+    public static function searchQuery(Builder $query, $terms): Builder
+    {
+        return $query
+            ->where('file_categories.organization_id', auth()->user()->currentOrganization->id)
+            ->where(function ($q) use ($terms) {
+                $q->where('name', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('color', 'LIKE', '%' . $terms . '%');
+            });
+    }
+
+    public function searchResultComponent(string $search): Component
+    {
+        return Item::make()
+            ->label(self::singularLabel())
+            ->secondary($this->name)
+            ->icon(static::icon())
+            ->read($this);
     }
 }

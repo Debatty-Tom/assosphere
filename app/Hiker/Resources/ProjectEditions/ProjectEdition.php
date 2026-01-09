@@ -2,10 +2,13 @@
 
 namespace App\Hiker\Resources\ProjectEditions;
 
+use Hiker\Components\Fields\Select\Item;
 use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
 use Hiker\Resource;
 use Hiker\Structures\Archive\Attribute;
+use Hiker\Views\Component;
+use Illuminate\Database\Eloquent\Builder;
 
 class ProjectEdition extends Resource
 {
@@ -65,5 +68,26 @@ class ProjectEdition extends Resource
     public static function getDefaultOrderDirection(): string
     {
         return 'desc';
+    }
+
+    public static function searchQuery(Builder $query, $terms): Builder
+    {
+        return $query
+            ->select('project_editions.*')
+            ->join('projects', 'projects.id', '=', 'project_editions.project_id')
+            ->where('projects.organization_id', auth()->user()->currentOrganization->id)
+            ->where(function ($q) use ($terms) {
+                $q->where('project_editions.description', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('project_editions.date', 'LIKE', '%' . $terms . '%');
+            });
+    }
+
+    public function searchResultComponent(string $search): Component
+    {
+        return Item::make()
+            ->label(self::singularLabel())
+            ->secondary("{$this->project->name} - {$this->date->format('d-m-Y')}")
+            ->icon(static::icon())
+            ->read($this);
     }
 }

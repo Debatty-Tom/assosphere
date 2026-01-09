@@ -2,8 +2,10 @@
 
 namespace App\Hiker\Resources\Tasks;
 
+use Hiker\Components\Fields\Select\Item;
 use Hiker\Components\Icon\Icon;
 use Hiker\Resource;
+use Hiker\Views\Component;
 use Illuminate\Database\Eloquent\Builder;
 
 class Task extends Resource
@@ -72,4 +74,25 @@ class Task extends Resource
 //    {
 //        return $query->where('tasks.organization_id', auth()->user()?->currentOrganization?->id);
 //    }
+
+    public static function searchQuery(Builder $query, $terms): Builder
+    {
+        return $query
+            ->where('tasks.organization_id', auth()->user()->currentOrganization->id)
+            ->where(function ($q) use ($terms) {
+                $q->where('title', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('description', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('date', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('status', 'LIKE', '%' . $terms . '%');
+            });
+    }
+
+    public function searchResultComponent(string $search): Component
+    {
+        return Item::make()
+            ->label(self::singularLabel())
+            ->secondary($this->title)
+            ->icon(static::icon())
+            ->read($this);
+    }
 }
