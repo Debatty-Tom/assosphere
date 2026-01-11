@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\Tasks\Attributes;
 
-use App\Support\TaskSatus;
+use App\Support\TaskStatus;
 use Hiker\Components\Badge\Badge;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
@@ -19,9 +19,11 @@ class Status extends Attribute
 
     public function component($resource): Component
     {
+        $status = TaskStatus::from($resource->status);
+
         return Badge::make()
-            ->label($resource->status)
-            ->modifiers([$resource->status === TaskSatus::Completed->value ? 'green' : 'red', 'pill']);
+            ->label($status->getTranslatedStatus())
+            ->modifiers([$status->getStatusColor(), 'pill']);
     }
 
     public function orderQuery(Builder $query, string $direction): Builder

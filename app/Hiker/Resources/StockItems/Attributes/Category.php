@@ -23,7 +23,7 @@ class Category extends Attribute
     {
         return Badge::make()
             ->label($resource->stockCategory->name ?? null)
-            ->modifiers([$resource->stockCategory->color, 'pill']);
+            ->modifiers([$resource->stockCategory->color->value, 'pill']);
     }
 
     public function orderQuery(Builder $query, string $direction): Builder

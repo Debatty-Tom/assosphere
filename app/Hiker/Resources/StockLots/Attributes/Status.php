@@ -20,7 +20,7 @@ class Status extends Attribute
     public function component($resource): Component
     {
         return Badge::make()
-            ->label($resource->status->value)
+            ->label($resource->status->getTranslatedStatus())
             ->modifiers([$resource->status->getColor(), 'pill']);
     }
 
