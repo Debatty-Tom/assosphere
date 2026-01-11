@@ -18,7 +18,7 @@ class ProjectTaskIndexTab extends InnerTab
     {
         parent::__construct('Tasks');
 
-        $this->label('All project’s tasks');
+        $this->label(__('views.projects.tasks.label'));
     }
 
     public function components(Trip $trip)

@@ -14,4 +14,12 @@ enum LotStatus:string
             self::ToBuy => 'red',
         };
     }
+
+    public function getTranslatedStatus(): string
+    {
+        return match ($this) {
+            self::InStock => __('utils.lot_status.in_stock'),
+            self::ToBuy => __('utils.lot_status.to_buy'),
+        };
+    }
 }

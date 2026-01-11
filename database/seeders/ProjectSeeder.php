@@ -8,7 +8,7 @@ use App\Models\Organization;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
-use App\Support\TaskSatus;
+use App\Support\TaskStatus;
 use Illuminate\Database\Seeder;
 
 class ProjectSeeder extends Seeder
@@ -125,7 +125,7 @@ class ProjectSeeder extends Seeder
                     'title' => $taskData['title'],
                     'description' => $taskData['description'],
                     'date' => $taskData['date'],
-                    'status' => TaskSatus::Pending->value,
+                    'status' => TaskStatus::Pending->value,
                     'organization_id' => $organizationID,
                 ]);
 

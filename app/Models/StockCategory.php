@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ColorsEnum;
 use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +19,7 @@ class StockCategory extends Model
 
     protected $casts = [
         'expiration_date' => 'boolean',
+        'color' => ColorsEnum::class
     ];
 
     public function stockItems() : HasMany

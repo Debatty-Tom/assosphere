@@ -2,6 +2,8 @@
 
 namespace App\Hiker\Resources\FileCategories\Attributes;
 
+use App\Support\ColorsEnum;
+use Hiker\Components\Badge\Badge;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
@@ -18,7 +20,11 @@ class Color extends Attribute
 
     public function component($resource): Component
     {
-        return Text::make($resource->color ?? null);
+        $color = ColorsEnum::from($resource->color);
+
+        return Badge::make()
+            ->label($color->getTranslatedColor() ?? null)
+            ->modifiers([$resource->color, 'pill']);
     }
 
     public function orderQuery(Builder $query, string $direction): Builder

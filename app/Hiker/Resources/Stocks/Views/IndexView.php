@@ -18,7 +18,7 @@ class IndexView extends TabbedResourceView
      */
     public function label(): string
     {
-        return 'Stock';
+        return  __('views.stock.label');
     }
 
     public function components(Trip $trip)

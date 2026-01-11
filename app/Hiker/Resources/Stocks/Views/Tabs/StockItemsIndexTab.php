@@ -3,11 +3,13 @@
 namespace App\Hiker\Resources\Stocks\Views\Tabs;
 
 use App\Hiker\Resources\StockItems\StockItem;
+use App\Hiker\Resources\StockLots\Attributes\Availability;
 use App\Hiker\Resources\Stocks\Stock;
 use App\Support\HasOrganization;
 use App\Support\HasResourceTable;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Btn\Modifiers\BtnSize;
+use Hiker\Components\Fields\Filters\Filters;
 use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Section\Section;
@@ -28,7 +30,7 @@ class StockItemsIndexTab extends InnerTab
     {
         parent::__construct('stock-items');
 
-        $this->label('Items');
+        $this->label(__('views.stock.items.label'));
     }
 
     public function components(Trip $trip)
@@ -38,7 +40,7 @@ class StockItemsIndexTab extends InnerTab
                 ->button(
                     Btn::make()
                         ->flow(new Stock, 'stockItemDraft')
-                        ->label('New item')
+                        ->label(__('utils.buttons.new'))
                         ->icon('plus')
                         ->size(BtnSize::Small))
                 ->components([

@@ -4,5 +4,60 @@ return [
     'buttons' => [
         'delete' => 'Supprimer',
         'archive' => 'Archiver',
+        'new' => 'Ajouter',
+        'next' => 'Suivant',
+        'edit' => 'Modifier',
+        'restore' => 'Restaurer',
+        'see_all' => 'Voir tout',
+    ],
+    'colors' => [
+        'red' => 'rouge',
+        'green' => 'vert',
+        'blue' => 'bleu',
+        'yellow' => 'jaune',
+        'purple' => 'violet',
+    ],
+    'task_status' => [
+        'pending' => 'En attente',
+        'completed' => 'Terminée',
+    ],
+    'alerts' => [
+        'low_stock' => [
+            'title' => 'Stock faible',
+            'description' => 'Il ne reste que :item_count :name',
+        ],
+        'expiration' => [
+            'title' => 'Articles bientôt périmés',
+            'description' => ':quantity :name expirent le :expiration_date',
+        ],
+        'project_edition' => [
+            'title' => 'Articles manquants',
+            'description' => 'Il reste encore :quantity :name à acheter',
+        ]
+    ],
+    'items_select' => [
+        'title' => 'Article à ajouter',
+        'placeholder' => 'Sélectionner un article',
+        'locations' => [
+            'title' => 'Sélectionner un emplacement',
+            'placeholder' => 'Sélectionner un emplacement',
+        ],
+        'expiration' => 'Date d’expiration',
+    ],
+    'user_select' => [
+        'role' => [
+            'title' => 'Rôle',
+            'save' => 'Sélectionner un rôle pour cet utilisateur',
+            'update' => 'Sélectionner un rôle si vous souhaitez modifier',
+        ]
+    ],
+    'availability' => [
+        'available' => 'Disponible',
+        'booked' => 'Réservé',
+        'sold' => 'Vendu',
+    ],
+    'lot_status' => [
+        'in_stock' => 'En stock',
+        'to_buy' => 'Á acheter',
     ]
 ];

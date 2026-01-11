@@ -11,7 +11,7 @@ use App\Models\Task;
 use App\Support\HasOrganization;
 use App\Support\LotAvailability;
 use App\Support\LotStatus;
-use App\Support\TaskSatus;
+use App\Support\TaskStatus;
 use Hiker\Tracks\Baggage;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Saveable;
@@ -115,7 +115,7 @@ class SaveEditionLot extends Node implements Saveable
             'title' => "Get {$bag->last_lot_count} {$item->name}",
             'description' => "You need to get {$bag->last_lot_count} {$item->name} for the project edition: {$projectEdition->project->name} - {$projectEdition->date->format('d-m-Y')}.",
             'date' => $projectEdition->date,
-            'status' => TaskSatus::Pending->value,
+            'status' => TaskStatus::Pending->value,
             'organization_id' => $this->getCurrentOrganization()->id,
         ]);
 

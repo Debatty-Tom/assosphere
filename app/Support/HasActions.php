@@ -14,7 +14,7 @@ trait HasActions
         $actions[] = Btn::make()
             ->flow($trip->resource(), 'edit')
             ->setComponentId($trip->resource()->key() . '-edit-btn')
-            ->label('Edit')
+            ->label(__('utils.buttons.edit'))
             ->icon('edit')
             ->data($params)
             ->modifiers('primary');
@@ -24,14 +24,14 @@ trait HasActions
                 $actions[] = Btn::make()
                     ->flow($trip->resource(), 'restore')
                     ->setComponentId($trip->resource()->key().'-restore-btn')
-                    ->label('Restore')
+                    ->label(__('utils.buttons.restore'))
                     ->icon('archive')
                     ->modifiers('secondary');
             } else {
                 $actions[] = Btn::make()
                     ->flow($trip->resource(), 'remove')
                     ->setComponentId($trip->resource()->key().'-archive-btn')
-                    ->label('Archive')
+                    ->label(__('utils.buttons.archive'))
                     ->icon('archive')
                     ->modifiers('secondary');
             }
@@ -39,7 +39,7 @@ trait HasActions
             $actions[] = Btn::make()
                 ->flow($trip->resource(), 'remove')
                 ->setComponentId($trip->resource()->key() . '-delete-btn')
-                ->label('Delete')
+                ->label(__('utils.buttons.delete'))
                 ->icon('trash')
                 ->modifiers('secondary');
         }

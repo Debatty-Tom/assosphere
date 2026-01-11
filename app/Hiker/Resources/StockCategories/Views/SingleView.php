@@ -51,7 +51,7 @@ class SingleView extends ResourceTemplate
     {
         $resource = $trip->resource();
         return [
-            Section::make('Stock items')
+            Section::make(__('views.stock_categories.items'))
                 ->button(Btn::make()->label('Add item')->draft(new StockItem)->data(['category' => $trip->resource()->id()]))
                 ->components([
                     ResourceTable::make(new StockItem)
@@ -75,20 +75,20 @@ class SingleView extends ResourceTemplate
     protected function getSide(Trip $trip): array
     {
         return [
-            Section::make('Category data')
+            Section::make(__('views.stock_categories.category.title'))
                 ->components([
                     HStack::make([
-                        Text::make('Category name:'),
+                        Text::make(__('views.stock_categories.category.name')),
                         Text::make($trip->resource()->name),
                     ])->align('center'),
                     HStack::make([
-                        Text::make('Color:'),
+                        Text::make(__('views.stock_categories.category.color')),
                         Badge::make()
                             ->label($trip->resource()->color ?? null)
                             ->modifiers([$trip->resource()->color, 'pill'])
                     ])->align('center'),
                     HStack::make([
-                        Text::make('Expire:'),
+                        Text::make(__('views.stock_categories.category.expire')),
                         $trip->resource()->expiration_date
                             ? Icon::make('checkmark')
                             : Icon::make('close')

@@ -18,9 +18,10 @@ class Color extends Attribute
 
     public function component($resource): Component
     {
+
         return Badge::make()
-            ->label($resource->color)
-            ->modifiers([$resource->color, 'pill']);
+            ->label($resource->color->getTranslatedColor())
+            ->modifiers([$resource->color->value, 'pill']);
     }
 
     public function orderQuery(Builder $query, string $direction): Builder

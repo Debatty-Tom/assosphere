@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\ProjectEditions\Views;
 
+use App\Support\HasActions;
 use App\Support\HasHumanDate;
 use App\Support\HasProjectEdition;
 use Hiker\Components\Btn\Btn;
@@ -14,7 +15,7 @@ use Hiker\Tracks\Trips\Trip;
 
 class SingleView extends TabbedResourceView
 {
-    use HasHumanDate, HasProjectEdition;
+    use HasHumanDate, HasProjectEdition, HasActions;
     /**
      * Return the tab label
      */
@@ -42,25 +43,7 @@ class SingleView extends TabbedResourceView
         return [
             Header::make()->title($this->label())
                 ->extras([Text::make($trip->resource()->description)])
-                ->actions($this->getAction($trip)),
-        ];
-    }
-
-    protected function getAction(Trip $trip): array
-    {
-        return [
-            Btn::make()
-                ->flow($trip->resource(), 'edit')
-                ->setComponentId($trip->resource()->key().'-edit-btn')
-                ->label('Edit')
-                ->icon('edit')
-                ->modifiers('primary'),
-            Btn::make()
-                ->flow($trip->resource(), 'remove')
-                ->setComponentId($trip->resource()->key().'-delete-btn')
-                ->label('Delete')
-                ->icon('trash')
-                ->modifiers('secondary'),
+                ->actions($this->getActions($trip)),
         ];
     }
 

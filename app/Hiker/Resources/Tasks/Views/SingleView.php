@@ -7,7 +7,7 @@ use App\Hiker\Resources\Projects\Project;
 use App\Models\Task;
 use App\Support\HasActions;
 use App\Support\HasProjectEdition;
-use App\Support\TaskSatus;
+use App\Support\TaskStatus;
 use Hiker\Components\Badge\Badge;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Card\Card;
@@ -71,19 +71,20 @@ class SingleView extends ResourceTemplate
 
     protected function statusSection(Task $task, Trip $trip): Section
     {
-        return Section::make('Task status')
+        $status = TaskStatus::from($task->status);
+        return Section::make(__('views.tasks.status'))
                     ->components([
                         Badge::make()
-                            ->label($task->status)
-                            ->modifiers([$task->status === TaskSatus::Completed->value ? 'green' : 'red', 'pill']),
+                            ->label($status->getTranslatedStatus())
+                            ->modifiers([$status->getStatusColor(), 'pill']),
                         $this->completeTask($task, $trip),
                     ]);
     }
 
     protected function completeTask(Task $task, Trip $trip): Btn|null
     {
-        return $task->status === TaskSatus::Pending->value
-                ? Btn::make()->label('Complete task')->flow($trip->resource(), 'complete')
+        return $task->status === TaskStatus::Pending->value
+                ? Btn::make()->label(__('views.tasks.complete'))->flow($trip->resource(), 'complete')
                 : null;
     }
 
@@ -93,7 +94,7 @@ class SingleView extends ResourceTemplate
             return null;
         }
 
-        return Section::make('Assigned to')
+        return Section::make(__('views.tasks.assigned_to'))
             ->components(
                 $task->assignments
                     ->map(fn ($assignment) =>
@@ -111,7 +112,7 @@ class SingleView extends ResourceTemplate
             return null;
         }
 
-        return Section::make('Assigned by')
+        return Section::make(__('views.tasks.assigned_by'))
             ->components([
                 Text::make($assignment->assignedBy->name),
             ]);
@@ -124,7 +125,7 @@ class SingleView extends ResourceTemplate
         if (! $project) {
             return null;
         }
-        return Section::make('Linked project')
+        return Section::make(__('views.tasks.linked.project'))
             ->components([
                 Card::make([
                     Text::make($project->name),
@@ -142,7 +143,7 @@ class SingleView extends ResourceTemplate
             return null;
         }
 
-        return Section::make('Linked project edition')
+        return Section::make(__('views.tasks.linked.edition'))
             ->components([
                 Card::make([
                     Text::make(

@@ -52,9 +52,8 @@ class SingleView extends ResourceTemplate
 
     protected function getMain(Trip $trip): array
     {
-        $resource = $trip->resource();
         return [
-            Section::make('Stock lots')
+            Section::make(__('views.stock_locations.lots'))
                 ->button(Btn::make()->label('Add lot')->draft(new StockLot)->data(['item_id' => $trip->resource()->id()]))
                 ->components([
                     ResourceTable::make(new StockLot, $trip->resource(), 'stockLots')
@@ -76,14 +75,14 @@ class SingleView extends ResourceTemplate
     protected function getSide(Trip $trip): array
     {
         return [
-            Section::make('Location data')
+            Section::make(__('views.stock_locations.data.title'))
                 ->components([
                     HStack::make([
-                        Text::make('Location name:'),
+                        Text::make(__('views.stock_locations.data.name')),
                         Text::make($trip->resource()->name),
                     ])->align('center'),
                     HStack::make([
-                        Text::make('Location address:'),
+                        Text::make(__('views.stock_locations.data.address')),
                         Text::make($trip->resource()->address),
                     ])->align('center'),
                 ])

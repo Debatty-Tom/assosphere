@@ -18,7 +18,7 @@ class ProjectNotesIndexTab extends InnerTab
     {
         parent::__construct('Notes');
 
-        $this->label('All project’s notes');
+        $this->label(__('views.projects.notes.label'));
     }
 
     public function components(Trip $trip)

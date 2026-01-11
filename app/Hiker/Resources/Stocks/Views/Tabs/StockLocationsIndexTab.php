@@ -26,7 +26,7 @@ class StockLocationsIndexTab extends InnerTab
     {
         parent::__construct('stock-location');
 
-        $this->label('Locations');
+        $this->label( __('views.stock.locations.label'));
     }
 
     public function components(Trip $trip)
@@ -36,7 +36,7 @@ class StockLocationsIndexTab extends InnerTab
                 ->button(
                     Btn::make()
                         ->flow(new Stock, 'stockLocationDraft')
-                        ->label('New item')
+                        ->label(__('utils.buttons.new'))
                         ->icon('plus')
                         ->size(BtnSize::Small))
                 ->components([

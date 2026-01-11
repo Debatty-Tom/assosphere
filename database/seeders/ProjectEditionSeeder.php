@@ -13,7 +13,7 @@ use App\Models\User;
 use App\Support\AlertType;
 use App\Support\LotAvailability;
 use App\Support\LotStatus;
-use App\Support\TaskSatus;
+use App\Support\TaskStatus;
 use Illuminate\Database\Seeder;
 
 class ProjectEditionSeeder extends Seeder
@@ -189,7 +189,7 @@ class ProjectEditionSeeder extends Seeder
                         'title' => $taskData['title'],
                         'description' => $taskData['description'],
                         'date' => $taskData['date'],
-                        'status' => TaskSatus::Completed->value,
+                        'status' => TaskStatus::Completed->value,
                         'organization_id' => $organization->id,
                     ]);
 

@@ -27,7 +27,7 @@ class StockDashboardTab extends InnerTab
     {
         parent::__construct('stock');
 
-        $this->label('Dashboard');
+        $this->label(__('views.stock.main.label'));
     }
 
     /**
@@ -53,7 +53,7 @@ class StockDashboardTab extends InnerTab
 
     protected function getAlertCardSection(): Card
     {
-        return $this->cardSection('Alerts and Notifications', $this->getAlertCards());
+        return $this->cardSection(__('views.stock.main.alerts'), $this->getAlertCards());
     }
 
     protected function getAlertCards(): array
@@ -71,7 +71,7 @@ class StockDashboardTab extends InnerTab
 
     protected function getStockLocationsCardSection(): Card
     {
-        return $this->cardSection('Stock locations', $this->getLocationCards());
+        return $this->cardSection(__('views.stock.main.locations'), $this->getLocationCards());
     }
 
     protected function getLocationCards(): array
@@ -131,7 +131,7 @@ class StockDashboardTab extends InnerTab
         if ($itemsCount > 0) {
             $cards[] = [
                 'title' => $itemsCount,
-                'description' => 'Total items'
+                'description' => __('views.stock.main.cards.items')
             ];
         }
 
@@ -140,7 +140,7 @@ class StockDashboardTab extends InnerTab
         if ($categoriesCount > 0) {
             $cards[] = [
                 'title' => $categoriesCount,
-                'description' => 'Categories'
+                'description' => __('views.stock.main.cards.categories')
             ];
         }
 
@@ -149,7 +149,7 @@ class StockDashboardTab extends InnerTab
         if ($locationsCount > 0) {
             $cards[] = [
                 'title' => $locationsCount,
-                'description' => 'Locations'
+                'description' => __('views.stock.main.cards.locations')
             ];
         }
 
@@ -158,7 +158,7 @@ class StockDashboardTab extends InnerTab
         if ($alertCount > 0) {
             $cards[] = [
                 'title' => $alertCount,
-                'description' => 'Alerts'
+                'description' => __('views.stock.main.cards.alerts')
             ];
         }
 

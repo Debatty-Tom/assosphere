@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\StockLots\Attributes;
 
+use App\Support\LotAvailability;
 use Hiker\Components\Badge\Badge;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
@@ -19,7 +20,7 @@ class Availability extends Attribute
     public function component($resource): Component
     {
         return Badge::make()
-            ->label($resource->availability->value)
+            ->label($resource->availability->getTranslatedAvailability())
             ->modifiers([$resource->availability->getColor(), 'pill']);
     }
 
