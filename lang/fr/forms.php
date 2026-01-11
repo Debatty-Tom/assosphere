@@ -3,7 +3,7 @@
 return [
     'file_categories' => [
         'step' => 'Catégorie de fichiers',
-        'label' => 'Libellé',
+        'label' => 'Nom',
         'color' => [
             'title' => 'Couleur',
             'select' => 'Sélectionner une couleur',
