@@ -42,14 +42,8 @@ class Search extends SearchConstructor
                     User::class,
                 ]),
 
-            SearchContext::make('files', 'Files')
-                ->resources([File::class]),
-
-            SearchContext::make('file_categories', 'File categories')
-                ->resources([FileCategory::class]),
-
-            SearchContext::make('notes', 'Notes')
-                ->resources([Note::class]),
+            SearchContext::make('users', 'users')
+                ->resources([User::class]),
 
             SearchContext::make('projects', 'Projects')
                 ->resources([Project::class]),
@@ -57,17 +51,29 @@ class Search extends SearchConstructor
             SearchContext::make('project_editions', 'Project editions')
                 ->resources([ProjectEdition::class]),
 
+            SearchContext::make('stock_items', 'Stock items')
+                ->resources([StockItem::class]),
+
             SearchContext::make('stock_categories', 'Stock categories')
                 ->resources([StockCategory::class]),
 
-            SearchContext::make('stock_items', 'Stock items')
-                ->resources([StockItem::class]),
+            SearchContext::make('stock_locations', 'Stock locations')
+                ->resources([StockLocation::class]),
 
             SearchContext::make('stock_lots', 'Stock lots')
                 ->resources([StockLot::class]),
 
             SearchContext::make('tasks', 'Tasks')
                 ->resources([Task::class]),
+
+            SearchContext::make('notes', 'Notes')
+                ->resources([Note::class]),
+
+            SearchContext::make('files', 'Files')
+                ->resources([File::class]),
+
+            SearchContext::make('file_categories', 'File categories')
+                ->resources([FileCategory::class]),
         ];
     }
 

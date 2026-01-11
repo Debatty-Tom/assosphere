@@ -76,7 +76,7 @@ class User extends Resource
     {
         return $query
             ->select('users.*')
-            ->join('organization_user', 'organization_user.id', '=', 'organization_user.user_id')
+            ->join('organization_user', 'users.id', '=', 'organization_user.user_id')
             ->where('organization_user.organization_id', auth()->user()->currentOrganization->id)
             ->where(function ($q) use ($terms) {
                 $q->where('users.name', 'LIKE', '%' . $terms . '%')
