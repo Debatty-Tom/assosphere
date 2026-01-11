@@ -26,6 +26,7 @@ class Save extends Node implements Saveable
 
         $this->model = $trip->resource()->modelOrNew();
         $this->model->name = $bag->name;
+        $this->model->color = $bag->color;
         $this->model->organization_id = $organization->id;
 
         $this->model->save();
