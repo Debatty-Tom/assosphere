@@ -28,9 +28,15 @@ class FileCategoryForm extends Form
             Step::make($this->subject(), 'step_one')
                 ->fields([
                     Text::make(__('forms.file_categories.label'), 'name'),
-                    Select::make(__('forms.file_categories.color.title'), 'category')
+                    Select::make(__('forms.file_categories.color.title'), 'color')
                         ->placeholder(__('forms.file_categories.color.select'))
-                        ->options(ColorsEnum::cases())
+                        ->options(
+                            collect(ColorsEnum::cases())
+                                ->mapWithKeys(fn (ColorsEnum $color) => [
+                                    $color->value => $color->getTranslatedColor(),
+                                ])
+                                ->toArray()
+                        ),
                 ])
         ];
     }
