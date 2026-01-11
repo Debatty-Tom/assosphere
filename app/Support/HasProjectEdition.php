@@ -57,19 +57,4 @@ trait HasProjectEdition
                 ])
         ];
     }
-
-    protected function getProjectEditionStock(Model $projectEdition):array
-    {
-        $projectEdition = $this->getResourceWithRelations($projectEdition);
-
-        $components = [];
-
-        foreach ($projectEdition->stockAssignments as $stockAssignment) {
-            $components[] = Card::make([''])
-                ->components($this->getStockData($stockAssignment->stockLot))
-                ->read((app(\App\Hiker\Resources\StockAssignments\StockAssignment::class)->setModel($stockAssignment)));
-        }
-
-        return $components;
-    }
 }
