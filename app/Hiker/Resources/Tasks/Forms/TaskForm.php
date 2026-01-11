@@ -36,7 +36,7 @@ class TaskForm extends Form
                     DatePicker::make(__('forms.tasks.task_form.deadline'), 'date'),
                 ], $this->getSelects($bag))),
             Step::make(__('forms.tasks.task_form.step_two'), 'step_two')
-                ->fields($this->getUserFields($bag))
+                ->fields($this->getUserFields())
         ];
     }
 
