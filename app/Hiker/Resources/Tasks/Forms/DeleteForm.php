@@ -3,7 +3,7 @@
 namespace App\Hiker\Resources\Tasks\Forms;
 
 use App\Models\Task;
-use App\Support\TaskSatus;
+use App\Support\TaskStatus;
 use Hiker\Components\Alert\Alert;
 use Hiker\Components\Editor\Step;
 use Hiker\Nodes\Form;
@@ -36,14 +36,14 @@ class DeleteForm extends Form
         $fields = [];
         $task = Task::find($bag->id);
 
-        if ($task->status === TaskSatus::Completed->value) {
+        if ($task->status === TaskStatus::Completed->value) {
             $fields[] = Alert::make()
                 ->icon('warning-filled')
                 ->title($this->subject())
                 ->description(__('forms.tasks.delete_form.warning.completed'));
         }
 
-        if ($task->status === TaskSatus::Pending->value) {
+        if ($task->status === TaskStatus::Pending->value) {
             $fields[] = Alert::make()
                 ->icon('warning-filled')
                 ->title($this->subject())

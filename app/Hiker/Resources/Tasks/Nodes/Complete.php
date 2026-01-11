@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\Tasks\Nodes;
 
-use App\Support\TaskSatus;
+use App\Support\TaskStatus;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Saveable;
 use Hiker\Tracks\Trips\Trip;
@@ -21,7 +21,7 @@ class Complete extends Node implements Saveable
     public function execute(Trip $trip): void
     {
         $this->model = $trip->resource()->modelOrNew();
-        $this->model->status = TaskSatus::Completed->value;
+        $this->model->status = TaskStatus::Completed->value;
 
         $this->model->save();
     }

@@ -4,7 +4,7 @@ namespace App\Hiker\Resources\Tasks\Nodes;
 
 use App\Models\Assignment;
 use App\Support\HasOrganization;
-use App\Support\TaskSatus;
+use App\Support\TaskStatus;
 use Hiker\Tracks\Baggage;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Saveable;
@@ -31,7 +31,7 @@ class Update extends Node implements Saveable
         $this->model->title = $bag->title;
         $this->model->description = $bag->description;
         $this->model->date = $bag->date;
-        $this->model->status = $trip->resource()->status ?? TaskSatus::Pending->value;
+        $this->model->status = $trip->resource()->status ?? TaskStatus::Pending->value;
         $this->model->organization_id = $this->getCurrentOrganization()->id;
 
         $this->model->save();
