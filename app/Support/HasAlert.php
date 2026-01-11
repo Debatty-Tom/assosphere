@@ -42,20 +42,27 @@ trait HasAlert
                 $itemCount += $lot->quantity;
             }
 
-            $data['title'] = 'Low stock';
-            $data['description'] = 'There is only ' . $itemCount . ' ' . $stockItem->name;
+            $data['title'] = __('utils.alerts.low_stock.title');
+            $data['description'] = __('utils.alerts.low_stock.description', ['item_count' => $itemCount, 'name' => $stockItem->name]);
             $data['icon'] = Icon::make('box');
             $data['color'] = '#1447E6';
             $data['bg-color'] = '#BEDBFF';
         } elseif ($type === AlertType::Expiration->value) {
-            $data['title'] = 'Nearly expired items';
-            $data['description'] = $stockLot->quantity . ' of ' . $stockLot->stockItem->stockCategory->name . ' expire in ' . Carbon::parse($stockLot->expiration_date)->diffForHumans();
+            $data['title'] = __('utils.alerts.expiration.title');
+            $data['description'] = __('utils.alerts.expiration.description', [
+                'quantity' => $stockLot->quantity,
+                'name' => $stockLot->stockItem->name,
+                'expiration_date' => Carbon::parse($stockLot->expiration_date)->diffForHumans()
+            ]);
             $data['icon'] = Icon::make("alert-circle");
             $data['color'] = '#C10007';
             $data['bg-color'] = '#FFC9C9';
         } elseif ($type === AlertType::ProjectEdition->value) {
-            $data['title'] = 'Missing items';
-            $data['description'] = 'There is still ' . $stockLot->quantity . ' ' . $stockLot->stockItem->name . ' to buy';
+            $data['title'] = __('utils.alerts.project_edition.title');
+            $data['description'] = __('utils.alerts.project_edition.description', [
+                'quantity' => $stockLot->quantity,
+                'name' => $stockLot->stockItem->name,
+            ]);
             $data['icon'] = Icon::make('alert-circle');
             $data['color'] = '#A65F00';
             $data['bg-color'] = '#FEFCE8';

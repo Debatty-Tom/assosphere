@@ -25,7 +25,7 @@ class ProjectMainTab extends InnerTab
     {
         parent::__construct('Project');
 
-        $this->label('Dashboard');
+        $this->label(__('views.projects.main.label'));
     }
 
     /**
@@ -50,9 +50,9 @@ class ProjectMainTab extends InnerTab
     {
         return [
             Section::make('')
-                ->title('Editions')
+                ->title(__('views.projects.main.editions'))
                 ->button(
-                    Btn::make()->draft(new ProjectEdition)->data(['project_id' => $project->id])->label('New')
+                    Btn::make()->draft(new ProjectEdition)->data(['project_id' => $project->id])->label(__('utils.buttons.new'))
                 )
                 ->components([
                     ResourceTable::make(ProjectEdition::class, $project, 'projectEditions')
@@ -66,15 +66,15 @@ class ProjectMainTab extends InnerTab
     protected function side(Model $project): array
     {
         return [
-            Section::make('Notes')
+            Section::make(__('views.projects.main.notes'))
                 ->components($this->getResourceNotes($project))
                 ->button(
-                    Btn::make()->draft(new Note)->data(['project_id' => $project->id])->label('New')
+                    Btn::make()->draft(new Note)->data(['project_id' => $project->id])->label(__('utils.buttons.new'))
                 ),
-            Section::make('Tasks')
+            Section::make(__('views.projects.main.tasks'))
                 ->components($this->getResourceTasks($project))
                 ->button(
-                    Btn::make()->draft(new Task)->data(['project_id' => $project->id])->label('New')
+                    Btn::make()->draft(new Task)->data(['project_id' => $project->id])->label(__('utils.buttons.new'))
                 ),
         ];
     }

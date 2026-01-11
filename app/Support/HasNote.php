@@ -41,7 +41,7 @@ trait HasNote
             $notesComponents[] = HStack::make([
                 Btn::make()
                     ->size(BtnSize::Regular)
-                    ->label('See All')
+                    ->label(__('utils.buttons.see_all'))
             ])->justify('center')->align('center');
         }
 

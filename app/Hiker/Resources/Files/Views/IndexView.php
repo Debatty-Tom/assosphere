@@ -54,28 +54,13 @@ class IndexView extends ResourceIndex
         ];
     }
 
-    protected function getFileActions(File $file)
-    {
-        return [
-            Action::make()
-                ->flow($file, 'edit')
-                ->label('Edit')
-                ->icon('edit'),
-            Action::make()
-                ->flow($file, 'delete')
-                ->label('Delete')
-                ->icon('trash')
-                ->modifiers(['danger']),
-        ];
-    }
-
     protected function side(): array
     {
         return [
             Section::make('Categories')
                 ->components($this->getCategories())
                 ->button(
-                    Btn::make()->draft(new FileCategory)->label('New')
+                    Btn::make()->draft(new FileCategory)->label(__('utils.buttons.new'))
                 )
         ];
     }

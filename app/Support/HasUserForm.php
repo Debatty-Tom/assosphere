@@ -20,17 +20,17 @@ trait HasUserForm
         $roles = $this->getOrganizationRoles();
 
         if (empty($roles)){
-            return Btn::make()->draft(new Role)->label('New role');
+            return Btn::make()->draft(new Role)->label(__('utils.buttons.new'));
         }
 
         if ($edit){
-            return Select::make('Role', 'role')
-                ->placeholder('Select a role if you want to edit')
+            return Select::make(__('utils.user_select.role.title'), 'role')
+                ->placeholder(__('utils.user_select.role.update'))
                 ->options($roles);
         }
 
         return Select::make('Role', 'role')
-            ->placeholder('Select a role for this user')
+            ->placeholder(__('utils.user_select.role.save'))
             ->options($roles)
             ->rules(['required']);
     }

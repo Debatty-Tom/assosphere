@@ -17,8 +17,8 @@ trait HasItem
             return '';
         }
 
-        return Select::make('The item you want to add', 'item_id')
-            ->placeholder('Select an item')
+        return Select::make(__('utils.items_select.title'), 'item_id')
+            ->placeholder(__('utils.items_select.placeholder'))
             ->options($this->getItems());
     }
 
@@ -46,8 +46,8 @@ trait HasItem
 
     protected function getLoctionField()
     {
-        return Select::make('Select a location', 'location_id')
-            ->placeholder('Select a location')
+        return Select::make(__('utils.items_select.locations.title'), 'location_id')
+            ->placeholder(__('utils.items_select.locations.placeholder'))
             ->options($this->getLocations());
     }
 
@@ -61,6 +61,6 @@ trait HasItem
             }
         }
 
-        return Datepicker::make('Expiration date', 'expiration_date');
+        return Datepicker::make(__('utils.items_select.expiration'), 'expiration_date');
     }
 }

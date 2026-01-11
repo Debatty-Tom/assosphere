@@ -20,7 +20,7 @@ class ProjectEditionTaskIndexTab extends InnerTab
     {
         parent::__construct('Tasks');
 
-        $this->label('All project edition’s tasks');
+        $this->label(__('views.project_editions.tasks.label'));
     }
 
     public function components(Trip $trip)

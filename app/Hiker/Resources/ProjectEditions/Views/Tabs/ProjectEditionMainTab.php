@@ -6,7 +6,6 @@ use App\Hiker\Resources\Notes\Note;
 use App\Hiker\Resources\StockLots\Attributes\ItemName;
 use App\Hiker\Resources\StockLots\StockLot;
 use App\Hiker\Resources\Tasks\Task;
-use App\Models\StockAssignment;
 use App\Support\HasNote;
 use App\Support\HasOrganization;
 use App\Support\HasProjectEdition;
@@ -15,15 +14,10 @@ use App\Support\HasTask;
 use App\Support\LotFormType;
 use App\Support\TaskType;
 use Hiker\Components\Btn\Btn;
-use Hiker\Components\Card\Card;
-use Hiker\Components\Grid\Area;
-use Hiker\Components\Grid\Grid;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Layouts\Layout;
 use Hiker\Components\Section\Section;
 use Hiker\Components\Tableview\ResourceTable;
-use Hiker\Components\Text\Text;
-use Hiker\Components\VStack\VStack;
 use Hiker\Tracks\Trips\Trip;
 use Illuminate\Database\Eloquent\Model;
 
@@ -35,7 +29,7 @@ class ProjectEditionMainTab extends InnerTab
     {
         parent::__construct('Project');
 
-        $this->label('Dashboard');
+        $this->label(__('views.project_editions.main.label'));
     }
 
     /**
@@ -60,7 +54,7 @@ class ProjectEditionMainTab extends InnerTab
             Section::make('')
                 ->title('stock')
                 ->button(Btn::make()
-                    ->label('Add')
+                    ->label(__('utils.buttons.new'))
                     ->draft(new StockLot)
                     ->data([
                         'form_type' => LotFormType::ProjectEdition->value,
@@ -98,15 +92,15 @@ class ProjectEditionMainTab extends InnerTab
     protected function side(Model $projectEdition): array
     {
         return [
-            Section::make('Notes')
+            Section::make(__('views.project_editions.main.notes'))
                 ->components($this->getResourceNotes($projectEdition))
                 ->button(
-                    Btn::make()->draft(new Note)->data(['project_edition_id' => $projectEdition->id])->label('New')
+                    Btn::make()->draft(new Note)->data(['project_edition_id' => $projectEdition->id])->label(__('utils.buttons.new'))
                 ),
-            Section::make('Tasks')
+            Section::make(__('views.project_editions.main.tasks'))
                 ->components($this->getResourceTasks($projectEdition, TaskType::ProjectEdition))
                 ->button(
-                    Btn::make()->draft(new Task)->data(['project_edition_id' => $projectEdition->id])->label('New')
+                    Btn::make()->draft(new Task)->data(['project_edition_id' => $projectEdition->id])->label(__('utils.buttons.new'))
                 ),
         ];
     }

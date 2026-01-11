@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\StockItems\Views;
 
+use App\Hiker\Resources\StockLots\Attributes\Availability;
 use App\Hiker\Resources\StockLots\StockLot;
 use App\Support\HasActions;
 use App\Support\HasAlert;
@@ -62,7 +63,7 @@ class SingleView extends ResourceTemplate
     protected function getMain(Trip $trip): array
     {
         return [
-            Section::make('Stock lots')
+            Section::make(__('views.stock_items.lots'))
                 ->button(Btn::make()->label('Add lot')->draft(new StockLot)->data(['item_id' => $trip->resource()->id()]))
                 ->components([
                     ResourceTable::make(new StockLot, $trip->resource(), 'stockLots')
@@ -70,6 +71,7 @@ class SingleView extends ResourceTemplate
                         ->keyBy($trip->resource()::newModel()->getKeyName())
                         ->cta($trip->resource()::hasRoadmap('draft'))
                         ->addUrl($this->getDraftUrlFromResource(new StockLot, ['item_id' => $trip->resource()->id()]))
+                        ->attribute(Availability::instanciate())
                         ->onAction('deleted_filter', [$this, 'setQuery'])
                         ->query('deleted_filter', [$this, 'deleted_filter'])
                         ->setQuery([
@@ -100,20 +102,20 @@ class SingleView extends ResourceTemplate
 
     protected function getItemDataSection(Trip $trip): Section
     {
-        return Section::make('Stock item')
+        return Section::make(__('views.stock_items.item.title'))
             ->components([
                 HStack::make([
-                    Text::make('Category:'),
+                    Text::make(__('views.stock_items.item.category')),
                     Badge::make()
                         ->label($trip->resource()->model()->stockCategory->name ?? null)
                         ->modifiers([$trip->resource()->model()->stockCategory->color, 'pill'])
                 ])->align('center'),
                 HStack::make([
-                    Text::make('Item name:'),
+                    Text::make(__('views.stock_items.item.name')),
                     Text::make($trip->resource()->model()->name),
                 ])->align('center'),
                 HStack::make([
-                    Text::make('Total item count:'),
+                    Text::make(__('views.stock_items.item.count')),
                     Text::make($this->getItemCount($trip)),
                 ])
             ]);
@@ -121,7 +123,7 @@ class SingleView extends ResourceTemplate
 
     protected function getAlertsSection(Trip $trip): Section
     {
-        return Section::make('Alerts')
+        return Section::make(__('views.stock_items.item.alerts'))
             ->components($this->getAlerts($trip));
     }
 

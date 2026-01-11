@@ -58,13 +58,13 @@ class SingleView extends ResourceTemplate
     {
         $components = [];
 
-        $components[] = Section::make('Author')
+        $components[] = Section::make(__('views.notes.side.author'))
             ->components([
                 Text::make($note->user->name),
             ]);
 
         if ($note->project) {
-            $components[] = Section::make('Linked project')
+            $components[] = Section::make(__('views.notes.side.project'))
                 ->components([
                     Card::make([
                         Text::make($note->project->name),
@@ -75,7 +75,7 @@ class SingleView extends ResourceTemplate
         }
 
         if ($note->projectEdition) {
-            $components[] = Section::make('Linked project edition')
+            $components[] = Section::make(__('views.notes.side.edition'))
                 ->components([
                     Card::make([
                         Text::make($this->getProjectEditionName($note->projectEdition)),
