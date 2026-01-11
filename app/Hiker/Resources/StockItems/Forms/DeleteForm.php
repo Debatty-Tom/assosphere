@@ -32,7 +32,7 @@ class DeleteForm extends Form
                         ->title($this->subject())
                         ->description(__('forms.stock_items.delete_form.warning')),
                 ])
-                ->save(__('utils.button.delete'), 'danger', 'trash'),
+                ->save(__('utils.buttons.delete'), 'danger', 'trash'),
         ];
     }
 }

@@ -14,7 +14,7 @@ class Category extends Attribute
 
     public function title(): string
     {
-        return __('attributes.file.category');
+        return __('attributes.files.category');
     }
 
     public function component($resource): Component

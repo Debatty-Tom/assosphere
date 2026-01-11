@@ -17,7 +17,7 @@ class StockItemForm extends Form
      */
     public function subject(): string
     {
-        return __('forms.stock_items.item_form.item');
+        return __('forms.stock_items.item_form.step');
     }
 
     /**
