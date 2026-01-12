@@ -108,7 +108,7 @@ class SingleView extends ResourceTemplate
                     Text::make(__('views.stock_items.item.category')),
                     Badge::make()
                         ->label($trip->resource()->model()->stockCategory->name ?? null)
-                        ->modifiers([$trip->resource()->model()->stockCategory->color, 'pill'])
+                        ->modifiers([$trip->resource()->model()->stockCategory->color->value, 'pill'])
                 ])->align('center'),
                 HStack::make([
                     Text::make(__('views.stock_items.item.name')),
