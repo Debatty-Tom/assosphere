@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\StockLots\Nodes;
 
+use App\Models\StockLot;
 use App\Support\HasOrganization;
 use App\Support\LotAvailability;
 use App\Support\LotStatus;
@@ -28,7 +29,9 @@ class ConfirmBuy extends Node implements Saveable
 
         $price = Money::of($bag->price, 'EUR')->getMinorAmount()->toInt();
 
-        $this->model = $trip->resource()->model();
+        $model = $bag->lot ? StockLot::find($bag->lot): $trip->resource()->model();
+
+        $this->model = $model;
         $this->model->stock_location_id = $bag->location_id;
         $this->model->expiration_date = $bag->expiration_date;
         $this->model->price_amount = $price;
