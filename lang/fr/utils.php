@@ -23,15 +23,15 @@ return [
     ],
     'alerts' => [
         'low_stock' => [
-            'title' => 'Stock faible',
+            'title' => 'Stock faible:',
             'description' => 'Il ne reste que :item_count :name',
         ],
         'expiration' => [
-            'title' => 'Articles bientôt périmés',
-            'description' => ':quantity :name expirent le :expiration_date',
+            'title' => 'Articles bientôt périmés:',
+            'description' => ':quantity :name expirent :expiration_date',
         ],
         'project_edition' => [
-            'title' => 'Articles manquants',
+            'title' => 'Articles manquants:',
             'description' => 'Il reste encore :quantity :name à acheter',
         ]
     ],

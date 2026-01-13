@@ -53,4 +53,9 @@ class StockLot extends Model
     {
         return $this->hasMany(StockAlert::class);
     }
+
+    public function assignment() : HasOne
+    {
+        return $this->hasOne(Assignment::class);
+    }
 }

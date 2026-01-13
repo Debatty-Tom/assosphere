@@ -62,8 +62,24 @@ return [
             'address' => 'Location address:',
         ]
     ],
-    'stock_lots' => [
-        //
+    'stock_lot' => [
+        'side' => [
+            'title' => 'Informations',
+            'quantity' => 'Quantity :',
+            'price' => [
+                'unit' => 'Item price :',
+                'total' => 'Total :',
+            ],
+            'expiration' => 'Expiration date :',
+            'location' => 'Location :',
+            'status' => [
+                'title' => 'Lot statut',
+                'button' => 'Confirm buy'
+            ],
+        ],
+        'linked' => [
+            'edition' => 'Linked edition',
+        ]
     ],
     'stock' => [
         'label' => 'Stock',

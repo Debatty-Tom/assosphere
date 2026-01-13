@@ -62,8 +62,24 @@ return [
             'address' => 'Adresse du lieu :',
         ]
     ],
-    'stock_lots' => [
-        //
+    'stock_lot' => [
+        'side' => [
+            'title' => 'Informations',
+            'quantity' => 'Quantité :',
+            'price' => [
+                'unit' => 'Prix unitaire :',
+                'total' => 'Total :',
+            ],
+            'expiration' => 'Date de expiration :',
+            'location' => 'Emplacement :',
+            'status' => [
+                'title' => 'Statut du lot',
+                'button' => 'Valider l’achat'
+            ],
+        ],
+        'linked' => [
+            'edition' => 'L’édition de projet liée',
+        ]
     ],
     'stock' => [
         'label' => 'Stock',

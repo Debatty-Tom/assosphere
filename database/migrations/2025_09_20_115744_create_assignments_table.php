@@ -18,6 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('assigned_by');
             $table->unsignedBigInteger('project_edition_id')->nullable();
             $table->unsignedBigInteger('project_id')->nullable();
+            $table->unsignedBigInteger('stock_lot_id')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
