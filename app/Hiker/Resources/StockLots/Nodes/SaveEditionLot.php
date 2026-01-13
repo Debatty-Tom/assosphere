@@ -89,7 +89,7 @@ class SaveEditionLot extends Node implements Saveable
 
         $this->assignLot($this->model->id, $bag);
 
-        $this->newEditionTask($bag);
+        $this->newEditionTask($bag, $this->model->id);
     }
 
     protected function assignLot(int $lotId, Baggage $bag): void
@@ -101,7 +101,7 @@ class SaveEditionLot extends Node implements Saveable
         ]);
     }
 
-    protected function newEditionTask(Baggage $bag): void
+    protected function newEditionTask(Baggage $bag, int $lotId): void
     {
         if (! $bag->assigned_to) {
             return;
@@ -132,6 +132,7 @@ class SaveEditionLot extends Node implements Saveable
                 'assigned_by' => Auth::id(),
                 'project_edition_id' => $bag->project_edition_id ?? null,
                 'project_id' => null,
+                'stock_lot_id' => $lotId,
             ]);
         }
     }

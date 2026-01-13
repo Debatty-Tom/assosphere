@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\StockItem;
 use Hiker\Components\Fields\Datepicker\Datepicker;
+use Hiker\Components\Fields\Number\Number;
 use Hiker\Components\Fields\Select\Select;
 use Hiker\Tracks\Baggage;
 
@@ -62,5 +63,15 @@ trait HasItem
         }
 
         return Datepicker::make(__('utils.items_select.expiration'), 'expiration_date');
+    }
+
+    protected function getPriceField()
+    {
+        return Number::make(__('forms.stock_lots.lot_form.price.title'), 'price')
+            ->placeholder(__('forms.stock_lots.lot_form.price.placeholder'))
+            ->icon('euro')
+            ->min(0)
+            ->precision(2)
+            ->step(0.5);
     }
 }

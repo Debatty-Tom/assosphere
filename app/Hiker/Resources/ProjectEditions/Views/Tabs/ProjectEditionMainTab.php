@@ -63,23 +63,23 @@ class ProjectEditionMainTab extends InnerTab
                 )
                 ->components([
                     ResourceTable::make(new StockLot)
-                        ->setComponentId('index')
+                        ->setComponentId('edition-lot-index')
                         ->rowsQuery(function ($table) use ($trip) {
-                        return $table->prepareResourceQuery()
-                                ->join('stock_assignments', 'stock_assignments.stock_lot_id', '=', 'stock_lots.id')
-                                ->where('stock_assignments.project_edition_id', $trip->resource()->id)
-                                ->select('stock_lots.*');
+                            return $table->prepareResourceQuery()
+                                ->select('stock_lots.*')
+                                ->whereHas('stockAssignment', function ($q) use ($trip) {
+                                    $q->where('project_edition_id', $trip->resource()->id);
+                                });
                         })
-                        ->keyBy($trip->resource()::newModel()->getKeyName())
-                        ->cta($trip->resource()::hasRoadmap('draft'))
+                        ->keyBy('id')
                         ->attribute(ItemName::instanciate())
+                        ->cta($trip->resource()::hasRoadmap('draft'))
                         ->addUrl($this->getDraftUrlFromResource(
                             new StockLot,
                             [
                                 'form_type' => LotFormType::ProjectEdition->value,
                                 'project_edition_id' => $projectEdition->id
-                            ])
-                        )
+                            ]))
                         ->onAction('deleted_filter', [$this, 'setQuery'])
                         ->query('deleted_filter', [$this, 'deleted_filter'])
                         ->setQuery([

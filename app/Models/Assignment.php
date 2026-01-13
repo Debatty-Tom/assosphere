@@ -17,6 +17,7 @@ class Assignment extends Model
         'assigned_by',
         'project_edition_id',
         'project_id',
+        'stock_lot_id',
     ];
 
     protected $table = 'assignments';
@@ -40,6 +41,10 @@ class Assignment extends Model
     public function projectEdition(): BelongsTo
     {
         return $this->belongsTo(ProjectEdition::class);
+    }
+    public function stockLot(): BelongsTo
+    {
+        return $this->belongsTo(StockLot::class);
     }
     public function organization(): BelongsTo
     {

@@ -44,8 +44,6 @@ class ProjectEdition extends Resource
         return [
             Attributes\Date::class,
             Attributes\Description::class,
-            Attributes\CreatedAt::class,
-            Attributes\UpdatedAt::class,
         ];
     }
 
@@ -54,7 +52,7 @@ class ProjectEdition extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['date', 'description', 'created_at', 'updated_at'];
+        return ['date', 'description'];
     }
 
     /**

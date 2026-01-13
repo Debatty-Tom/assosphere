@@ -74,4 +74,20 @@ class StockLotFlows extends FlowsRepository
             ->run(Nodes\Delete::class)
             ->chain('index');
     }
+
+    public function buy(): Roadmap
+    {
+        return roadmap()
+            ->setTransitory()
+            ->show(Forms\BuyForm::class)
+            ->chain('saveBuy');
+    }
+
+    public function saveBuy(): Roadmap
+    {
+        return roadmap()
+            ->save(Nodes\ConfirmBuy::class)
+            ->save(Nodes\CompleteTask::class)
+            ->chain('read');
+    }
 }

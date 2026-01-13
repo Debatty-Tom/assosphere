@@ -16,6 +16,8 @@ return new class extends Migration
             $table->unsignedBigInteger('stock_item_id');
             $table->unsignedBigInteger('stock_location_id')->nullable();
             $table->integer('quantity');
+            $table->bigInteger('price_amount')->nullable();
+            $table->string('price_currency')->default('EUR');
             $table->timestamp('expiration_date')->nullable();
             $table->string('status');
             $table->string('availability');

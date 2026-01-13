@@ -7,6 +7,7 @@ use App\Support\HasItem;
 use App\Support\HasOrganization;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Datepicker\Datepicker;
+use Hiker\Components\Fields\Money\Money;
 use Hiker\Components\Fields\Number\Number;
 use Hiker\Components\Fields\Select\Select;
 use Hiker\Nodes\Form;
@@ -33,6 +34,7 @@ class StockLotForm extends Form
                 ->fields([
                     $this->getExpirationField($bag),
                     $this->getLoctionField(),
+                    $this->getPriceField(),
                     Number::make(__('forms.stock_lots.lot_form.quantity'), 'quantity')
                         ->min(1)
                         ->step(1)

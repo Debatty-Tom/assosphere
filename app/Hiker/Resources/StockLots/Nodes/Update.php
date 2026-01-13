@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\StockLots\Nodes;
 
 use App\Support\HasOrganization;
 use App\Support\LotStatus;
+use Brick\Money\Money;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Saveable;
 use Hiker\Tracks\Trips\Trip;
@@ -24,10 +25,13 @@ class Update extends Node implements Saveable
     {
         $bag = $trip->baggage();
 
+        $price = Money::of($bag->price, 'EUR')->getMinorAmount()->toInt();
+
         $this->model = $trip->resource()->model();
         $this->model->stock_item_id = $bag->stock_item_id;
         $this->model->stock_location_id = $bag->location_id ?? $bag->stock_location_id;
         $this->model->quantity = $bag->quantity;
+        $this->model->price_amount = $price;
         $this->model->expiration_date = $bag->expiration_date;
 
         $this->model->save();
