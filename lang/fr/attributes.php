@@ -57,6 +57,7 @@ return [
         'location' => 'Emplacement',
         'quantity' => 'Quantité',
         'status' => 'Statut de l’article',
+        'price' => 'Prix unitaire',
     ],
     'tasks' => [
         'assigned_by' => 'Assigné par',

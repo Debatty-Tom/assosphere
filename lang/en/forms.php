@@ -171,6 +171,10 @@ return [
         'lot_form' => [
             'step' => 'Stock lot',
             'quantity' => 'Quantity',
+            'price' => [
+                'title' => 'Price',
+                'placeholder' => 'Select one item price',
+            ],
         ]
     ],
     'tasks' => [

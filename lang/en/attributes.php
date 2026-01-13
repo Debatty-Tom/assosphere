@@ -57,6 +57,7 @@ return [
         'location' => 'Location',
         'quantity' => 'Quantity',
         'status' => 'Item status',
+        'price' => 'Price',
     ],
     'tasks' => [
         'assigned_by' => 'Assigned by',

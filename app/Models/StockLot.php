@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Support\LotAvailability;
 use App\Support\LotStatus;
+use Brick\Money\Money;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -18,6 +19,7 @@ class StockLot extends Model
         'expiration_date' => 'datetime',
         'availability' => LotAvailability::class,
         'status' => LotStatus::class,
+        'price' => Money::class,
     ];
 
     protected $fillable = [

@@ -30,6 +30,7 @@ class Save extends Node implements Saveable
         $this->model->stock_location_id = $bag->location_id;
         $this->model->quantity = $bag->quantity;
         $this->model->expiration_date = $bag->expiration_date;
+        $this->model->price_amount = $bag->price;
         $this->model->status = LotStatus::InStock->value;
         $this->model->availability = LotAvailability::Available->value;
         $this->model->organization_id = $this->getCurrentOrganization()->id;
