@@ -90,7 +90,7 @@ return [
     ],
     'tasks' => [
         'status' => 'Statut de la tâche',
-        'complete' => 'Tâches terminées',
+        'complete' => 'Terminer la tâche',
         'assigned_to' => 'Assignée à',
         'assigned_by' => 'Assignée par',
         'linked' => [
