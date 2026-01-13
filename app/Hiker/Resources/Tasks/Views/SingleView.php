@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\Tasks\Views;
 
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\Projects\Project;
+use App\Hiker\Resources\StockLots\StockLot;
 use App\Models\Task;
 use App\Support\HasActions;
 use App\Support\HasProjectEdition;
@@ -84,8 +85,28 @@ class SingleView extends ResourceTemplate
     protected function completeTask(Task $task, Trip $trip): Btn|null
     {
         return $task->status === TaskStatus::Pending->value
-                ? Btn::make()->label(__('views.tasks.complete'))->flow($trip->resource(), 'complete')
+                ? $this->getCompleteButton($task, $trip)
                 : null;
+    }
+
+    protected function getCompleteButton(Task $task, Trip $trip): Btn
+    {
+        $allHaveStockLot = $task->assignments->every(
+            fn ($assignment) => ! is_null($assignment->stock_lot_id)
+        );
+
+        if ($allHaveStockLot) {
+            $lotId = $task->assignments->first()->stock_lot_id;
+
+            return Btn::make()
+                ->label(__('views.tasks.complete'))
+                ->flow(new StockLot, 'buy')
+                ->data(['lot' => $lotId]);
+        }
+
+        return Btn::make()
+            ->label(__('views.tasks.complete'))
+            ->flow($trip->resource(), 'complete');
     }
 
     protected function assignedUsersSection(Task $task): ?Section
