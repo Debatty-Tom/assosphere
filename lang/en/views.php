@@ -1,6 +1,21 @@
 <?php
 
 return [
+    'dashboard' => [
+        'welcome' => 'Welcome :name',
+        'edition' => 'Next edition',
+        'side' => [
+            'title' => 'Organization’s data',
+            'created_at' => 'Created',
+            'created_by' => 'Created by',
+            'members' => 'Members count :',
+            'projects' => 'Projects count :',
+            'tasks' => 'Pending tasks :',
+        ],
+        'cards' => [
+            'items' => 'Available items'
+        ],
+    ],
     'notes' => [
         'side' => [
             'author' => 'Author',
