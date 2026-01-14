@@ -153,7 +153,7 @@ class StockDashboardTab extends InnerTab
             ];
         }
 
-        $alertCount = StockLocation::where('organization_id', $this->getCurrentOrganization()->id)->count();
+        $alertCount = StockAlert::where('organization_id', $this->getCurrentOrganization()->id)->count();
 
         if ($alertCount > 0) {
             $cards[] = [
