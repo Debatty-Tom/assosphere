@@ -43,6 +43,7 @@ return [
     'stock_items' => [
         'category' => 'Catégorie',
         'item_count' => 'Nombre d’articles',
+        'available_items' => 'Articles disponibles',
         'name' => 'Nom',
     ],
     'stock_locations' => [

@@ -10,6 +10,7 @@ use App\Support\HasAlert;
 use App\Support\HasNote;
 use App\Support\HasOrganization;
 use App\Support\HasTask;
+use App\Support\LotAvailability;
 use Hiker\Components\Card\Card;
 use Hiker\Components\Header\Header;
 use Hiker\Components\HStack\HStack;
@@ -122,45 +123,35 @@ class StockDashboardTab extends InnerTab
     {
         $cards = [];
 
-        $itemsCount = 0;
+        $itemsCount = StockLot::where('organization_id', $this->getCurrentOrganization()->id)
+            ->where('availability', '!=', LotAvailability::Sold)
+            ->sum('quantity');
 
-        foreach (StockLot::where('organization_id', $this->getCurrentOrganization()->id)->get() as $stockLots) {
-            $itemsCount += $stockLots->quantity;
-        }
-
-        if ($itemsCount > 0) {
-            $cards[] = [
-                'title' => $itemsCount,
-                'description' => __('views.stock.main.cards.items')
-            ];
-        }
+        $cards[] = [
+            'title' => $itemsCount,
+            'description' => __('views.stock.main.cards.items')
+        ];
 
         $categoriesCount = StockCategory::where('organization_id', $this->getCurrentOrganization()->id)->count();
 
-        if ($categoriesCount > 0) {
-            $cards[] = [
-                'title' => $categoriesCount,
-                'description' => __('views.stock.main.cards.categories')
-            ];
-        }
+        $cards[] = [
+            'title' => $categoriesCount,
+            'description' => __('views.stock.main.cards.categories')
+        ];
 
         $locationsCount = StockLocation::where('organization_id', $this->getCurrentOrganization()->id)->count();
 
-        if ($locationsCount > 0) {
-            $cards[] = [
-                'title' => $locationsCount,
-                'description' => __('views.stock.main.cards.locations')
-            ];
-        }
+        $cards[] = [
+            'title' => $locationsCount,
+            'description' => __('views.stock.main.cards.locations')
+        ];
 
         $alertCount = StockAlert::where('organization_id', $this->getCurrentOrganization()->id)->count();
 
-        if ($alertCount > 0) {
-            $cards[] = [
-                'title' => $alertCount,
-                'description' => __('views.stock.main.cards.alerts')
-            ];
-        }
+        $cards[] = [
+            'title' => $alertCount,
+            'description' => __('views.stock.main.cards.alerts')
+        ];
 
         return $cards;
     }
