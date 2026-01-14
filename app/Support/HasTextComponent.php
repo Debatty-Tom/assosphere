@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
 use Hiker\Components\HStack\HStack;
 use Hiker\Components\Text\Text;

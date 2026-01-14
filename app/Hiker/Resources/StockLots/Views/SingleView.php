@@ -2,13 +2,12 @@
 
 namespace App\Hiker\Resources\StockLots\Views;
 
-use App\HasTextComponent;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\StockLots\StockLot;
-use App\Models\StockAlert;
 use App\Support\HasActions;
 use App\Support\HasAlert;
 use App\Support\HasProjectEdition;
+use App\Support\HasTextComponent;
 use App\Support\LotStatus;
 use Brick\Money\Money;
 use Hiker\Components\Badge\Badge;
