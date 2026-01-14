@@ -1,8 +1,7 @@
 <?php
 
-namespace App;
+namespace App\Support;
 
-use App\Support\HasOrganization;
 use Hiker\Components\Fields\Checklist\Checklist;
 
 trait HasAssignedUsers

@@ -2,8 +2,8 @@
 
 namespace App\Hiker\Resources\StockLots\Forms;
 
-use App\HasAssignedUsers;
 use App\Models\StockItem;
+use App\Support\HasAssignedUsers;
 use App\Support\HasItem;
 use App\Support\HasProjectEdition;
 use Hiker\Components\Alert\Alert;

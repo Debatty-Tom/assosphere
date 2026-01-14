@@ -2,7 +2,7 @@
 
 namespace App\Hiker\Resources\Tasks\Forms;
 
-use App\HasAssignedUsers;
+use App\Support\HasAssignedUsers;
 use App\Support\HasOrganization;
 use App\Support\HasWysiwyg;
 use Hiker\Components\Editor\Step;

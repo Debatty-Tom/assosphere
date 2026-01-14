@@ -2,7 +2,6 @@
 
 namespace App\Hiker\Chrome;
 
-use App\HasTextComponent;
 use App\Models\Organization;
 use App\Models\ProjectEdition;
 use App\Models\StockAlert;
@@ -12,16 +11,17 @@ use App\Models\Task;
 use App\Models\User;
 use App\Support\AlertType;
 use App\Support\HasOrganization;
+use App\Support\HasTextComponent;
 use App\Support\LotAvailability;
 use App\Support\TaskStatus;
 use Hiker\Components\Badge\Badge;
 use Hiker\Components\Btn\Btn;
+use Hiker\Components\Card\Card;
 use Hiker\Components\Card\Modifiers\CardPadding;
 use Hiker\Components\Dashboard\DashboardConstructor;
 use Hiker\Components\Header\Header;
 use Hiker\Components\HStack\HStack;
 use Hiker\Components\Layouts\Layout;
-use Hiker\Components\Card\Card;
 use Hiker\Components\Section\Section;
 use Hiker\Components\Text\Text;
 use Hiker\Components\VStack\VStack;

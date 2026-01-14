@@ -3,10 +3,10 @@
 namespace App\Hiker\Resources\StockItems\Attributes;
 
 use App\Support\LotAvailability;
+use App\Support\LotStatus;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
-use Illuminate\Database\Eloquent\Builder;
 
 class ItemCount extends Attribute
 {
@@ -21,13 +21,10 @@ class ItemCount extends Attribute
 
     public function component($resource): Component
     {
-        $count = 0;
-
-        foreach ($resource->stockLots as $stockLot) {
-            if ($stockLot->availability === LotAvailability::Available->value) {
-                $count += $stockLot->quantity;
-            }
-        }
+        $count = $resource->stockLots
+            ->where('status', '=', LotStatus::InStock)
+            ->where('availability', '!=', LotAvailability::Sold)
+            ->sum('quantity');
 
         return Text::make($count);
     }
