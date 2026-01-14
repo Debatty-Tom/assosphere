@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\StockLots\Views;
 
+use App\HasTextComponent;
 use App\Hiker\Resources\ProjectEditions\ProjectEdition;
 use App\Hiker\Resources\StockLots\StockLot;
 use App\Models\StockAlert;
@@ -24,7 +25,7 @@ use Hiker\Tracks\Trips\Trip;
 
 class SingleView extends ResourceTemplate
 {
-    use HasActions, HasProjectEdition, HasAlert;
+    use HasActions, HasProjectEdition, HasAlert, HasTextComponent;
 
     /**
      * Return the tab label
@@ -143,16 +144,6 @@ class SingleView extends ResourceTemplate
                     : null,
                 $this->textComponent(__('views.stock_lot.side.location'), $lot->stockLocation->name ?? null),
             ]);
-    }
-
-    protected function textComponent(string $title, $SecondItem, bool $isString = true)
-    {
-        return HStack::make([
-            Text::make($title),
-            $isString
-                ? Text::make($SecondItem)
-                : $SecondItem,
-        ])->align('center');
     }
 
     protected function statusSection(Trip $trip, StockLot $lot): Section
