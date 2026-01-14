@@ -131,13 +131,12 @@ class SingleView extends ResourceTemplate
     {
         $cards = [];
 
-        $itemsAlerts = $trip->resource()->model()->stockAlerts;
+        $itemsAlerts = $trip->resource()->stockAlerts;
 
-        $lotsAlerts = $trip->resource()->model()->stockLots
+        $lotsAlerts = $trip->resource()->stockLots
             ->flatMap(fn ($lot) => $lot->stockAlerts);
 
         $stockAlerts = $itemsAlerts->merge($lotsAlerts);
-
 
         foreach ($stockAlerts as $alert) {
             $cards[] = $this->alertCard($alert, true);

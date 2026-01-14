@@ -90,11 +90,13 @@ class GenerateStockAlerts implements ShouldQueue
             });
     }
 
-    protected function handleItem(StockItem $item, Collection $existingAlerts)
+    protected function handleItem(StockItem $item, Collection $existingAlerts): void
     {
         $hasStock = ($item->total_stock ?? 0) > 0;
 
-        if (!$hasStock && !isset($existingAlerts[$item->id])) {
+        $itemKey = AlertType::Item->value . '_' . $item->id;
+
+        if (!$hasStock && !isset($existingAlerts[$itemKey])) {
             StockAlert::create([
                 'type' => AlertType::Item->value,
                 'stock_item_id' => $item->id,
@@ -102,4 +104,5 @@ class GenerateStockAlerts implements ShouldQueue
             ]);
         }
     }
+
 }
