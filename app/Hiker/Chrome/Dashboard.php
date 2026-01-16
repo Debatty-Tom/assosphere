@@ -104,21 +104,49 @@ class Dashboard extends DashboardConstructor
 
     protected function main(
         ?ProjectEdition $nextEdition,
-        $expirationAlerts
+                        $expirationAlerts
     ): array
     {
-        $editionName = $nextEdition->project->name . ' - ' . $nextEdition->date->format('d-m-Y');
+        if ($nextEdition === null) {
+            return [
+                $this->emptyEditionSection(),
+                $this->getSummaryCardsSection(),
+            ];
+        }
+
+        $editionName = sprintf(
+            '%s - %s',
+            $nextEdition->project?->name ?? __('—'),
+            $nextEdition->date?->format('d-m-Y') ?? __('—')
+        );
+
         return [
             Section::make('')
                 ->title(__('views.dashboard.edition'))
                 ->components([
                     Card::make([
-                        Text::make($editionName)
-                    ])->read(app(\App\Hiker\Resources\ProjectEditions\ProjectEdition::class)->setModel($nextEdition))
+                        Text::make($editionName),
+                    ])->read(
+                        app(\App\Hiker\Resources\ProjectEditions\ProjectEdition::class)
+                            ->setModel($nextEdition)
+                    ),
                 ]),
             $this->getSummaryCardsSection(),
         ];
     }
+
+    protected function emptyEditionSection(): Section
+    {
+        return Section::make('')
+            ->title(__('views.dashboard.edition'))
+            ->components([
+                HStack::make([
+                    Text::make(__('views.dashboard.no_edition')),
+                ])->justify('center'),
+            ]);
+    }
+
+
 
     protected function side($userTasks, Organization $organization): array
     {
@@ -142,29 +170,29 @@ class Dashboard extends DashboardConstructor
         return [
             $this->textComponent(
                 __('views.dashboard.side.created_at'),
-                $organization->created_at->diffForHumans()
+                optional($organization->created_at)?->diffForHumans() ?? __('—')
             ),
 
             $this->textComponent(
                 __('views.dashboard.side.created_by'),
-                optional($firstUser)->name ?? null
+                $firstUser?->name ?? __('—')
             ),
 
             $this->textComponent(
                 __('views.dashboard.side.members'),
-                $organization->users()->count()
+                $organization->users()->count() ?? 0
             ),
 
             $this->textComponent(
                 __('views.dashboard.side.projects'),
-                $organization->projects()->count()
+                $organization->projects()->count() ?? 0
             ),
 
             $this->textComponent(
                 __('views.dashboard.side.tasks'),
                 $organization->tasks()
                     ->where('status', TaskStatus::Pending)
-                    ->count()
+                    ->count() ?? 0
             ),
         ];
     }
