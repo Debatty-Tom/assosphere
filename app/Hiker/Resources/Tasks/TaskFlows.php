@@ -25,6 +25,7 @@ class TaskFlows extends FlowsRepository
     {
         return roadmap()
             ->save(Nodes\Save::class)
+            ->save(Nodes\NewAssignment::class)
             ->chain('read');
     }
 
@@ -39,7 +40,8 @@ class TaskFlows extends FlowsRepository
     public function update(): Roadmap
     {
         return roadmap()
-            ->save(Nodes\Update::class)
+            ->save(Nodes\Save::class)
+            ->save(Nodes\EditAssignment::class)
             ->chain('read');
     }
 

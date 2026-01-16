@@ -4,6 +4,7 @@ return [
     'dashboard' => [
         'welcome' => 'Welcome :name',
         'edition' => 'Next edition',
+        'no_edition' => 'No next edition',
         'side' => [
             'title' => 'Organization’s data',
             'created_at' => 'Created',

@@ -4,6 +4,7 @@ return [
     'dashboard' => [
         'welcome' => 'Bienvenue :name',
         'edition' => 'Prochaine édition',
+        'no_edition' => 'Il n’y pas d’édition prévue prochainement',
         'side' => [
             'title' => 'Informations sur l’organisation',
             'created_at' => 'Créé',
