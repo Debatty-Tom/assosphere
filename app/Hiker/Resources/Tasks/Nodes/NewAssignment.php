@@ -38,7 +38,7 @@ class NewAssignment extends Node implements Saveable
                 'task_id' => $trip->resource()->id,
                 'assigned_by' => Auth::id(),
                 'project_edition_id' => $bag->project_edition_id ?? null,
-                'project_id' => $bag->project_edition_id ?? null,
+                'project_id' => $bag->project_id ?? null,
             ]);
         }
     }
