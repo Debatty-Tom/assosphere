@@ -45,6 +45,7 @@ class FileCategory extends Resource
             Attributes\Name::class,
             Attributes\Color::class,
             Attributes\FilesCount::class,
+            Attributes\Actions::class,
         ];
     }
 
@@ -53,7 +54,7 @@ class FileCategory extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return ['name', 'color', 'files_count'];
+        return ['name', 'color', 'files_count', 'actions'];
     }
 
     /**

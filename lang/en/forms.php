@@ -7,7 +7,19 @@ return [
         'color' => [
             'title' => 'Color',
             'select' => 'Select a color',
-        ]
+        ],
+        'move_files' => [
+            'step' => 'Move files',
+            'warning' => 'There are some files in this category. You have to move them to delete this category.',
+            'categories' => [
+                'title' => 'Move to this category',
+                'placeholder' => 'Select a category',
+            ],
+        ],
+        'delete_form' => [
+            'step' => 'Delete this category',
+            'warning' => 'This category don’t have any files, you can delete it.',
+        ],
     ],
     'files' => [
         'step' => 'File',

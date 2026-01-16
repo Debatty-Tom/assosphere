@@ -8,6 +8,7 @@ use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\Fields\Text\Text;
 use Hiker\Nodes\Form;
 use Hiker\Tracks\Baggage;
+use Hiker\Tracks\Trips\Trip;
 
 class FileCategoryForm extends Form
 {

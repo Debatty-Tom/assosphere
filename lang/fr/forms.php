@@ -8,6 +8,18 @@ return [
             'title' => 'Couleur',
             'select' => 'Sélectionner une couleur',
         ],
+        'move_files' => [
+            'step' => 'Déplacer les fichiers',
+            'warning' => 'Cette catégorie contient des fichiers. Veuillez choisir une catégorie de destination.',
+            'categories' => [
+                'title' => 'Catégorie de destination',
+                'placeholder' => 'Sélectionner une catégorie',
+            ],
+        ],
+        'delete_form' => [
+            'step' => 'Supprimer cette catégorie',
+            'warning' => 'Cette catégorie ne contient pas de fichiers. Vous pouvez la supprimer.',
+        ],
     ],
     'files' => [
         'step' => 'Fichier',
