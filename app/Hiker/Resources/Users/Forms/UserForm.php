@@ -39,7 +39,7 @@ class UserForm extends Form
                     Text::make(__('forms.users.form.email.title'), 'email')
                         ->icon('mail')
                         ->placeholder(__('forms.users.form.email.placeholder')),
-                    $this->getRolesField(['required']),
+                    $this->getRolesField($bag),
                 ]),
         ];
     }

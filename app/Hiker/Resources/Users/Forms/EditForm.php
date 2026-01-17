@@ -41,8 +41,8 @@ class EditForm extends Form
                         ->icon('mail')
                         ->placeholder(__('forms.users.user_form.email.placeholder')),
                     Password::make(__('forms.users.user_form.password'), 'password')
-                        ->rules([PasswordRule::sometimes()]),
-                    $this->getRolesField(edit: true),
+                        ->rules([PasswordRule::sometimes(), 'Nullable']),
+                    $this->getRolesField($bag),
                 ]),
         ];
     }

@@ -15,18 +15,12 @@ trait HasUserForm
         return $this->getCurrentOrganization()->roles()->pluck('name', 'id')->toArray();
     }
 
-    protected function getRolesField($edit = false)
+    protected function getRolesField($bag)
     {
         $roles = $this->getOrganizationRoles();
 
         if (empty($roles)){
             return Btn::make()->draft(new Role)->label(__('utils.buttons.new'));
-        }
-
-        if ($edit){
-            return Select::make(__('utils.user_select.role.title'), 'role')
-                ->placeholder(__('utils.user_select.role.update'))
-                ->options($roles);
         }
 
         return Select::make('Role', 'role')

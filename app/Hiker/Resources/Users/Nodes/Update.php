@@ -43,8 +43,11 @@ class Update extends Node implements Saveable
 
     protected function editOrganizationUser(int $userId, int $roleId): void
     {
-        $this->organizationUser = $this->model->organizationUsers()->where('user_id', $userId)->first();
-        $this->organizationUser->role_id = $roleId;
-        $this->organizationUser->save();
+        $this->organizationUser = $this->getCurrentOrganization()
+            ->users()
+            ->withPivot('role_id')
+            ->find($userId);
+        $this->organizationUser->pivot->role_id = $roleId;
+        $this->organizationUser->pivot->save();
     }
 }

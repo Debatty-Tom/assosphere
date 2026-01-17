@@ -95,10 +95,14 @@ class User extends Resource
 
     public function roleForOrganization(int $organizationId): ?Role
     {
+        return $this->organisationUserForOrganization($organizationId)->pivot->role;
+    }
+
+    public function organisationUserForOrganization(int $organizationId)
+    {
         return $this->model()
             ->organizations()
             ->where('organization_id', $organizationId)
-            ->first()
-            ->pivot->role;
+            ->first();
     }
 }
