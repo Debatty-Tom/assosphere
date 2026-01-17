@@ -21,17 +21,18 @@ class Delete extends Node implements Runnable
 
         if ($projectEdition->notes) {
             foreach ($projectEdition->notes as $note) {
-                if (array_seatch($note->id, $noteIds)) {
+                if (in_array($note->id, $noteIds, true)) {
                     $note->delete();
                 } else {
                     $note->update(['project_edition_id' => null]);
                 }
+
             }
         }
 
         if ($projectEdition->assignments) {
             foreach ($projectEdition->assignments as $assignment) {
-                if (array_seatch($assignment->task->id, $taskIds)) {
+                if (in_array($assignment->task->id, $taskIds, true)) {
                     $assignment->delete();
                 } else {
                     $assignment->update(['project_edition_id' => null]);

@@ -2,8 +2,6 @@
 
 namespace App\Support;
 
-use function App\str_replace;
-
 trait HasCheckBox
 {
     protected function extractCheckedIds($bag, string $prefix): array
