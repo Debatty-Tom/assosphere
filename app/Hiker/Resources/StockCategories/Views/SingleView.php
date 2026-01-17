@@ -84,8 +84,8 @@ class SingleView extends ResourceTemplate
                     HStack::make([
                         Text::make(__('views.stock_categories.category.color')),
                         Badge::make()
-                            ->label($trip->resource()->color ?? null)
-                            ->modifiers([$trip->resource()->color, 'pill'])
+                            ->label($trip->resource()->color->value ?? null)
+                            ->modifiers([$trip->resource()->color->value, 'pill'])
                     ])->align('center'),
                     HStack::make([
                         Text::make(__('views.stock_categories.category.expire')),
