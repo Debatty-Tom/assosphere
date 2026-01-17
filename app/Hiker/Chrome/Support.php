@@ -12,7 +12,7 @@ class Support extends SupportConstructor
     protected function getRecipients(): array
     {
         return [
-            // 'team@support.com',
+            'tom.debatty@hotmail.be',
         ];
     }
 }
