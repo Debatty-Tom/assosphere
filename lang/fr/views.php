@@ -131,6 +131,6 @@ return [
         ],
     ],
     'users' => [
-        //
+        'created_at' => 'Membre depuis :time',
     ]
 ];
