@@ -19,7 +19,7 @@ class Note extends Attribute
 
     public function component($resource): Component
     {
-        return Text::make(Str::limit($resource->note, 40));
+        return Text::make(str_replace(["\r", "\n"], ' ', Str::limit(str($resource->note ?? null)->typography(), 30, '...')));
     }
 
     public function orderQuery(Builder $query, string $direction): Builder
