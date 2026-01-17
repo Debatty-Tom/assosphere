@@ -9,6 +9,7 @@ use App\Models\StockItem;
 use App\Models\StockLot;
 use App\Models\Task;
 use App\Support\HasOrganization;
+use App\Support\HasProjectEdition;
 use App\Support\LotAvailability;
 use App\Support\LotStatus;
 use App\Support\TaskStatus;
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\Auth;
 
 class SaveEditionLot extends Node implements Saveable
 {
-    use HasOrganization;
+    use HasOrganization, HasProjectEdition;
 
     protected $model;
 
@@ -112,9 +113,9 @@ class SaveEditionLot extends Node implements Saveable
         $projectEdition = ProjectEdition::find($bag->project_edition_id);
 
         $task = Task::create([
-            'title' => "Get {$bag->last_lot_count} {$item->name}",
-            'description' => "You need to get {$bag->last_lot_count} {$item->name} for the project edition: {$projectEdition->project->name} - {$projectEdition->date->format('d-m-Y')}.",
-            'date' => $projectEdition->date,
+            'title' => __('utils.lot_task.title', ['count' => $bag->last_lot_count ?? $bag->quantity, 'name' => $item->name]),
+            'description' => __('utils.lot_task.description', ['count' => $bag->last_lot_count ?? $bag->quantity, 'name' => $item->name, 'project_edition' => $this->getProjectEditionName($projectEdition)]),
+            'date' => $projectEdition->start_date,
             'status' => TaskStatus::Pending->value,
             'organization_id' => $this->getCurrentOrganization()->id,
         ]);

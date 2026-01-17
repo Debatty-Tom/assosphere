@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('project_editions', function (Blueprint $table) {
             $table->id();
             $table->string('description');
-            $table->timestamp('date');
+            $table->timestamp('start_date');
+            $table->timestamp('end_date');
             $table->unsignedBigInteger('project_id');
             $table->timestamps();
             $table->softDeletes();

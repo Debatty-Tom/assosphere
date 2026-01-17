@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 trait HasOrganization
 {
+    use HasProjectEdition;
     public function getUserOrganizations(): Collection
     {
         return Auth::user()->organizations;
@@ -35,7 +36,7 @@ trait HasOrganization
 
         foreach ($this->getCurrentOrganization()->projects as $project) {
             foreach ($project->projectEditions as $edition) {
-                $projectEditions[$edition->id] = $project->name . ' - ' . $edition->date->format('d-m-Y');
+                $projectEditions[$edition->id] = $this->getProjectEditionName($edition);
             }
         }
 

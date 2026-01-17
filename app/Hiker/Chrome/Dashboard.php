@@ -11,6 +11,7 @@ use App\Models\Task;
 use App\Models\User;
 use App\Support\AlertType;
 use App\Support\HasOrganization;
+use App\Support\HasProjectEdition;
 use App\Support\HasTextComponent;
 use App\Support\LotAvailability;
 use App\Support\TaskStatus;
@@ -28,7 +29,7 @@ use Hiker\Components\VStack\VStack;
 
 class Dashboard extends DashboardConstructor
 {
-    use HasOrganization, HasTextComponent;
+    use HasOrganization, HasTextComponent, HasProjectEdition;
 
     protected function components(): array
     {
@@ -59,8 +60,8 @@ class Dashboard extends DashboardConstructor
         $nextEdition = ProjectEdition::query()
             ->whereHas('project', fn($q) => $q->where('organization_id', $organization->id)
             )
-            ->whereDate('date', '>=', now())
-            ->orderBy('date')
+            ->whereDate('start_date', '>=', now())
+            ->orderBy('start_date')
             ->first();
 
         $userTasks = Task::query()
@@ -114,11 +115,7 @@ class Dashboard extends DashboardConstructor
             ];
         }
 
-        $editionName = sprintf(
-            '%s - %s',
-            $nextEdition->project?->name ?? __('—'),
-            $nextEdition->date?->format('d-m-Y') ?? __('—')
-        );
+        $editionName = $this->getProjectEditionName($nextEdition);
 
         return [
             Section::make('')

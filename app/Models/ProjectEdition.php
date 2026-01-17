@@ -21,7 +21,6 @@ class ProjectEdition extends Model
     protected function casts(): array
     {
         return [
-            'date' => TimezonedDatetime::class,
             'created_at' => TimezonedDatetime::class,
             'updated_at' => TimezonedDatetime::class,
         ];

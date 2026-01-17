@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Model;
 
 trait HasProjectEdition
 {
+    use HasHumanDate;
+
     protected function getResourceWithRelations(Model|null $model = null)
     {
         return ProjectEdition::with('project', 'stockAssignments')->findOrFail($model->id ?? $this->resource->id());
@@ -23,7 +25,7 @@ trait HasProjectEdition
     {
         $project = $projectEdition->project;
 
-        return $project->name . ' - ' . $projectEdition->date->format('d-m-Y');
+        return $project->name . ' - ' . $this->getDateHumanAttribute($projectEdition);
     }
 
     protected function getStockData(StockLot $stockLot):array

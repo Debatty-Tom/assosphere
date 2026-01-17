@@ -126,7 +126,7 @@ class SingleView extends ResourceTemplate
         if ($lot->price_amount) {
             $money = Money::ofMinor(
                 $lot->price_amount,
-                $lot->price_currency
+                $lot->price_currency ?? 'EUR',
             );
 
             $total = $money->multipliedBy($lot->quantity)->formatTo('fr_FR');

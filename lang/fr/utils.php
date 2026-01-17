@@ -64,5 +64,9 @@ return [
         'task' => 'Il n’y a pas de tâche en attente',
         'note' => 'Il n’y a pas de note',
         'alert' => 'Il n’y a rien à montrer pour le moment',
+    ],
+    'lot_task' => [
+        'title' => 'Acheter :count :name',
+        'description' => 'Vous devez aller acheter :count :name Pour l’édition: :project_edition',
     ]
 ];

@@ -64,5 +64,9 @@ return [
         'task' => 'There is no pending task',
         'note' => 'There is no note',
         'alert' => 'There is no nothing here, please add a new one',
+    ],
+    'lot_task' => [
+        'title' => 'Get :count :name',
+        'description' => 'You need to get :count :name for the project edition: :project_edition',
     ]
 ];

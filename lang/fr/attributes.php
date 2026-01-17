@@ -25,6 +25,7 @@ return [
         'updated_at' => 'Mis à jour le',
         'description' => 'Description',
         'date' => 'Date',
+        'date_content' => 'Du :start au :end'
     ],
     'projects' => [
         'description' => 'Description',

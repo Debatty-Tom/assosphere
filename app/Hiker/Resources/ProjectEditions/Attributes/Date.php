@@ -30,6 +30,6 @@ class Date extends Attribute
             $query = $query->getQuery();
         }
 
-        return $query->orderBy('date', $direction);
+        return $query->orderBy('start_date', $direction);
     }
 }
