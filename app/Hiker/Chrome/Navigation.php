@@ -32,9 +32,9 @@ class Navigation extends NavigationConstructor
             $this->search(),
             $this->organizationPicker(),
             Group::make()
-                ->title('Administration')
+                ->title(__('navigation.admin'))
                 ->links([
-                    Link::make('User management')
+                    Link::make(__('navigation.users'))
                         ->icon('users')
                         ->dropdown([
                             Link::resource(User::class),
@@ -42,6 +42,7 @@ class Navigation extends NavigationConstructor
                         ])
                 ]),
             Group::make()
+                ->title(__('navigation.pages'))
                 ->links([
                     Link::resource(Note::class),
                     Link::resource(Project::class),

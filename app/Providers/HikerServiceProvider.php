@@ -36,6 +36,7 @@ class HikerServiceProvider extends HikerApplicationServiceProvider
         Hiker::chrome('dashboard', \App\Hiker\Chrome\Dashboard::class);
         Hiker::chrome('editor', \App\Hiker\Chrome\Editor::class);
         Hiker::chrome('search', \App\Hiker\Chrome\Search::class);
+        Hiker::chrome('support', \App\Hiker\Chrome\Support::class);
     }
 
     /**
