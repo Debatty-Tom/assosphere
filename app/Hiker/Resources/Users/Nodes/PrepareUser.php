@@ -14,9 +14,14 @@ class PrepareUser extends Node implements Runnable
     public function execute(Trip $trip): void
     {
         $model = $trip->resource()->model();
+        $organization = $model->organizations
+            ->firstWhere('id', $this->getCurrentOrganization()->id);
+
+        $role = $organization->pivot->role;
 
         $this->set('name', $model->name);
         $this->set('email', $model->email);
         $this->set('password', '');
+        $this->set('role', (string) $role->id);
     }
 }
