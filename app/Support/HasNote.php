@@ -19,6 +19,14 @@ trait HasNote
 
         $notes = $resource->notes ?? [];
 
+        if (count($notes) === 0) {
+            return [
+                HStack::make([
+                    Text::make(__('utils.no_resource.note')),
+                ])->justify('center'),
+            ];
+        }
+
         $index = 0;
         $shouldDisplaySeeMore = false;
 

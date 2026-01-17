@@ -59,5 +59,10 @@ return [
     'lot_status' => [
         'in_stock' => 'En stock',
         'to_buy' => 'Á acheter',
+    ],
+    'no_resource' => [
+        'task' => 'Il n’y a pas de tâche en attente',
+        'note' => 'Il n’y a pas de note',
+        'alert' => 'Il n’y a rien à montrer pour le moment',
     ]
 ];
