@@ -4,6 +4,7 @@ namespace App\Hiker\Resources\ProjectEditions\Forms;
 
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Datepicker\Datepicker;
+use Hiker\Components\Fields\DateRangePicker\DateRangePicker;
 use Hiker\Components\Fields\Text\Text;
 use Hiker\Components\Fields\Textarea\Textarea;
 use Hiker\Nodes\Form;
@@ -27,9 +28,12 @@ class ProjectEditionForm extends Form
         return [
             Step::make($this->subject(), 'project_edition')
                 ->fields([
-                    Datepicker::make(__('forms.project_editions.edition_form.date'), 'date'),
+                    DateRangePicker::make(__('forms.project_editions.edition_form.date'), 'date')
+                        ->defaultStartDate(now())
+                        ->defaultEndDate(now()),
                     Textarea::make(__('forms.project_editions.edition_form.description'), 'description'),
                 ])
+                ->wide()
         ];
     }
 }

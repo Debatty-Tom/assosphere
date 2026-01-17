@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\ProjectEditions;
 
+use App\Support\HasProjectEdition;
 use Hiker\Components\Fields\Select\Item;
 use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ProjectEdition extends Resource
 {
+    use HasProjectEdition;
     /**
      * Get the resource singular display label
      */
@@ -76,7 +78,8 @@ class ProjectEdition extends Resource
             ->where('projects.organization_id', auth()->user()->currentOrganization->id)
             ->where(function ($q) use ($terms) {
                 $q->where('project_editions.description', 'LIKE', '%' . $terms . '%')
-                    ->orWhere('project_editions.date', 'LIKE', '%' . $terms . '%');
+                    ->orWhere('project_editions.start_date', 'LIKE', '%' . $terms . '%')
+                    ->orWhere('project_editions.end_date', 'LIKE', '%' . $terms . '%');
             });
     }
 
@@ -84,7 +87,7 @@ class ProjectEdition extends Resource
     {
         return Item::make()
             ->label(self::singularLabel())
-            ->secondary("{$this->project->name} - {$this->date->format('d-m-Y')}")
+            ->secondary($this->getProjectEditionName(\App\Models\ProjectEdition::find($this->id())))
             ->icon(static::icon())
             ->read($this);
     }

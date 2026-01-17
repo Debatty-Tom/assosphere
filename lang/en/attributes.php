@@ -25,6 +25,7 @@ return [
         'updated_at' => 'Updated at',
         'description' => 'Description',
         'date' => 'Date',
+        'date_content' => 'From :start to :end'
     ],
     'projects' => [
         'description' => 'Description',
