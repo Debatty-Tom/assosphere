@@ -147,7 +147,6 @@ class Dashboard extends DashboardConstructor
     }
 
 
-
     protected function side($userTasks, Organization $organization): array
     {
         return [
@@ -201,6 +200,14 @@ class Dashboard extends DashboardConstructor
     protected function getUserTasks($userTasks): array
     {
         $cards = [];
+
+        if (count($userTasks) === 0) {
+            return [
+                HStack::make([
+                    Text::make(__('views.dashboard.no_task')),
+                ])->justify('center'),
+            ];
+        }
 
         foreach ($userTasks as $userTask) {
             $cards[] = Card::make([

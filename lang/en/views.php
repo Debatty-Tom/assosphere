@@ -5,6 +5,7 @@ return [
         'welcome' => 'Welcome :name',
         'edition' => 'Next edition',
         'no_edition' => 'No next edition',
+        'no_task' => 'No pending tasks',
         'side' => [
             'title' => 'Organization’s data',
             'created_at' => 'Created',

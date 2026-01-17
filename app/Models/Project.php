@@ -24,12 +24,12 @@ class Project extends Model
 
     public function notes() : HasMany
     {
-        return $this->hasMany(Note::class)->withTrashed();
+        return $this->hasMany(Note::class);
     }
 
     public function assignments() : HasMany
     {
-        return $this->hasMany(Assignment::class)->withTrashed();
+        return $this->hasMany(Assignment::class);
     }
 
     public function organization(): BelongsTo

@@ -3,6 +3,7 @@
 namespace App\Hiker\Resources\Notes\Forms;
 
 use App\Support\HasOrganization;
+use App\Support\HasWysiwyg;
 use Hiker\Components\Editor\Step;
 use Hiker\Components\Fields\Select\Select;
 use Hiker\Components\Fields\Text\Text;
@@ -12,7 +13,7 @@ use Hiker\Tracks\Baggage;
 
 class NoteForm extends Form
 {
-    use HasOrganization;
+    use HasOrganization, HasWysiwyg;
     /**
      * Get the form's subject line
      */
@@ -30,7 +31,7 @@ class NoteForm extends Form
             Step::make($this->subject(), 'project_edition')
                 ->fields(array_merge([
                     Text::make(__('forms.notes.note_form.title'), 'title'),
-                    Textarea::make(__('forms.notes.note_form.note'), 'note'),
+                    $this->getFeaturedWysiwig(__('forms.notes.note_form.note'), 'note'),
                 ], $this->getSelects($bag)))
         ];
     }

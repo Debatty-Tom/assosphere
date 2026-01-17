@@ -59,5 +59,10 @@ return [
     'lot_status' => [
         'in_stock' => 'In stock',
         'to_buy' => 'To buy',
+    ],
+    'no_resource' => [
+        'task' => 'There is no pending task',
+        'note' => 'There is no note',
+        'alert' => 'There is no nothing here, please add a new one',
     ]
 ];

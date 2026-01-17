@@ -18,18 +18,26 @@ trait HasTask
     {
         $notesComponents = [];
 
-        $resource->assignments = $resource->assignments ?? [];
+        $assignments = $resource->assignments ?? [];
 
         if ($type === TaskType::Project) {
-            $assignments = $resource->assignments->where('project_id', $resource->id);
+            $assignments = $assignments->where('project_id', $resource->id);
         } else {
-            $assignments = $resource->assignments->where('project_edition_id', $resource->id);
+            $assignments = $assignments->where('project_edition_id', $resource->id);
         }
 
         $assignments = $assignments
             ->filter(fn ($a) => $a->task)
             ->groupBy('task_id')
             ->map(fn ($group) => $group->first());
+
+        if (count($assignments) === 0) {
+            return [
+                HStack::make([
+                    Text::make(__('utils.no_resource.task')),
+                ])->justify('center'),
+            ];
+        }
 
         $index = 0;
         $shouldDisplaySeeMore = false;

@@ -110,7 +110,9 @@ class StockDashboardTab extends InnerTab
     {
         return Card::make([
             Header::make()->title($title)->css(['margin-bottom' => '0']),
-            HStack::make($cards)->justify('start'),
+            count($cards) === 0
+                ? HStack::make([Text::make(__('utils.no_resource.alert')),])->justify('center')
+                : HStack::make($cards)->justify('start')
         ]);
     }
 

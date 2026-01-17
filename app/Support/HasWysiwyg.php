@@ -13,9 +13,9 @@ use Hiker\Components\Fields\Wysiwyg\Wysiwyg;
 
 trait HasWysiwyg
 {
-    protected function getFeaturedWysiwig(): Wysiwyg
+    protected function getFeaturedWysiwig(string $label = 'Description', string $attribute = 'description'): Wysiwyg
     {
-        return Wysiwyg::make('Description', 'description')
+        return Wysiwyg::make($label, $attribute)
             ->features([
                 Blockquote::make(),
                 Bold::make(),
