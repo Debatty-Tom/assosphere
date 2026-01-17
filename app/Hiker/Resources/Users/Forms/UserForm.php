@@ -35,10 +35,12 @@ class UserForm extends Form
                 ->description(__('forms.users.form.description'))
                 ->fields([
                     Text::make(__('forms.users.form.name.title'), 'name')
-                        ->placeholder(__('forms.users.form.name.placeholder')),
+                        ->placeholder(__('forms.users.form.name.placeholder'))
+                        ->rules(['required']),
                     Text::make(__('forms.users.form.email.title'), 'email')
                         ->icon('mail')
-                        ->placeholder(__('forms.users.form.email.placeholder')),
+                        ->placeholder(__('forms.users.form.email.placeholder'))
+                        ->rules(['required']),
                     $this->getRolesField($bag),
                 ]),
         ];

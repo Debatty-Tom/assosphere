@@ -34,12 +34,15 @@ class FileForm extends Form
             Step::make($this->subject(), 'step_one')
                 ->fields([
                     Text::make(__('forms.files.name.title'), 'name')
-                        ->help(__('forms.files.name.help')),
+                        ->help(__('forms.files.name.help'))
+                        ->rules(['required']),
                     $this->categoryField(),
                     File::make(__('forms.files.file'), 'src')
                         ->disk('local')
-                        ->path('temp/'),
-                    Textarea::make(__('forms.files.name.description'), 'description'),
+                        ->path('temp/')
+                        ->rules(['required']),
+                    Textarea::make(__('forms.files.name.description'), 'description')
+                        ->rules(['required']),
                 ])
         ];
     }
@@ -59,6 +62,7 @@ class FileForm extends Form
 
         return Select::make(__('forms.files.category.title'), 'category')
             ->placeholder(__('forms.files.category.select'))
-            ->options($categories);
+            ->options($categories)
+            ->rules(['required']);
     }
 }

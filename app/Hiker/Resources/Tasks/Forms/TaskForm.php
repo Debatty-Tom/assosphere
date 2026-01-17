@@ -31,9 +31,9 @@ class TaskForm extends Form
         return [
             Step::make($this->subject(), 'step_one')
                 ->fields(array_merge([
-                    Text::make(__('forms.tasks.task_form.title'), 'title'),
+                    Text::make(__('forms.tasks.task_form.title'), 'title')->rules(['required']),
                     $this->getFeaturedWysiwig(),
-                    DatePicker::make(__('forms.tasks.task_form.deadline'), 'date'),
+                    DatePicker::make(__('forms.tasks.task_form.deadline'), 'date')->rules(['required']),
                 ], $this->getSelects($bag))),
             Step::make(__('forms.tasks.task_form.step_two'), 'step_two')
                 ->fields($this->getUserFields())
@@ -49,10 +49,12 @@ class TaskForm extends Form
         return [
             Select::make(__('forms.tasks.task_form.project_select.title'), 'project_id')
                 ->emptyOption(__('forms.tasks.task_form.project_select.empty'))
-                ->options($this->getOrganizationProjects()),
+                ->options($this->getOrganizationProjects())
+                ->rules(['nullable']),
             Select::make(__('forms.tasks.task_form.edition_select.title'), 'project_edition_id')
                 ->emptyOption(__('forms.tasks.task_form.edition_select.empty'))
                 ->options($this->getOrganizationProjectEditions())
+                ->rules(['nullable']),
         ];
     }
 }

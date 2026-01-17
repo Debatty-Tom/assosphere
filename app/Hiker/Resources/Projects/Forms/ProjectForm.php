@@ -27,8 +27,8 @@ class ProjectForm extends Form
         return [
             Step::make($this->subject(), 'project')
                 ->fields([
-                    Text::make(__('forms.projects.project_form.name'), 'name'),
-                    Textarea::make(__('forms.projects.project_form.description'), 'description'),
+                    Text::make(__('forms.projects.project_form.name'), 'name')->rules(['required']),
+                    Textarea::make(__('forms.projects.project_form.description'), 'description')->rules(['required']),
                 ])
         ];
     }

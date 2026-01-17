@@ -26,8 +26,8 @@ class StockLocationForm extends Form
         return [
             Step::make($this->subject(), 'step_one')
                 ->fields([
-                    Text::make(__('forms.stock_locations.location_form.name'), 'name'),
-                    Textarea::make(__('forms.stock_locations.location_form.address'), 'address'),
+                    Text::make(__('forms.stock_locations.location_form.name'), 'name')->rules(['required']),
+                    Textarea::make(__('forms.stock_locations.location_form.address'), 'address')->rules(['nullable']),
                 ])
         ];
     }

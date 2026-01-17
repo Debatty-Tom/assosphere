@@ -68,7 +68,9 @@ class DeleteForm extends Form
             $checkboxes[] =
                 Checkbox::make(
                     $item['title'], $item['type'] . '-' . $item['id']
-                )->selected($allSelected);
+                )
+                    ->selected($allSelected)
+                    ->rules(['nullable']);
         }
 
         return $checkboxes;

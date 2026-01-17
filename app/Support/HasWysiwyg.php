@@ -25,6 +25,7 @@ trait HasWysiwyg
                 BulletList::make(),
                 OrderedList::make(),
             ])
-            ->saveAsMarkdown();
+            ->saveAsMarkdown()
+            ->rules(['required']);
     }
 }

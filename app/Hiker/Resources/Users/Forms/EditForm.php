@@ -36,10 +36,12 @@ class EditForm extends Form
             Step::make($this->subject(), 'user')
                 ->fields([
                     Text::make(__('forms.users.user_form.name.title'), 'name')
-                        ->placeholder(__('forms.users.user_form.name.placeholder')),
+                        ->placeholder(__('forms.users.user_form.name.placeholder'))
+                        ->rules(['required']),
                     Text::make(__('forms.users.user_form.email.title'), 'email')
                         ->icon('mail')
-                        ->placeholder(__('forms.users.user_form.email.placeholder')),
+                        ->placeholder(__('forms.users.user_form.email.placeholder'))
+                        ->rules(['required']),
                     Password::make(__('forms.users.user_form.password'), 'password')
                         ->rules([PasswordRule::sometimes(), 'Nullable']),
                     $this->getRolesField($bag),
