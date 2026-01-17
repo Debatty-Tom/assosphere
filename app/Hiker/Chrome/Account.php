@@ -2,13 +2,16 @@
 
 namespace App\Hiker\Chrome;
 
+use App\Hiker\Resources\Users\User;
 use App\Models\Role;
 use App\Support\HasOrganization;
+use Hiker\Components\Navigation\Help;
 use Hiker\Components\Navigation\Link;
 use Hiker\Components\Dropdown\Section;
 use Hiker\Components\Dropdown\Dropdown;
 use Hiker\Components\Account\AccountConstructor;
 use Hiker\Views\Component;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class Account extends AccountConstructor
@@ -38,11 +41,11 @@ class Account extends AccountConstructor
     {
         return Dropdown::make([
             Section::make()
-                ->title('My account')
+                ->title(__('navigation.account'))
                 ->components([
-                    Link::make('My account & profile'),
-                    Link::make('Settings'),
-                    Link::make('Help & Feedback'),
+                    Link::make(__('navigation.profile'), '')->read(app(User::class)->setModel($this->user())),
+                    Link::make(__('navigation.settings')),
+                    Help::make(__('navigation.support'))->icon('help'),
                 ]),
             Section::make()
                 ->components([
