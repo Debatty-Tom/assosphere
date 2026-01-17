@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\Tasks\Attributes;
 
+use App\Support\HasHumanDate;
 use App\Support\HasOrganization;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Date extends Attribute
 {
-    use HasOrganization;
+    use HasOrganization, HasHumanDate;
 
     public $key = 'date';
 
@@ -21,7 +22,7 @@ class Date extends Attribute
 
     public function component($resource): Component
     {
-        return Text::make($resource->date ?? null);
+        return Text::make($this->getDateHumanAttribute($resource));
     }
 
     public function orderQuery(Builder $query, string $direction): Builder
