@@ -28,6 +28,21 @@ class RegisterController extends Controller
             'email' => 'required|email|unique:users,email',
             'organization_name' => 'required|string|max:255',
             'organization_description' => 'nullable|string',
+        ],[
+            'firstname.required' => __('validation.custom.firstname.required'),
+            'firstname.string' => __('validation.custom.firstname.string'),
+
+            'lastname.required' => __('validation.custom.lastname.required'),
+            'lastname.string' => __('validation.custom.lastname.string'),
+
+            'email.required' => __('validation.custom.email.required'),
+            'email.email' => __('validation.custom.email.email'),
+            'email.unique' => __('validation.custom.email.unique'),
+
+            'organization_name.required' => __('validation.custom.organization_name.required'),
+            'organization_name.string' => __('validation.custom.organization_name.string'),
+
+            'organization_description.string' => __('validation.custom.organization_description.string'),
         ]);
 
         $organization = Organization::create([
@@ -97,6 +112,8 @@ class RegisterController extends Controller
             'role_id' => $role->id,
         ]);
 
-        return redirect()->route('login');
+        return redirect()
+            ->route('login')
+            ->with('success', "L’organisation a bien été créée et vous avez été ajouté comme administrateur.");
     }
 }

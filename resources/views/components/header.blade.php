@@ -1,13 +1,9 @@
-<header class="w-full lg:max-w-4xl text-sm mb-6 not-has-[nav]:hidden">
+<header class="w-full lg:max-w-5xl text-sm mb-6 not-has-[nav]:hidden">
     @if (Route::has('login'))
-        <nav class="flex items-center justify-between gap-4">
+        <nav class="flex flex-col sm:flex-row items-center justify-between gap-4">
             <a href="{{ route('dashboard') }}"
                class="flex items-center gap-2 font-semibold text-[#1b1b18] text-sm">
-                <img
-                    src="{{ asset('images/logo.svg') }}"
-                    alt="Assosphere"
-                    class="h-6 w-auto"
-                >
+                <x-logo/>
             </a>
 
             <div class="flex items-center gap-4">

@@ -182,6 +182,30 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'firstname' => [
+            'required' => 'Le prénom est obligatoire.',
+            'string'   => 'Le prénom doit être une chaine de caractère.',
+        ],
+
+        'lastname' => [
+            'required' => 'Le nom est obligatoire.',
+            'string'   => 'Le nom doit être une chaine de caractère.',
+        ],
+
+        'email' => [
+            'required' => 'L’email est obligatoire.',
+            'email'    => 'Ceci n’est pas une adresse email valide.',
+            'unique'   => 'Cette adresse mail est déjà utilisée, connectez vous pour accéder à vos organisations ou pour en créer une nouvelle.',
+        ],
+
+        'organization_name' => [
+            'required' => 'Le nom de votre organisation est obligatoire.',
+            'string'   => 'Le nom de votre organisation doit être une chaine de caractère.',
+        ],
+
+        'organization_description' => [
+            'string' => 'La description de votre organisation doit être une chaine de caractère.',
+        ],
     ],
 
     /*
