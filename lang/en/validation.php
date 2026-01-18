@@ -182,6 +182,30 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'firstname' => [
+            'required' => 'First name is required.',
+            'string'   => 'First name must be a string.',
+        ],
+
+        'lastname' => [
+            'required' => 'Last name is required.',
+            'string'   => 'Last name must be a string.',
+        ],
+
+        'email' => [
+            'required' => 'Email is required.',
+            'email'    => 'Email is invalid.',
+            'unique'   => 'This email address is already in use.',
+        ],
+
+        'organization_name' => [
+            'required' => 'Organization name is required.',
+            'string'   => 'Organization name must be a string.',
+        ],
+
+        'organization_description' => [
+            'string' => 'Organization description must be a string.',
+        ],
     ],
 
     /*
