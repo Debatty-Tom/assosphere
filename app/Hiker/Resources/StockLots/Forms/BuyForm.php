@@ -29,7 +29,7 @@ class BuyForm extends Form
             Step::make($this->subject(), 'step_one')
                 ->fields([
                     $this->getExpirationField($bag),
-                    $this->getLoctionField(),
+                    $this->getLocationField($bag),
                     $this->getPriceField(),
                 ])
         ];

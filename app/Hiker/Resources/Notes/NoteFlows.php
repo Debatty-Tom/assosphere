@@ -33,6 +33,7 @@ class NoteFlows extends FlowsRepository
     {
         return roadmap()
             ->setTransitory()
+            ->run(Nodes\PrepareNote::class)
             ->show(Forms\NoteForm::class)
             ->chain('update');
 

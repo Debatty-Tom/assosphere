@@ -35,7 +35,8 @@ class MoveFilesForm extends Form
                         ->description(__('forms.file_categories.move_files.warning')),
                     Select::make(__('forms.file_categories.move_files.categories.title'), 'category')
                         ->placeholder(__('forms.file_categories.move_files.categories.placeholder'))
-                        ->options($this->getCategories($bag)),
+                        ->options($this->getCategories($bag))
+                        ->rules(['required']),
                 ])
                 ->save(__('utils.buttons.delete'), 'danger', 'trash'),
         ];

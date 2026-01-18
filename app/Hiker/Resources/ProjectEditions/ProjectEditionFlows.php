@@ -58,6 +58,6 @@ class ProjectEditionFlows extends FlowsRepository
     {
         return roadmap()
             ->run(Nodes\Delete::class)
-            ->chain('index');
+            ->chain('read');
     }
 }

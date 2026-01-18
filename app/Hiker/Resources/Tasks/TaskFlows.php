@@ -33,6 +33,7 @@ class TaskFlows extends FlowsRepository
     {
         return roadmap()
             ->setTransitory()
+            ->run(Nodes\PrepareTask::class)
             ->show(Forms\TaskForm::class)
             ->chain('update');
     }

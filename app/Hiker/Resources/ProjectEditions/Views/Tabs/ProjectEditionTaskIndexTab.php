@@ -37,7 +37,7 @@ class ProjectEditionTaskIndexTab extends InnerTab
                         });
                 })
                 ->cta(Task::class::hasRoadmap('draft'))
-                ->addUrl($this->getDraftUrlFromResource(new Task))
+                ->addUrl($this->getDraftUrlFromResource(new Task, ['project_edition_id' => $resource->id]))
         ];
     }
 }

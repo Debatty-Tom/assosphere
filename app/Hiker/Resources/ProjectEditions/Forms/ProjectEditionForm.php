@@ -30,8 +30,10 @@ class ProjectEditionForm extends Form
                 ->fields([
                     DateRangePicker::make(__('forms.project_editions.edition_form.date'), 'date')
                         ->defaultStartDate(now())
-                        ->defaultEndDate(now()),
-                    Textarea::make(__('forms.project_editions.edition_form.description'), 'description'),
+                        ->defaultEndDate(now())
+                        ->rules(['required']),
+                    Textarea::make(__('forms.project_editions.edition_form.description'), 'description')
+                        ->rules(['required']),
                 ])
                 ->wide()
         ];

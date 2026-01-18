@@ -136,7 +136,8 @@ class DeleteForm extends Form
     {
         return Select::make(__('forms.stock_locations.delete_form.global_select.title'), 'all')
             ->placeholder(__('forms.stock_locations.delete_form.global_select.placeholder'))
-            ->options($this->locationOptions($locations));
+            ->options($this->locationOptions($locations))
+            ->rules(['required']);
     }
 
     protected function lotSelect(StockLot $lot, $locations): Select
@@ -146,7 +147,8 @@ class DeleteForm extends Form
             "lot-{$lot->id}"
         )
             ->placeholder(__('forms.stock_locations.delete_form.lot_select'))
-            ->options($this->locationOptions($locations));
+            ->options($this->locationOptions($locations))
+            ->rules(['required']);
     }
 
     protected function locationOptions($locations): array

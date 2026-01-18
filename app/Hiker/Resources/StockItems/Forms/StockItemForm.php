@@ -28,7 +28,7 @@ class StockItemForm extends Form
         return [
             Step::make($this->subject(), 'step_one')
                 ->fields([
-                    Text::make(__('forms.stock_items.item_form.name'), 'name'),
+                    Text::make(__('forms.stock_items.item_form.name'), 'name')->rules(['required']),
                     $this->getCategoryField($bag),
                 ])
         ];
@@ -47,6 +47,7 @@ class StockItemForm extends Form
 
         return Select::make(__('forms.stock_items.item_form.category.title'), 'category')
             ->placeholder(__('forms.stock_items.item_form.category.placeholder'))
-            ->options($this->getCategories());
+            ->options($this->getCategories())
+            ->rules(['required']);
     }
 }

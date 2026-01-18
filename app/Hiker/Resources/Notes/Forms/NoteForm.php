@@ -30,7 +30,7 @@ class NoteForm extends Form
         return [
             Step::make($this->subject(), 'project_edition')
                 ->fields(array_merge([
-                    Text::make(__('forms.notes.note_form.title'), 'title'),
+                    Text::make(__('forms.notes.note_form.title'), 'title')->rules(['required']),
                     $this->getFeaturedWysiwig(__('forms.notes.note_form.note'), 'note'),
                 ], $this->getSelects($bag)))
         ];
@@ -38,17 +38,19 @@ class NoteForm extends Form
 
     protected function getSelects(Baggage $bag): array
     {
-        if ($bag->project_edition_id || $bag->project_id) {
+        if (!$bag->id && ($bag->project_edition_id || $bag->project_id)) {
             return [];
         }
 
         return [
             Select::make(__('forms.notes.note_form.project_select.title'), 'project_id')
                 ->emptyOption(__('forms.notes.note_form.project_select.empty'))
-                ->options($this->getOrganizationProjects()),
-            Select::make(__('forms.notes.note_form.project_edition_select.title'), 'project_edition_idw')
+                ->options($this->getOrganizationProjects())
+                ->rules(['nullable']),
+            Select::make(__('forms.notes.note_form.project_edition_select.title'), 'project_edition_id')
                 ->emptyOption(__('forms.notes.note_form.project_edition_select.empty'))
                 ->options($this->getOrganizationProjectEditions())
+                ->rules(['nullable']),
         ];
     }
 }

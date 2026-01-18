@@ -18,6 +18,11 @@ class StockLotFlows extends FlowsRepository
                     ->show(Forms\ProjectEditionLotForm::class)
                     ->chain('editionCreate');
 
+                $outcome->is(LotFormType::Other->value)
+                    ->show(Forms\LotItemForm::class)
+                    ->show(Forms\StockLotForm::class)
+                    ->chain('create');
+
                 $outcome->is(LotFormType::StockLot->value)
                     ->show(Forms\StockLotForm::class)
                     ->chain('create');
@@ -42,6 +47,7 @@ class StockLotFlows extends FlowsRepository
     {
         return roadmap()
             ->setTransitory()
+            ->run(Nodes\PrepareLot::class)
             ->show(Forms\StockLotForm::class)
             ->chain('update');
     }

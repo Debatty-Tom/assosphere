@@ -20,7 +20,8 @@ trait HasItem
 
         return Select::make(__('utils.items_select.title'), 'item_id')
             ->placeholder(__('utils.items_select.placeholder'))
-            ->options($this->getItems());
+            ->options($this->getItems())
+            ->rules(['required']);
     }
 
     protected function getItems(): array
@@ -45,24 +46,31 @@ trait HasItem
         return $locations;
     }
 
-    protected function getLoctionField()
+    protected function getLocationField(Baggage $bag)
     {
+        if ($bag->location_id) {
+            return '';
+        }
+
         return Select::make(__('utils.items_select.locations.title'), 'location_id')
             ->placeholder(__('utils.items_select.locations.placeholder'))
-            ->options($this->getLocations());
+            ->options($this->getLocations())
+            ->rules(['required']);
     }
 
     protected function getExpirationField(Baggage $bag)
     {
-        if ($bag->item_id) {
-            $item = StockItem::find($bag->item_id);
+        $itemID = $bag->item_id ?? $bag->stock_item_id;
 
-            if (!$item->stockCategory->expiration_date) {
+        if ($itemID) {
+            $item = StockItem::find($itemID);
+
+            if (! $item?->stockCategory?->expiration_date) {
                 return '';
             }
         }
 
-        return Datepicker::make(__('utils.items_select.expiration'), 'expiration_date');
+        return Datepicker::make(__('utils.items_select.expiration'), 'expiration_date')->rules(['required']);
     }
 
     protected function getPriceField()
@@ -72,6 +80,7 @@ trait HasItem
             ->icon('euro')
             ->min(0)
             ->precision(2)
-            ->step(0.5);
+            ->step(0.5)
+            ->rules(['nullable']);
     }
 }

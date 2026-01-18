@@ -28,7 +28,7 @@ class FileCategoryForm extends Form
         return [
             Step::make($this->subject(), 'step_one')
                 ->fields([
-                    Text::make(__('forms.file_categories.label'), 'name'),
+                    Text::make(__('forms.file_categories.label'), 'name')->rules(['required']),
                     Select::make(__('forms.file_categories.color.title'), 'color')
                         ->placeholder(__('forms.file_categories.color.select'))
                         ->options(
@@ -37,7 +37,8 @@ class FileCategoryForm extends Form
                                     $color->value => $color->getTranslatedColor(),
                                 ])
                                 ->toArray()
-                        ),
+                        )
+                        ->rules(['required']),
                 ])
         ];
     }

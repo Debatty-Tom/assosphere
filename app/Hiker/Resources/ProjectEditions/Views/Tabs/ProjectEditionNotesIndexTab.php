@@ -35,7 +35,7 @@ class ProjectEditionNotesIndexTab extends InnerTab
                         ->where('project_edition_id', $resource->id);
                 })
                 ->cta(Note::class::hasRoadmap('draft'))
-                ->addUrl($this->getDraftUrlFromResource(new Note))
+                ->addUrl($this->getDraftUrlFromResource(new Note, ['project_edition_id' => $resource->id]))
         ];
     }
 }

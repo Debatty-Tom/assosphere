@@ -19,7 +19,7 @@ class Project extends Model
 
     public function projectEditions() : HasMany
     {
-        return $this->hasMany(ProjectEdition::class)->withTrashed();
+        return $this->hasMany(ProjectEdition::class);
     }
 
     public function notes() : HasMany

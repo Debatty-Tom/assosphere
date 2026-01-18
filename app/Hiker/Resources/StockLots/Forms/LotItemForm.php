@@ -14,6 +14,7 @@ use Hiker\Tracks\Baggage;
 class LotItemForm extends Form
 {
     use HasItem;
+
     /**
      * Get the form's subject line
      */
@@ -35,13 +36,15 @@ class LotItemForm extends Form
                         ? $this->getProjectEditionFields()
                         : null,
                 ])
+                ->save()
         ];
     }
 
     protected function getProjectEditionFields(): Number
     {
         return Number::make(__('forms.stock_lots.item_form.quantity'), 'quantity')
-                ->min(1)
-                ->step(1);
+            ->min(1)
+            ->step(1)
+            ->rules(['required']);
     }
 }

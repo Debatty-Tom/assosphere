@@ -3,12 +3,14 @@
 namespace App\Hiker\Resources\Projects\Views\Tabs;
 
 use App\Hiker\Resources\Tasks\Task;
+use App\Support\HasResourceTable;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Tableview\ResourceTable;
 use Hiker\Tracks\Trips\Trip;
 
 class ProjectTaskIndexTab extends InnerTab
 {
+    use HasResourceTable;
     /**
      * Create a new InnerTab instance.
      *
@@ -35,7 +37,7 @@ class ProjectTaskIndexTab extends InnerTab
                         });
                 })
                 ->cta(Task::class::hasRoadmap('draft'))
-                ->addUrl(Task::class)
+                ->addUrl($this->getDraftUrlFromResource(new Task, ['project_id' => $resource->id]))
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\StockLots\Attributes;
 
+use Hiker\Components\Badge\Badge;
 use Hiker\Components\Text\Text;
 use Hiker\Structures\Archive\Attribute;
 use Hiker\Views\Component;
@@ -18,7 +19,9 @@ class ItemName extends Attribute
 
     public function component($resource): Component
     {
-        return Text::make($resource->stockItem->name ?? null);
+        return Badge::make()
+            ->label($resource->stockItem->name ?? null)
+            ->modifiers([$resource->stockItem->stockCategory->color->value, 'pill']);
     }
 
     public function orderQuery(Builder $query, string $direction): Builder

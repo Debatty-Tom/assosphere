@@ -74,6 +74,7 @@ class ProjectEditionLotForm extends Form
                     ->description(__('forms.stock_lots.edition_form.missing.warning.description', ['missingCount' => $missingCount, 'name' => $item->name])),
 
                 $this->getUserFields(
+                    $bag,
                     isArray: false,
                     label: __('forms.stock_lots.edition_form.missing.users'),
                 ),
