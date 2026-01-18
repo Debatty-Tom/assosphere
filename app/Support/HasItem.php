@@ -46,8 +46,12 @@ trait HasItem
         return $locations;
     }
 
-    protected function getLocationField()
+    protected function getLocationField(Baggage $bag)
     {
+        if ($bag->location_id) {
+            return '';
+        }
+
         return Select::make(__('utils.items_select.locations.title'), 'location_id')
             ->placeholder(__('utils.items_select.locations.placeholder'))
             ->options($this->getLocations())
@@ -56,10 +60,12 @@ trait HasItem
 
     protected function getExpirationField(Baggage $bag)
     {
-        if ($bag->item_id) {
-            $item = StockItem::find($bag->item_id);
+        $itemID = $bag->item_id ?? $bag->stock_item_id;
 
-            if (!$item->stockCategory->expiration_date) {
+        if ($itemID) {
+            $item = StockItem::find($itemID);
+
+            if (! $item?->stockCategory?->expiration_date) {
                 return '';
             }
         }

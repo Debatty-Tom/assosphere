@@ -26,6 +26,7 @@ class StockCategoryFlows extends FlowsRepository
     {
         return roadmap()
             ->setTransitory()
+            ->run(Nodes\PrepareCategory::class)
             ->show(Forms\StockCategoryForm::class)
             ->chain('update');
     }

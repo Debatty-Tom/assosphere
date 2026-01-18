@@ -33,7 +33,7 @@ class StockLotForm extends Form
             Step::make($this->subject(), 'step_one')
                 ->fields([
                     $this->getExpirationField($bag),
-                    $this->getLocationField(),
+                    $this->getLocationField($bag),
                     $this->getPriceField(),
                     Number::make(__('forms.stock_lots.lot_form.quantity'), 'quantity')
                         ->min(1)

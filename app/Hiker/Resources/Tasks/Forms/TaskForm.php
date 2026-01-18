@@ -36,13 +36,13 @@ class TaskForm extends Form
                     DatePicker::make(__('forms.tasks.task_form.deadline'), 'date')->rules(['required']),
                 ], $this->getSelects($bag))),
             Step::make(__('forms.tasks.task_form.step_two'), 'step_two')
-                ->fields($this->getUserFields())
+                ->fields($this->getUserFields($bag))
         ];
     }
 
     protected function getSelects(Baggage $bag): array
     {
-        if ($bag->project_edition_id || $bag->project_id) {
+        if (! $bag->id && ($bag->project_edition_id || $bag->project_id)) {
             return [];
         }
 

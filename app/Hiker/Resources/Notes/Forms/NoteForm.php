@@ -38,7 +38,7 @@ class NoteForm extends Form
 
     protected function getSelects(Baggage $bag): array
     {
-        if ($bag->project_edition_id || $bag->project_id) {
+        if (!$bag->id && ($bag->project_edition_id || $bag->project_id)) {
             return [];
         }
 
@@ -47,7 +47,7 @@ class NoteForm extends Form
                 ->emptyOption(__('forms.notes.note_form.project_select.empty'))
                 ->options($this->getOrganizationProjects())
                 ->rules(['nullable']),
-            Select::make(__('forms.notes.note_form.project_edition_select.title'), 'project_edition_idw')
+            Select::make(__('forms.notes.note_form.project_edition_select.title'), 'project_edition_id')
                 ->emptyOption(__('forms.notes.note_form.project_edition_select.empty'))
                 ->options($this->getOrganizationProjectEditions())
                 ->rules(['nullable']),

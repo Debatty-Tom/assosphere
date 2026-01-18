@@ -7,6 +7,7 @@ use App\Hiker\Resources\StockLots\Attributes\ItemName;
 use App\Hiker\Resources\StockLots\StockLot;
 use App\Support\HasActions;
 use App\Support\HasResourceTable;
+use App\Support\LotFormType;
 use Hiker\Components\Btn\Btn;
 use Hiker\Components\Header\Header;
 use Hiker\Components\HStack\HStack;
@@ -54,7 +55,7 @@ class SingleView extends ResourceTemplate
     {
         return [
             Section::make(__('views.stock_locations.lots'))
-                ->button(Btn::make()->label('Add lot')->draft(new StockLot)->data(['item_id' => $trip->resource()->id()]))
+                ->button(Btn::make()->label('Add lot')->draft(new StockLot)->data(['location_id' => $trip->resource()->id(), 'form_type' => LotFormType::Other->value,]))
                 ->components([
                     ResourceTable::make(new StockLot, $trip->resource(), 'stockLots')
                         ->setComponentId('index')
@@ -62,7 +63,7 @@ class SingleView extends ResourceTemplate
                         ->cta($trip->resource()::hasRoadmap('draft'))
                         ->attribute(ItemName::instanciate())
                         ->attribute(Availability::instanciate())
-                        ->addUrl($this->getDraftUrlFromResource(new StockLot, ['item_id' => $trip->resource()->id()]))
+                        ->addUrl($this->getDraftUrlFromResource(new StockLot, ['location_id' => $trip->resource()->id(), 'form_type' => LotFormType::Other->value,]))
                         ->onAction('deleted_filter', [$this, 'setQuery'])
                         ->query('deleted_filter', [$this, 'deleted_filter'])
                         ->setQuery([
