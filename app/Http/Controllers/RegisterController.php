@@ -79,7 +79,9 @@ class RegisterController extends Controller
 
         Mail::to($user->email)->send($mail);
 
-        return redirect()->route('dashboard');
+        return redirect()
+            ->route('dashboard')
+            ->with('success', __('utils.organization.success'));
     }
 
     public function new(Request $request)
@@ -113,7 +115,6 @@ class RegisterController extends Controller
         ]);
 
         return redirect()
-            ->route('login')
-            ->with('success', "L’organisation a bien été créée et vous avez été ajouté comme administrateur.");
+            ->route('login');
     }
 }

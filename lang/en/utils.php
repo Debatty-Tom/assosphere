@@ -32,7 +32,7 @@ return [
         ],
         'project_edition' => [
             'title' => 'Missing items',
-            'description' =>  'There is still :quantity :name to buy',
+            'description' => 'There is still :quantity :name to buy',
         ]
     ],
     'items_select' => [
@@ -45,11 +45,11 @@ return [
         'expiration' => 'Expiration date',
     ],
     'user_select' => [
-      'role' => [
-          'title' => 'Role',
-          'save' => 'Select a role for this user',
-          'update' => 'Select a role if you want to edit',
-      ]
+        'role' => [
+            'title' => 'Role',
+            'save' => 'Select a role for this user',
+            'update' => 'Select a role if you want to edit',
+        ]
     ],
     'availability' => [
         'available' => 'Available',
@@ -68,5 +68,8 @@ return [
     'lot_task' => [
         'title' => 'Get :count :name',
         'description' => 'You need to get :count :name for the project edition: :project_edition',
+    ],
+    'organization' => [
+        'success' => 'Organization created successfully, you have been add as administrator. Please check your mails to login to your new organization.'
     ]
 ];

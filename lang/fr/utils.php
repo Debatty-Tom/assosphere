@@ -68,5 +68,8 @@ return [
     'lot_task' => [
         'title' => 'Acheter :count :name',
         'description' => 'Vous devez aller acheter :count :name Pour l’édition: :project_edition',
+    ],
+    'organization' => [
+        'success' => 'L’organisation a bien été créée et vous avez été ajouté comme administrateur. Vous avez reçu un mail pour vous connecter a votre nouvelle organisation.'
     ]
 ];
