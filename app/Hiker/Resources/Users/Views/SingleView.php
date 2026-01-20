@@ -45,6 +45,7 @@ class SingleView extends ResourceTemplate
             Layout::make()
                 ->area('header', function (Area $area) {
                     $area->columns(1, 12)->row(1);
+                    $area->tablet()->columns(1, 12)->row(1);
                 })
                 ->area('main', function (Area $area) {
                     $area->columns(1, 12)->row(2);

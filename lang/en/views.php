@@ -104,6 +104,7 @@ return [
             'label' => 'Dashboard',
             'alerts' => 'Alerts and Notifications',
             'locations' => 'Stock locations',
+            'data' => 'Some datas',
             'cards' => [
                 'items' => 'Total items',
                 'categories' => 'Categories',

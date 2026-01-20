@@ -16,6 +16,7 @@ use Hiker\Components\Header\Header;
 use Hiker\Components\HStack\HStack;
 use Hiker\Components\InnerTabs\InnerTab;
 use Hiker\Components\Layouts\Layout;
+use Hiker\Components\Section\Section;
 use Hiker\Components\Text\Text;
 use Hiker\Components\VStack\VStack;
 use Hiker\Tracks\Trips\Trip;
@@ -52,7 +53,7 @@ class StockDashboardTab extends InnerTab
         ];
     }
 
-    protected function getAlertCardSection(): Card
+    protected function getAlertCardSection(): Section
     {
         return $this->cardSection(__('views.stock.main.alerts'), $this->getAlertCards());
     }
@@ -70,7 +71,7 @@ class StockDashboardTab extends InnerTab
         return $cards;
     }
 
-    protected function getStockLocationsCardSection(): Card
+    protected function getStockLocationsCardSection(): Section
     {
         return $this->cardSection(__('views.stock.main.locations'), $this->getLocationCards());
     }
@@ -103,22 +104,32 @@ class StockDashboardTab extends InnerTab
                 ]),
                 Text::make($stockLocation->address ?? null)
             ])->css(['gap' => '20px']),
-        ])->css(['width' => '100%', 'max-width' => '33%']);
+        ])->css(['width' => '100%', 'max-width' => 'clamp(250px, 33%, 600px)']);
     }
 
-    protected function cardSection(string $title, array $cards): Card
+    protected function cardSection(string $title, array $cards): Section
     {
-        return Card::make([
-            Header::make()->title($title)->css(['margin-bottom' => '0']),
-            count($cards) === 0
-                ? HStack::make([Text::make(__('utils.no_resource.alert')),])->justify('center')
-                : HStack::make($cards)->justify('start')
-        ]);
+        $component = count($cards) === 0
+            ? HStack::make([Text::make(__('utils.no_resource.alert')),])->justify('center')
+            : HStack::make($cards)->justify('center')->css(['flex-wrap' => 'wrap', 'gap' => '10px']);
+
+        return Section::make($title)
+            ->components([$component]);
     }
 
-    protected function getSummaryCardsSection(): HStack
+    protected function getSummaryCardsSection(): Section
     {
-        return HStack::make($this->getSummaryCards())->justify('start');
+        return $this->cardSection(
+            __('views.stock.main.data'),
+            $this->getCards()
+        );
+    }
+
+    protected function getCards(): array
+    {
+        return [
+            HStack::make($this->getSummaryCards())->justify('center')->css(['width' => '100%', 'flex-wrap' => 'wrap', 'gap' => '10px'])
+        ];
     }
 
     protected function getCardsInfos(): array
@@ -178,6 +189,6 @@ class StockDashboardTab extends InnerTab
                     Text::make($card['description'])->color('#B5B5B5')->modifier('small'),
                 ])->css(['align-items' => 'center'])
             ])->justify('center')->align('center')
-        ])->css(['width' => '100%']);
+        ])->css(['width' => '100%', 'max-width' => 'clamp(250px, 33%, 300px)', 'margin-left' => '0']);
     }
 }
