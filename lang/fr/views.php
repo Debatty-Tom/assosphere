@@ -104,6 +104,7 @@ return [
             'label' => 'Tableau de bord',
             'alerts' => 'Alertes et notifications',
             'locations' => 'Emplacements de stock',
+            'data' => 'Quelques informations',
             'cards' => [
                 'items' => 'Articles totaux',
                 'categories' => 'Catégories',

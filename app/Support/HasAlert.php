@@ -25,7 +25,7 @@ trait HasAlert
                     Text::make($data['description']),
                 ]),
             ])->justify('start'),
-        ])->css(['background-color' => $data['bg-color'], 'color' => $data['color'], 'width' => '100%', 'max-width' => $small ? '100%' : '33%']);
+        ])->css(['background-color' => $data['bg-color'], 'color' => $data['color'], 'width' => '100%', 'max-width' => $small ? '100%' : 'clamp(250px, 33%, 600px)']);
     }
 
     protected function getAlertCardData(StockAlert $alert): array
