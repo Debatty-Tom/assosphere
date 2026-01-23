@@ -13,6 +13,14 @@ class TaskFlows extends FlowsRepository
             ->setTransitory()
             ->show(Views\IndexView::class);
     }
+
+    public function userIndex(): Roadmap
+    {
+        return roadmap()
+            ->setTransitory()
+            ->show(Views\UserIndexView::class);
+    }
+
     public function draft(): Roadmap
     {
         return roadmap()

@@ -41,6 +41,12 @@ class Navigation extends NavigationConstructor
                         ])
                 ]),
             Group::make()
+                ->title(__('navigation.user'))
+                ->links([
+                    Link::resource(Note::class, 'userIndex')->label(__('navigation.user_notes')),
+                    Link::resource(Task::class, 'userIndex')->label(__('navigation.user_tasks'))
+                ]),
+            Group::make()
                 ->title(__('navigation.pages'))
                 ->links([
                     Link::resource(Note::class),
