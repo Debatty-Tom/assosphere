@@ -55,11 +55,4 @@ class OrganizationFlows extends FlowsRepository
             //
             ->chain('index');
     }
-
-    public function switch(): Roadmap
-    {
-        return roadmap()
-            ->setTransitory()
-            ->run(Nodes\Run::class);
-    }
 }

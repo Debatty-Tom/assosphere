@@ -14,6 +14,20 @@ trait HasOrganization
         return Auth::user()->organizations;
     }
 
+    public function setCurrentOrganization($value)
+    {
+        $user = auth()->user();
+
+        abort_unless(
+            $user->organizations()->whereKey($value)->exists(),
+            403
+        );
+
+        $user->update([
+            'current_organization_id' => $value,
+        ]);
+    }
+
     public function getCurrentOrganization(): Organization
     {
         return Auth::user()->currentOrganization;

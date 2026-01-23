@@ -84,8 +84,8 @@ class Navigation extends NavigationConstructor
                 $organization->name,
             )
                 ->activity('dashboard')
-                ->flow(new Organization, 'switch')
-                ->data(['organization' => $organization]);
+                ->profile('organizations')
+                ->data(['profile' => $organization->id]);
         };
 
         return $links;
