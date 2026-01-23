@@ -30,7 +30,6 @@ class Navigation extends NavigationConstructor
         return [
             $this->dashboard(),
             $this->search(),
-            $this->organizationPicker(),
             Group::make()
                 ->title(__('navigation.admin'))
                 ->links([
@@ -63,31 +62,5 @@ class Navigation extends NavigationConstructor
         return [
             //
         ];
-    }
-
-    protected function organizationPicker()
-    {
-        return Group::make()
-            ->links([
-                Link::make('Organizations')
-                    ->icon('menu')
-                    ->dropdown($this->getOrganizationsLinks())
-            ]);
-    }
-
-    protected function getOrganizationsLinks(): array
-    {
-        $links = [];
-
-        foreach ($this->getUserOrganizations() as $organization) {
-            $links[] = Link::make(
-                $organization->name,
-            )
-                ->activity('dashboard')
-                ->profile('organizations')
-                ->data(['profile' => $organization->id]);
-        };
-
-        return $links;
     }
 }
