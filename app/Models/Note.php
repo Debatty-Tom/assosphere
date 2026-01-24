@@ -2,15 +2,16 @@
 
 namespace App\Models;
 
+use App\BelongsToOrganization;
 use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Note extends Model
+class Note extends Model implements BelongsToOrganization
 {
-    use HasFactory, HasResource, SoftDeletes;
+    use HasResource, SoftDeletes;
     protected $fillable = [
         'title',
         'note',
@@ -35,5 +36,10 @@ class Note extends Model
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);
+    }
+
+    public function getOrganizationId(): int
+    {
+        return $this->organization_id;
     }
 }

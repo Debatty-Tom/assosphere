@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\BelongsToOrganization;
 use App\Support\HasOrganization;
 use Hiker\Models\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements BelongsToOrganization
 {
     use Notifiable, HasOrganization;
 
@@ -79,5 +80,10 @@ class User extends Authenticatable
     public function defaultOrganization(): BelongsTo
     {
         return $this->belongsTo(Organization::class, 'default_organization_id');
+    }
+
+    public function getOrganizationId(): int
+    {
+        return $this->currentOrganization->id;
     }
 }

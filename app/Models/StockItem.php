@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
+use App\BelongsToOrganization;
 use Hiker\Tracks\Concerns\HasResource;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class StockItem extends Model
+class StockItem extends Model implements BelongsToOrganization
 {
     use HasResource, SoftDeletes;
     protected $fillable = [
@@ -39,5 +39,10 @@ class StockItem extends Model
     public function stockAlerts() : HasMany
     {
         return $this->hasMany(StockAlert::class);
+    }
+
+    public function getOrganizationId(): int
+    {
+        return $this->organization_id;
     }
 }

@@ -75,5 +75,7 @@ trait HasOrganization
         foreach ($this->getCurrentOrganization()->stockCategories as $category) {
             $categories[$category->id] = $category->name;
         }
+
+        return $categories;
     }
 }
