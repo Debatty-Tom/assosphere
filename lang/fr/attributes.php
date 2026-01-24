@@ -53,12 +53,12 @@ return [
     ],
     'stock_lots' => [
         'alerts' => 'Alertes',
-        'availability' => 'Disponibilité de l’article',
-        'expiration_date' => 'Date d’expiration',
-        'item_name' => 'Nom de l’article',
+        'availability' => 'Disponibilité',
+        'expiration_date' => 'Expiration',
+        'item_name' => 'Nom',
         'location' => 'Emplacement',
         'quantity' => 'Quantité',
-        'status' => 'Statut de l’article',
+        'status' => 'Statut',
         'price' => 'Prix unitaire',
     ],
     'tasks' => [
