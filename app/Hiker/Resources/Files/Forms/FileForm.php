@@ -41,7 +41,7 @@ class FileForm extends Form
                         ->disk('local')
                         ->path('temp/')
                         ->rules(['required']),
-                    Textarea::make(__('forms.files.name.description'), 'description')
+                    Textarea::make(__('forms.files.description'), 'description')
                         ->rules(['required']),
                 ])
         ];

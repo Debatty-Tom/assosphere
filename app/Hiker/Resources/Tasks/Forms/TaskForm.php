@@ -35,7 +35,7 @@ class TaskForm extends Form
                     $this->getFeaturedWysiwig(),
                     DatePicker::make(__('forms.tasks.task_form.deadline'), 'date')->rules(['required']),
                 ], $this->getSelects($bag))),
-            Step::make(__('forms.tasks.task_form.step_two'), 'step_two')
+            Step::make(__('forms.tasks.task_form.step_two.title'), 'step_two')
                 ->fields($this->getUserFields($bag))
         ];
     }

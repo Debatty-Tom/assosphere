@@ -55,7 +55,7 @@ class SingleView extends ResourceTemplate
     {
         return [
             Section::make(__('views.stock_locations.lots'))
-                ->button(Btn::make()->label('Add lot')->draft(new StockLot)->data(['location_id' => $trip->resource()->id(), 'form_type' => LotFormType::Other->value,]))
+                ->button(Btn::make()->label(__('utils.buttons.new'))->draft(new StockLot)->data(['location_id' => $trip->resource()->id(), 'form_type' => LotFormType::Other->value,]))
                 ->components([
                     ResourceTable::make(new StockLot, $trip->resource(), 'stockLots')
                         ->setComponentId('index')
