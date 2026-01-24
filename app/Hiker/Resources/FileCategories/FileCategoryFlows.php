@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\FileCategories;
 
+use App\Hiker\Resources\FileCategories\Nodes\ChainOnFiles;
 use App\Hiker\Resources\Files\File;
 use Hiker\Tracks\FlowsRepository;
 use Hiker\Tracks\Roadmap;
@@ -19,7 +20,8 @@ class FileCategoryFlows extends FlowsRepository
     public function create(): Roadmap
     {
         return roadmap()
-            ->save(Nodes\Save::class);
+            ->save(Nodes\Save::class)
+            ->chain('index', ChainOnFiles::class);
     }
 
     public function edit(): Roadmap
@@ -34,7 +36,8 @@ class FileCategoryFlows extends FlowsRepository
     public function update(): Roadmap
     {
         return roadmap()
-            ->save(Nodes\Update::class);
+            ->save(Nodes\Update::class)
+            ->chain('index', ChainOnFiles::class);
     }
 
     public function read(): Roadmap
@@ -54,7 +57,8 @@ class FileCategoryFlows extends FlowsRepository
                 $outcome->is(false)
                     ->show(Forms\DeleteForm::class)
                     ->chain('delete');
-            });
+            })
+            ->chain('index', ChainOnFiles::class);
     }
 
     public function move(): Roadmap

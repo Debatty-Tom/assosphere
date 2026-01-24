@@ -194,7 +194,10 @@ return [
             'step' => 'Task',
             'title' => 'Title',
             'deadline' => 'Deadline',
-            'step_two' => 'Users',
+            'step_two' => [
+                'title' => 'Users',
+                'label' => 'Select the users you want to assign the task to:',
+            ],
             'project_select' => [
                 'title' => 'Project',
                 'empty' => 'Not link to a project',

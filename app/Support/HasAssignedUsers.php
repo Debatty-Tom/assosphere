@@ -8,8 +8,9 @@ use Hiker\Tracks\Baggage;
 trait HasAssignedUsers
 {
     use HasOrganization;
-    protected function getUserFields(Baggage $bag, bool $isArray = true, string $label = 'Select the users you want to assign the task to:'): array|Checklist
+    protected function getUserFields(Baggage $bag, bool $isArray = true, ?string $label = null): array|Checklist
     {
+        $label = $label ?? __('forms.tasks.task_form.step_two.label');
         $field = Checklist::make($label, 'assigned_to')
             ->options($this->getOrganizationUsers())
             ->rules(['required'])

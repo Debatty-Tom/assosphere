@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\BelongsToOrganization;
+use Hiker\Resource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -42,5 +43,20 @@ class StockAlert extends Model implements BelongsToOrganization
     public function getOrganizationId(): int
     {
         return $this->organization_id;
+    }
+
+    public function readableResource(): ?Resource
+    {
+        if ($this->relationLoaded('stockLot') && $this->stockLot) {
+            return app(\App\Hiker\Resources\StockLots\StockLot::class)
+                ->setModel($this->stockLot);
+        }
+
+        if ($this->relationLoaded('stockItem') && $this->stockItem) {
+            return app(\App\Hiker\Resources\StockItems\StockItem::class)
+                ->setModel($this->stockItem);
+        }
+
+        return null;
     }
 }
