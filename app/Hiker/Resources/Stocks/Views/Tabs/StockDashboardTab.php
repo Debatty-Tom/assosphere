@@ -104,7 +104,8 @@ class StockDashboardTab extends InnerTab
                 ]),
                 Text::make($stockLocation->address ?? null)
             ])->css(['gap' => '20px']),
-        ])->css(['width' => '100%', 'max-width' => 'clamp(250px, 33%, 600px)']);
+        ])->css(['width' => '100%', 'max-width' => 'clamp(250px, 30%, 600px)'])
+            ->read(app(\App\Hiker\Resources\StockLocations\StockLocation::class)->setModel($stockLocation));
     }
 
     protected function cardSection(string $title, array $cards): Section
