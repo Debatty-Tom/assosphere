@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\BelongsToOrganization;
 use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Whitecube\LaravelTimezones\Casts\TimezonedDatetime;
 
-class ProjectEdition extends Model
+class ProjectEdition extends Model implements BelongsToOrganization
 {
     use HasResource, SoftDeletes;
     protected $fillable = [
@@ -49,5 +50,10 @@ class ProjectEdition extends Model
     public function stockAlerts() : HasMany
     {
         return $this->hasMany(StockAlert::class)->withTrashed();
+    }
+
+    public function getOrganizationId(): int
+    {
+        return $this->project->organization_id;
     }
 }
