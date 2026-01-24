@@ -47,9 +47,6 @@ class User extends Resource
             Attributes\Name::class,
             Attributes\Email::class,
             Attributes\Role::class,
-            Attribute::make('id', 'ID', function ($resource) {
-                return Text::make($resource->id);
-            }),
         ];
     }
 
@@ -58,7 +55,7 @@ class User extends Resource
      */
     public static function getDefaultColumns(): array
     {
-        return [ 'id', 'name', 'email', 'role'];
+        return ['name', 'email', 'role'];
     }
 
     /**
