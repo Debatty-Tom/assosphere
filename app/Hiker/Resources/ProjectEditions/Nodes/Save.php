@@ -24,12 +24,10 @@ class Save extends Node implements Saveable
         $date = json_decode($bag->date, true);
 
         $this->model = $trip->resource()->modelOrNew();
-        $this->model->start_date = isset($date['from'])
-            ? Carbon::parse($date['from'])
-            : null;
+        $this->model->start_date = Carbon::parse($date['from']);
         $this->model->end_date = isset($date['to'])
             ? Carbon::parse($date['to'])
-            : null;
+            : Carbon::parse($date['from']);
         $this->model->description = $bag->description;
         $this->model->project_id = $bag->project_id;
         $this->model->save();
