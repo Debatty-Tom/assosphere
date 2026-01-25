@@ -3,6 +3,7 @@
 namespace App\Hiker\Resources\ProjectEditions\Nodes;
 
 use App\Support\HasCheckBox;
+use App\Support\LotAvailability;
 use Hiker\Tracks\Node;
 use Hiker\Tracks\Nodes\Runnable;
 use Hiker\Tracks\Trips\Trip;
@@ -48,6 +49,9 @@ class Delete extends Node implements Runnable
 
         if ($projectEdition->stockAssignments) {
             foreach ($projectEdition->stockAssignments as $stockAssignment) {
+                $stockAssignment->stockLot->availability = LotAvailability::Available->value;
+                $stockAssignment->stockLot->save();
+
                 $stockAssignment->delete();
             }
         }
