@@ -194,7 +194,10 @@ return [
             'step' => 'Tâche',
             'title' => 'Titre',
             'deadline' => 'Échéance',
-            'step_two' => 'Utilisateurs',
+            'step_two' => [
+                'title' => 'Utilisateurs',
+                'label' => 'Sélectionnez les utilisateurs à qui vous voulez assigner la tâche:',
+            ],
             'project_select' => [
                 'title' => 'Projet',
                 'empty' => 'Non lié à un projet',

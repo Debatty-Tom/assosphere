@@ -16,8 +16,8 @@ class DatabaseSeeder extends Seeder
         $this->call(StockLocationsSeeder::class);
         $this->call(StockCategoriesSeeder::class);
         $this->call(ProjectSeeder::class);
-        $this->call(ProjectEditionSeeder::class);
         $this->call(StockLotsSeeder::class);
+        $this->call(ProjectEditionSeeder::class);
         $this->call(StockAssignmentsSeeder::class);
         $this->call(FileCategoriesSeeder::class);
     }

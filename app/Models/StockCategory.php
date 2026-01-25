@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\BelongsToOrganization;
 use App\Support\ColorsEnum;
 use Hiker\Tracks\Concerns\HasResource;
 use Illuminate\Database\Eloquent\Model;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class StockCategory extends Model
+class StockCategory extends Model implements BelongsToOrganization
 {
     use HasResource, SoftDeletes;
     protected $fillable = [
@@ -30,5 +31,10 @@ class StockCategory extends Model
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);
+    }
+
+    public function getOrganizationId(): int
+    {
+        return $this->organization_id;
     }
 }

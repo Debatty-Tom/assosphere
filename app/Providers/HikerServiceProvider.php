@@ -44,6 +44,7 @@ class HikerServiceProvider extends HikerApplicationServiceProvider
      */
     public function profiles(): void
     {
+        Hiker::registerProfile('organizations', \App\Hiker\Resources\Organizations\Profile::class);
     }
 
     /**

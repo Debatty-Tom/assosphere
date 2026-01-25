@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\BelongsToOrganization;
 use App\Support\LotAvailability;
 use App\Support\LotStatus;
 use Brick\Money\Money;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class StockLot extends Model
+class StockLot extends Model implements BelongsToOrganization
 {
     use SoftDeletes;
 
@@ -57,5 +58,10 @@ class StockLot extends Model
     public function assignment() : HasOne
     {
         return $this->hasOne(Assignment::class);
+    }
+
+    public function getOrganizationId(): int
+    {
+        return $this->organization_id;
     }
 }

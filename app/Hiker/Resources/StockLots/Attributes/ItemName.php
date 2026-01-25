@@ -19,9 +19,7 @@ class ItemName extends Attribute
 
     public function component($resource): Component
     {
-        return Badge::make()
-            ->label($resource->stockItem->name ?? null)
-            ->modifiers([$resource->stockItem->stockCategory->color->value, 'pill']);
+        return Text::make($resource->stockItem->name ?? null);
     }
 
     public function orderQuery(Builder $query, string $direction): Builder

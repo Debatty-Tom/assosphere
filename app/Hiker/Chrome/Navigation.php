@@ -30,7 +30,6 @@ class Navigation extends NavigationConstructor
         return [
             $this->dashboard(),
             $this->search(),
-            $this->organizationPicker(),
             Group::make()
                 ->title(__('navigation.admin'))
                 ->links([
@@ -40,6 +39,12 @@ class Navigation extends NavigationConstructor
                             Link::resource(User::class),
                             Link::resource(Role::class),
                         ])
+                ]),
+            Group::make()
+                ->title(__('navigation.user'))
+                ->links([
+                    Link::resource(Note::class, 'userIndex')->label(__('navigation.user_notes')),
+                    Link::resource(Task::class, 'userIndex')->label(__('navigation.user_tasks'))
                 ]),
             Group::make()
                 ->title(__('navigation.pages'))
@@ -63,31 +68,5 @@ class Navigation extends NavigationConstructor
         return [
             //
         ];
-    }
-
-    protected function organizationPicker()
-    {
-        return Group::make()
-            ->links([
-                Link::make('Organizations')
-                    ->icon('menu')
-                    ->dropdown($this->getOrganizationsLinks())
-            ]);
-    }
-
-    protected function getOrganizationsLinks(): array
-    {
-        $links = [];
-
-        foreach ($this->getUserOrganizations() as $organization) {
-            $links[] = Link::make(
-                $organization->name,
-            )
-                ->activity('dashboard')
-                ->flow(new Organization, 'switch')
-                ->data(['organization' => $organization]);
-        };
-
-        return $links;
     }
 }

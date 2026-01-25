@@ -222,7 +222,7 @@ class Dashboard extends DashboardConstructor
         return Section::make('')
             ->title('Quelques informations')
             ->components([
-                HStack::make($this->getSummaryCards())->justify('start')
+                HStack::make($this->getSummaryCards())->justify('center')->css(['flex-wrap' => 'wrap', 'gap' => '10px']),
             ]);
     }
 
@@ -274,6 +274,6 @@ class Dashboard extends DashboardConstructor
                     Text::make($card['description'])->color('#B5B5B5')->modifier('small'),
                 ])->css(['align-items' => 'center'])
             ])->justify('center')->align('center')
-        ])->css(['width' => '100%']);
+        ])->css(['width' => '100%', 'max-width' => '275px', 'margin-left' => '0']);
     }
 }

@@ -6,6 +6,7 @@ use App\Models\StockAlert;
 use App\Models\StockLot;
 use Carbon\Carbon;
 use Hiker\Components\Card\Card;
+use Hiker\Components\Card\Modifiers\CardPadding;
 use Hiker\Components\HStack\HStack;
 use Hiker\Components\Icon\Icon;
 use Hiker\Components\Text\Text;
@@ -17,7 +18,7 @@ trait HasAlert
     {
         $data = $this->getAlertCardData($alert);
 
-        return Card::make([
+        $card = Card::make([
             HStack::make([
                 $data['icon'],
                 VStack::make([
@@ -25,7 +26,20 @@ trait HasAlert
                     Text::make($data['description']),
                 ]),
             ])->justify('start'),
-        ])->css(['background-color' => $data['bg-color'], 'color' => $data['color'], 'width' => '100%', 'max-width' => $small ? '100%' : '33%']);
+        ])
+            ->padding(CardPadding::Tight)
+            ->css([
+                'background-color' => $data['bg-color'],
+                'color' => $data['color'],
+                'width' => '100%',
+                'max-width' => $small ? '100%' : 'clamp(250px, 30%, 600px)',
+            ]);
+
+        if ($resource = $alert->readableResource()) {
+            $card->read($resource);
+        }
+
+        return $card;
     }
 
     protected function getAlertCardData(StockAlert $alert): array

@@ -25,7 +25,7 @@ class FileFlows extends FlowsRepository
     {
         return roadmap()
             ->save(Nodes\Save::class)
-            ->chain('read');
+            ->chain('index');
     }
 
     public function edit(): Roadmap

@@ -34,6 +34,7 @@ return [
             Hiker\Http\Middleware\Authenticate::class,
             Hiker\Http\Middleware\DispatchRenderingTrailEvent::class,
             Hiker\Http\Middleware\BootProfiles::class,
+            App\Http\Middleware\EnsureOrganizationAccess::class,
         ],
     ],
 
@@ -65,15 +66,15 @@ return [
     |
     | Some of trail's database migrations are user-related. The following
     | settings provide customization options in order to keep the default
-    | database migrations up-to-date with the application's actual "users" 
+    | database migrations up-to-date with the application's actual "users"
     | table.
     |
     */
     'users' => [
         // The "users" table name
         'table' => 'users',
-        // The "users" table ID column type. 
+        // The "users" table ID column type.
         // Possible values: 'integer', 'uuid', 'ulid'
-        'id' => 'integer', 
+        'id' => 'integer',
     ],
 ];

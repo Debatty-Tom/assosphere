@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Assignment;
 use App\Models\Note;
+use App\Models\Organization;
 use App\Models\Project;
 use App\Models\ProjectEdition;
 use App\Models\StockAlert;
@@ -159,6 +160,7 @@ class ProjectEditionSeeder extends Seeder
 
 
         $users = User::all();
+        $organizations = Organization::all();
         $expirationDates = [
             now()->addMonths(3),
             now()->addMonths(6),
@@ -167,86 +169,55 @@ class ProjectEditionSeeder extends Seeder
             now()->addMonths(24),
         ];
 
-        foreach ($projectEditions as $projectName => $editions) {
-            $project = Project::where('name', $projectName)->with('organization')->first();
-            $organization = $project->organization;
+        foreach ($organizations as $organization) {
+            foreach ($projectEditions as $projectName => $editions) {
 
-            if (!$project) {
-                continue;
-            }
+                $project = Project::where('name', $projectName)->where('organization_id', $organization->id)->first();
 
-            foreach ($editions as $editionData) {
-                $edition = ProjectEdition::create([
-                    'description' => $editionData['description'],
-                    'start_date' => $editionData['start_date'],
-                    'end_date' => $editionData['end_date'],
-                    'project_id' => $project->id,
-                ]);
-
-                foreach ($editionData['notes'] as $noteData) {
-                    Note::create([
-                        'title' => $noteData['title'],
-                        'note' => $noteData['note'],
-                        'author_id' => $users->random()->id,
-                        'project_edition_id' => $edition->id,
-                        'organization_id' => $organization->id,
-                    ]);
+                if (!$project) {
+                    continue;
                 }
 
-                foreach ($editionData['tasks'] as $taskData) {
-                    $task = Task::create([
-                        'title' => $taskData['title'],
-                        'description' => $taskData['description'],
-                        'date' => $taskData['date'],
-                        'status' => TaskStatus::Completed->value,
-                        'organization_id' => $organization->id,
+                foreach ($editions as $editionData) {
+                    $edition = ProjectEdition::create([
+                        'description' => $editionData['description'],
+                        'start_date' => $editionData['start_date'],
+                        'end_date' => $editionData['end_date'],
+                        'project_id' => $project->id,
                     ]);
 
-                    $assigned_by = $users->random()->id;
-                    $taskUsers = $users->random(2);
-
-                    foreach ($taskUsers as $taskUser) {
-                        Assignment::create([
-                            'task_id' => $task->id,
-                            'user_id' => $taskUser->id,
-                            'assigned_by' => $assigned_by,
-                            'project_id' => null,
+                    foreach ($editionData['notes'] as $noteData) {
+                        Note::create([
+                            'title' => $noteData['title'],
+                            'note' => $noteData['note'],
+                            'author_id' => $users->random()->id,
                             'project_edition_id' => $edition->id,
+                            'organization_id' => $organization->id,
                         ]);
                     }
-                }
 
-                if ($edition->id === 5) {
-                    $quantity = random_int(1, 100);
+                    foreach ($editionData['tasks'] as $taskData) {
+                        $task = Task::create([
+                            'title' => $taskData['title'],
+                            'description' => $taskData['description'],
+                            'date' => $taskData['date'],
+                            'status' => TaskStatus::Completed->value,
+                            'organization_id' => $organization->id,
+                        ]);
 
-                    $stockItem = $organization->stockItems()
-                        ->inRandomOrder()
-                        ->first();
+                        $assigned_by = $users->random()->id;
+                        $taskUsers = $users->random(2);
 
-                    $stockLocation = $organization->stockLocations()
-                        ->inRandomOrder()
-                        ->first();
-
-                    $expirationDate = $stockItem->stockCategory?->expiration_date
-                        ? $expirationDates[3]
-                        : null;
-
-                    $stockLot = StockLot::create([
-                        'stock_item_id' => $stockItem->id,
-                        'stock_location_id' => $stockLocation->id,
-                        'quantity' => $quantity,
-                        'expiration_date' => $expirationDate,
-                        'status' => LotStatus::InStock->value,
-                        'availability' => LotAvailability::Booked->value,
-                        'organization_id' => $organization->id,
-                    ]);
-
-                    StockAlert::create([
-                        'type' => AlertType::ProjectEdition,
-                        'stock_lot_id' => $stockLot->id,
-                        'project_edition_id' => $edition->id,
-                        'organization_id' => $organization->id,
-                    ]);
+                        foreach ($taskUsers as $taskUser) {
+                            Assignment::create([
+                                'task_id' => $task->id,
+                                'user_id' => $taskUser->id,
+                                'assigned_by' => $assigned_by,
+                                'project_id' => null,
+                                'project_edition_id' => $edition->id,
+                            ]);
+                        }
+                    }
                 }
             }
         }

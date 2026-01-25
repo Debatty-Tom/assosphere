@@ -6,6 +6,7 @@ use App\Models\Organization;
 use App\Models\StockAlert;
 use App\Models\StockAssignment;
 use App\Support\AlertType;
+use App\Support\LotAvailability;
 use Illuminate\Database\Seeder;
 
 class StockAssignmentsSeeder extends Seeder
@@ -21,28 +22,22 @@ class StockAssignmentsSeeder extends Seeder
 
             $availableLots = $organization->stockLots()->get()->shuffle();
 
-            for ($i = 0; $i < 5; $i++) {
-                $project = $organization->projects()->inRandomOrder()->first();
-                if (!$project) continue;
+            foreach ($organization->projects as $project) {
+                foreach ($project->projectEditions as $edition) {
 
-                $edition = $project->projectEditions()->inRandomOrder()->first();
-                if (!$edition) continue;
+                    for ($i = 0; $i < 2; $i++) {
+                        $lot = $availableLots->shift();
+                        if (!$lot) break;
 
-                $lot = $availableLots->shift();
-                if (!$lot) break;
+                        StockAssignment::create([
+                            'project_edition_id' => $edition->id,
+                            'stock_lot_id' => $lot->id,
+                            'organization_id' => $organization->id,
+                        ]);
 
-                $stockAssignment = StockAssignment::create([
-                    'project_edition_id' => $edition->id,
-                    'stock_lot_id' => $lot->id,
-                    'organization_id' => $organization->id,
-                ]);
-
-                if ($stockAssignment->id === 7) {
-                    StockAlert::create([
-                        'type' => AlertType::Expiration,
-                        'stock_lot_id' => $lot->id,
-                        'organization_id' => $organization->id,
-                    ]);
+                        $lot->availability = LotAvailability::Booked->value;
+                        $lot->save();
+                    }
                 }
             }
         }
