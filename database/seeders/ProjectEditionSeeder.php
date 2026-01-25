@@ -159,19 +159,11 @@ class ProjectEditionSeeder extends Seeder
         ];
 
 
-        $users = User::all();
         $organizations = Organization::all();
-        $expirationDates = [
-            now()->addMonths(3),
-            now()->addMonths(6),
-            now()->addMonths(12),
-            now()->addMonths(18),
-            now()->addMonths(24),
-        ];
 
         foreach ($organizations as $organization) {
+            $users = $organization->users;
             foreach ($projectEditions as $projectName => $editions) {
-
                 $project = Project::where('name', $projectName)->where('organization_id', $organization->id)->first();
 
                 if (!$project) {

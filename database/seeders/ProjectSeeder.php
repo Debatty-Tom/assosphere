@@ -99,11 +99,11 @@ class ProjectSeeder extends Seeder
         ];
 
 
-
-        $users = User::all();
         $organizations = Organization::all();
 
         foreach ($organizations as $organization) {
+            $users = $organization->users;
+
             foreach ($projects as $projectData) {
                 $project = Project::create([
                     'name' => $projectData['name'],
