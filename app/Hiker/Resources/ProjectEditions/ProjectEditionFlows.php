@@ -2,6 +2,7 @@
 
 namespace App\Hiker\Resources\ProjectEditions;
 
+use App\Hiker\Resources\ProjectEditions\Nodes\ChainOnProject;
 use Hiker\Models\Trip;
 use Hiker\Tracks\FlowsRepository;
 use Hiker\Tracks\Roadmap;
@@ -58,6 +59,6 @@ class ProjectEditionFlows extends FlowsRepository
     {
         return roadmap()
             ->run(Nodes\Delete::class)
-            ->chain('read');
+            ->chain('read', Nodes\ChainOnProject::class);
     }
 }
