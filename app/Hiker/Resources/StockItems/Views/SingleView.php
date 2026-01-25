@@ -64,10 +64,14 @@ class SingleView extends ResourceTemplate
     {
         return [
             Section::make(__('views.stock_items.lots'))
-                ->button(Btn::make()->label('Add lot')->draft(new StockLot)->data(['item_id' => $trip->resource()->id()]))
+                ->button(Btn::make()->label(__('utils.buttons.new'))->draft(new StockLot)->data(['item_id' => $trip->resource()->id()]))
                 ->components([
-                    ResourceTable::make(new StockLot, $trip->resource(), 'stockLots')
+                    ResourceTable::make(new StockLot)
                         ->setComponentId('index')
+                        ->rowsQuery(function ($table) use ($trip) {
+                            return $table->prepareResourceQuery()
+                                ->where('stock_item_id', $trip->resource()->id);
+                        })
                         ->keyBy($trip->resource()::newModel()->getKeyName())
                         ->cta($trip->resource()::hasRoadmap('draft'))
                         ->addUrl($this->getDraftUrlFromResource(new StockLot, ['item_id' => $trip->resource()->id()]))
