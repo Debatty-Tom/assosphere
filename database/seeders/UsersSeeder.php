@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Organization;
 use App\Models\OrganizationUser;
 use App\Models\Role;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -46,20 +45,46 @@ class UsersSeeder extends Seeder
             ['name' => 'Nina Fontaine', 'email' => 'nina@example.com'],
         ];
 
+        $tfeUsers = [
+            ['name' => 'Dominique Vilain', 'email' => 'dominique.vilain@hepl.be'],
+            ['name' => 'Maud Wera', 'email' => 'maud.wera@hepl.be'],
+            ['name' => 'Myriam Dupont', 'email' => 'myriam.dupont@hepl.be'],
+            ['name' => 'Francois Parmentier', 'email' => 'francois.parmentier@hepl.be'],
+            ['name' => 'Daniel Schreurs', 'email' => 'daniel.schreurs@hepl.be'],
+            ['name' => 'Dylan Jacquet', 'email' => 'dylan.jacquet@hepl.be'],
+            ['name' => 'Toon Van den Bos', 'email' => 'toon@whitecube.be'],
+        ];
+
         $password = Hash::make('password');
         $organizations = Organization::all();
         $adminOrganization = Organization::all()->random();
         $users = collect();
 
         $admin = User::create([
-                'name' => 'Test user',
-                'email' => 'test@example.com',
-                'password' => bcrypt('test'),
-                'email_verified_at' => now(),
-                'current_organization_id' => $adminOrganization->id,
-                'default_organization_id' => $adminOrganization->id,
-                'remember_token' => Str::random(10),
-            ]);
+            'name' => 'Test user',
+            'email' => 'test@example.com',
+            'password' => bcrypt('test'),
+            'email_verified_at' => now(),
+            'current_organization_id' => $adminOrganization->id,
+            'default_organization_id' => $adminOrganization->id,
+            'remember_token' => Str::random(10),
+        ]);
+
+        $tfeUsersCollection = collect();
+
+        foreach ($tfeUsers as $tfeUserData) {
+            $tfeUsersCollection->push(
+                User::create([
+                    'name' => $tfeUserData['name'],
+                    'email' => $tfeUserData['email'],
+                    'email_verified_at' => now(),
+                    'password' => $password,
+                    'current_organization_id' => 1,
+                    'default_organization_id' => 1,
+                    'remember_token' => Str::random(10),
+                ])
+            );
+        }
 
         foreach ($usersData as $index => $userData) {
             $organization = $organizations[$index];
@@ -104,6 +129,20 @@ class UsersSeeder extends Seeder
                     'role_id' => $roles->random()->id,
                 ]);
             }
+            if (isset($tfeUsersCollection[$organizationIndex])) {
+                $tfeUser = $tfeUsersCollection[$organizationIndex];
+
+                $tfeUser->current_organization_id = $organization->id;
+                $tfeUser->default_organization_id = $organization->id;
+                $tfeUser->save();
+
+                OrganizationUser::create([
+                    'user_id' => $tfeUsersCollection[$organizationIndex]->id,
+                    'organization_id' => $organization->id,
+                    'role_id' => $roles->first()->id,
+                ]);
+            }
+
         }
     }
 }

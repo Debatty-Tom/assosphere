@@ -103,43 +103,45 @@ class ProjectSeeder extends Seeder
         $users = User::all();
         $organizations = Organization::all();
 
-        foreach ($projects as $projectData) {
-            $project = Project::create([
-                'name' => $projectData['name'],
-                'description' => $projectData['description'],
-                'organization_id' => $organizationID = $organizations->random()->id,
-            ]);
-
-            foreach ($projectData['notes'] as $noteData) {
-                Note::create([
-                    'title' => $noteData['title'],
-                    'note' => $noteData['note'],
-                    'author_id' => $users->random()->id,
-                    'project_id' => $project->id,
-                    'organization_id' => $organizationID,
-                ]);
-            }
-
-            foreach ($projectData['tasks'] as $taskData) {
-                $task = Task::create([
-                    'title' => $taskData['title'],
-                    'description' => $taskData['description'],
-                    'date' => $taskData['date'],
-                    'status' => TaskStatus::Pending->value,
-                    'organization_id' => $organizationID,
+        foreach ($organizations as $organization) {
+            foreach ($projects as $projectData) {
+                $project = Project::create([
+                    'name' => $projectData['name'],
+                    'description' => $projectData['description'],
+                    'organization_id' => $organization->id,
                 ]);
 
-                $assigned_by = $users->random()->id;
-                $taskUsers = $users->random(2);
-
-                foreach ($taskUsers as $taskUser) {
-                    Assignment::create([
-                        'task_id' => $task->id,
-                        'user_id' => $taskUser->id,
-                        'assigned_by' => $assigned_by,
+                foreach ($projectData['notes'] as $noteData) {
+                    Note::create([
+                        'title' => $noteData['title'],
+                        'note' => $noteData['note'],
+                        'author_id' => $users->random()->id,
                         'project_id' => $project->id,
-                        'project_edition_id' => null,
+                        'organization_id' => $organization->id,
                     ]);
+                }
+
+                foreach ($projectData['tasks'] as $taskData) {
+                    $task = Task::create([
+                        'title' => $taskData['title'],
+                        'description' => $taskData['description'],
+                        'date' => $taskData['date'],
+                        'status' => TaskStatus::Pending->value,
+                        'organization_id' => $organization->id,
+                    ]);
+
+                    $assigned_by = $users->random()->id;
+                    $taskUsers = $users->random(2);
+
+                    foreach ($taskUsers as $taskUser) {
+                        Assignment::create([
+                            'task_id' => $task->id,
+                            'user_id' => $taskUser->id,
+                            'assigned_by' => $assigned_by,
+                            'project_id' => $project->id,
+                            'project_edition_id' => null,
+                        ]);
+                    }
                 }
             }
         }

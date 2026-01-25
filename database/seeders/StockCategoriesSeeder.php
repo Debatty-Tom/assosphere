@@ -90,14 +90,14 @@ class StockCategoriesSeeder extends Seeder
 
         foreach ($organizations as $organization) {
             foreach ($categories as $category) {
-                $newCategorie = StockCategory::create([
+                $newCategory = StockCategory::create([
                     'name' => $category['name'],
                     'color' => $category['color'],
                     'expiration_date' => $category['expiration_date'],
                     'organization_id' => $organization->id,
                 ]);
 
-                $newCategories[$newCategorie->name] = $newCategorie;
+                $newCategories[$newCategory->name] = $newCategory;
             }
 
             foreach ($stockItems as $categoryName => $items) {

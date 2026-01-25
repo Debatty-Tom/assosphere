@@ -29,13 +29,15 @@ class StockLocationsSeeder extends Seeder
         $organizations = Organization::all();
 
         foreach ($organizations as $organization) {
-            $locationKey = array_rand($locations);
-            $addressKey = array_rand($addresses);
-            StockLocation::create([
-                'name' => $locations[$locationKey],
-                'address' => $addresses[$addressKey],
-                'organization_id' => $organization->id,
-            ]);
+            for ($i = 0; $i < 2; $i++) {
+                $locationKey = array_rand($locations);
+                $addressKey = array_rand($addresses);
+                StockLocation::create([
+                    'name' => $locations[$locationKey],
+                    'address' => $addresses[$addressKey],
+                    'organization_id' => $organization->id,
+                ]);
+            }
         }
     }
 }

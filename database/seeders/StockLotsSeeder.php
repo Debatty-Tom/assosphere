@@ -26,23 +26,22 @@ class StockLotsSeeder extends Seeder
         ];
 
         foreach ($organizations as $organization) {
-            for ($i = 0; $i < 5; $i++) {
-                $organizationId = $organization->id;
-                $quantity = random_int(1, 100);
+            foreach ($organization->stockItems as $stockItem) {
+                if (random_int(1, 100) <= 30) {
+                    continue;
+                }
 
-                $stockItem = $organization->stockItems()
-                    ->inRandomOrder()
-                    ->first();
+                $quantity = random_int(1, 100);
 
                 $stockLocation = $organization->stockLocations()
                     ->inRandomOrder()
                     ->first();
 
                 $expirationDate = $stockItem->stockCategory?->expiration_date
-                    ? $expirationDates[$i % count($expirationDates)]
+                    ? collect($expirationDates)->random()
                     : null;
 
-                $price = Money::of(random_int(100, 50_000) / 100, 'EUR');
+                $price = Money::of(random_int(100, 10000) / 100, 'EUR');
 
                 StockLot::create([
                     'stock_item_id' => $stockItem->id,
@@ -53,7 +52,7 @@ class StockLotsSeeder extends Seeder
                     'expiration_date' => $expirationDate,
                     'status' => LotStatus::InStock->value,
                     'availability' => LotAvailability::Available->value,
-                    'organization_id' => $organizationId,
+                    'organization_id' => $organization->id,
                 ]);
             }
         }
